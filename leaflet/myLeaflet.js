@@ -403,7 +403,7 @@ function positionMemoryControl(map) {
 
       // Store the values to resume from the last position at the start of the next session (page, tab)
       positionMemoryArray = [
-        Math.max(5, Math.min(10, map.getZoom())), // In zoom limits
+        map.getZoom().toFixed(0),
         pos.lat.toFixed(5),
         pos.lng.toFixed(5),
         encodeURI(baseLayerName),
@@ -412,7 +412,7 @@ function positionMemoryControl(map) {
       localStorage.positionMemory = sessionStorage.positionMemory; // Store for next sessions
 
       // Store the values to restart from this position at the next map change
-      positionMemoryArray[0] = Math.max(5, Math.min(10, map.getZoom())).toFixed(1); // In zoom limits
+      positionMemoryArray[0] = Math.max(5, Math.min(10, map.getZoom())).toFixed(0); // In zoom limits
       localStorage.positionMemory = positionMemoryArray.join('/');
 
       // Hides labels for large scales

@@ -12,7 +12,7 @@ fondDecarteActif.addTo(map);
 // Sélecteur de couches de fond
 L.control.layers(
   tileLayers, {
-    '<?=_("itinéraires")?>': coucheItineraires,
+    '<?=_("Itinéraires")?>': coucheItineraires,
   },
 ).addTo(map);
 

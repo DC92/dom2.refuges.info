@@ -106,14 +106,13 @@ function couchesDeFond(layerKeys) {
     //DCMM FIN pour développements ultérieurs
 
     // Cartes libres
-    //DCMM KO
     OpenHikingMap: L.tileLayer(
       'https://tile.openmaps.fr/openhikingmap/{z}/{x}/{y}.png', {
         maxZoom: 18,
         attribution: '<a href="https://wiki.openstreetmap.org/wiki/OpenHikingMap"> OpenHikingMap</a> | ' +
           '<a href="https://openmaps.fr/map-legend/openhikingmap-legend.html">Légende</a>',
       }),
-    'AlpineQuest Topo': L.tileLayer(
+    'AlpineQuest Topo': L.tileLayer( //DCMM KO
       '/proxy/aq-topo/?x={x}&y={y}&z={z}', {
         maxZoom: 16,
         attribution: '<a href="https://alpinequest.net">AlpineQuest</a> | ' +

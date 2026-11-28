@@ -33,7 +33,10 @@ if (editJsonEl.value) {
   map.fitBounds(polygonesAEditer.getBounds());
 } else {
   // Ou positionne la carte par défaut sur la dernière position utilisée
-  map.setView([positionMemoryArray[1], positionMemoryArray[2]], positionMemoryArray[0]);
+  map.setView(
+    [positionMemoryArray[1], positionMemoryArray[2]],
+    positionMemoryArray[0],
+  );
 }
 
 // Couche de massifs en fond pour servir de base au snapping

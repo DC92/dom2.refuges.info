@@ -17,13 +17,13 @@ fondDecarteActif.addTo(map);
 // Sélecteur de couches de fond
 L.control.layers(
   tileLayers, {
-    '<?=_("itinéraires")?>': coucheItineraires,
+    '<?=_("Itinéraires")?>': coucheItineraires,
+    //DCMM pas mémorisé
   },
 ).addTo(map);
 
 // Enregistre la position et la couche de base courantes
 positionMemoryControl(map);
-//DCMM remonte le zoom au rechargement de la carte
 
 /********************************************
  * POSITION DE LA CARTE ET POLYGONE AFFICHÉ *
@@ -45,9 +45,8 @@ if (polygoneAAfficher) {
   //TODO mettre dans un vrai contrôle mieux formalisé
   map.setView(
     [positionMemoryArray[1], positionMemoryArray[2]],
-    positionMemoryArray[0]
+    positionMemoryArray[0],
   );
-//DCMM remonte le zoom au rechargement de la carte
 
 /************************
  * COUCHES SUPERPOSÉES  *
