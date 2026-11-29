@@ -78,7 +78,7 @@ class GeoJsonAjaxBboxLayer extends L.MarkerClusterGroup {
     };
     const uri = this._url + '?' + new URLSearchParams(this._par).toString();
 
-    if (typeof this._opt.hide === 'function' ? this._opt.hide() : this._opt.hide)
+    if (this._opt.hide)
       this.clearLayers(); // Clear existing content
     else
       fetch(uri)
@@ -113,11 +113,11 @@ class GeoJsonAjaxBboxLayer extends L.MarkerClusterGroup {
  *   Layer options:                                     *
  *     labels (boolean): displays the point name        *
  *     clic (boolean): redirects to the point's page    *
+ //DCMM revoir doc params, options
  *   ...options for GeoJsonAjaxBboxLayer                *
  ********************************************************/
 /* eslint-disable-next-line no-unused-vars */
 class ClusterPointsWri extends GeoJsonAjaxBboxLayer {
-  // We make it a class because we need to extend a Leaflet class
   constructor(host, params = {}, options = {}) {
     super(host + (params.massif ? '/api/massif' : '/api/bbox'), {
       'nb_points': 'all', //TODO masquage de la couche si limite de points atteinte
@@ -126,8 +126,6 @@ class ClusterPointsWri extends GeoJsonAjaxBboxLayer {
       version: params.version,
       langue: document.documentElement.lang === 'fr' ? '' : document.documentElement.lang,
     }, {
-      hide: () => !params.typePoints, //DCMM ne marche pas en zoom et déplace
-
       onEachFeature: (feature, layer) => {
         // Labels
         if (options.labels)

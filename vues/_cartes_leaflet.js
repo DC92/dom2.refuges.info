@@ -208,6 +208,7 @@ const coucheItineraires = L.tileLayer(
  * Gére la mémorisation des couches sélectionnées *
  **************************************************/
 //TODO documenter options
+//TODO faire une classe dérivée de L.Control.layers
 /* eslint-disable-next-line no-unused-vars */
 function addControlOverlays(
   map,
@@ -263,6 +264,8 @@ function addControlOverlays(
     options.serveurAPI, {
       typePoints: sessionStorage.points, // Paramètre à mofifier dynamiquement
       massif: options.idPolygoneFiltre, // Si /nav/<n° massif> //DCMM BUG KO ????
+    }, {
+      hide: !sessionStorage.points,
     }
   ).addTo(map);
 
@@ -297,12 +300,11 @@ function addControlOverlays(
         selectionTypesId[cat].join(','); // En fait une string
 
       // Recharge la couche points
-      if (sessionStorage.points === '')
-        clusterPoints.clearLayers();
-      else
-        clusterPoints.fetchData(null, {
-          'type_points': sessionStorage.points,
-        });
+      clusterPoints.fetchData(null, {
+        'type_points': sessionStorage.points,
+      }, {
+        hide: !sessionStorage.points,
+      });
     });
   }
 
