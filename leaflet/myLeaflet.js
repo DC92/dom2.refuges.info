@@ -389,8 +389,8 @@ let positionMemoryArray = []; // For use during the page lifetime.
 function positionMemoryControl(map) {
   //TODO BUG pourquoi doit elle être placée avant map.setView ?
   // TODO transform in a true control + url hack permalink
-  ['baselayerchange', 'zoom', 'moveend'].forEach((evtName) => {
-    map.on(evtName, () => {
+  ['baselayerchange', 'zoom', 'moveend'].forEach((eventName) =>
+    map.on(eventName, () => {
       const baselayerSelector = document.querySelectorAll('.leaflet-control-layers-base input'),
         pos = map.getCenter();
       let baseLayerName = null;
@@ -415,8 +415,7 @@ function positionMemoryControl(map) {
 
       // Hides labels for large scales
       map.getContainer().classList[map.getZoom() < 8 ? 'add' : 'remove']('hide-tooltips');
-    });
-  });
+    }));
 }
 
 /**********************************
@@ -445,7 +444,57 @@ class IGNTileLayer extends L.tileLayer {
         [81, 180],
       ],
       attribution: '<a href="https://www.geoportail.gouv.fr/">IGN Geoportail</a>',
+
       ...options,
     });
   }
 }
+
+/************************************************
+ * Control.Layers with diplayed overlays saving *
+ ************************************************/
+/* eslint-disable-next-line no-unused-vars */
+const ControlLayersPernament = L.Control.Layers.extend({
+  initialize: function(baseLayers, overlays = {}, options = {}) {
+    L.Control.Layers.prototype.initialize.call(this, baseLayers, overlays, options);
+
+    this._overlays = overlays;
+  },
+
+  addTo: function(map) {
+    L.Control.Layers.prototype.addTo.call(this, map);
+
+    this.savedcategories = {}; // Prepare the list of the categories to be saved
+
+    /* eslint-disable-next-line no-unused-vars */
+    for (const [name, layer] of Object.entries(this._overlays))
+      if (layer.options.storage) {
+        // Display the saved layers at the map init
+        if (sessionStorage[layer.options.storage[0]].split(',')
+          .includes(layer.options.storage[1].toString()))
+          layer.addTo(map);
+
+        this.savedcategories[layer.options.storage[0]] = [];
+      }
+
+    // Save overlays state
+    ['overlayadd', 'overlayremove'] // Map init & overlays changes
+    .forEach((eventName) => map.on(eventName, () => {
+      const res = this.savedcategories;
+
+      /* eslint-disable-next-line no-unused-vars */
+      for (const [name, layer] of Object.entries(this._overlays))
+        if (layer.options.storage)
+          res[layer.options.storage[0]] = []; // Init the category
+
+      map.eachLayer((layer) => { // Each displayed overlay
+        if (layer.options.storage) // That must be saved
+          res[layer.options.storage[0]].push(layer.options.storage[1]); // Add the id to the category
+      });
+
+      // Save the displayed categories
+      for (const [name, layerIds] of Object.entries(res))
+        sessionStorage[name] = localStorage[name] = layerIds.join(',');
+    }));
+  },
+});

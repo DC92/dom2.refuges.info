@@ -15,7 +15,7 @@ const tileLayers = couchesDeFond(<?=json_encode($config_wri['mapKeys'])?>),
 fondDecarteActif.addTo(map);
 
 // Sélecteur de couches de fond
-L.control.layers(
+new ControlLayersPernament(
   tileLayers, {
     '<?=_("Itinéraires")?>': coucheItineraires,
     //DCMM pas mémorisé

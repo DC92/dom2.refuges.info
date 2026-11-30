@@ -22,6 +22,8 @@ sessionStorage.positionMemory ||= // Mémoire en cours de session
 // Pour usage au cours de la durée de vie de la page.
 positionMemoryArray = sessionStorage.positionMemory.split('/');
 
+sessionStorage.points = typesPointsParDefaut; //DCMM DELETE
+/*//DCMM
 if (typeof sessionStorage.points === 'undefined') { // Mémoire de la session courante
   // Teste le type pour ne pas confondre pas de valeurs et une sélection vide
   if (typeof localStorage.points === 'string')
@@ -46,6 +48,7 @@ if (typeof sessionStorage.tilesOverlays === 'undefined') {
 
 // Les couches overpass sont désactivées à chaque réchargement de page
 sessionStorage.overpass = '';
+*/
 
 /*****************************************
  * CONTRÔLES COMMUNS À TOUTES LES CARTES *
@@ -97,6 +100,7 @@ function couchesDeFond(layerKeys) {
           '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       }),
     Cadastre: new IGNTileLayer(
+      //TODO BUG couche transparente laissant apparaitre le sablier
       'https://data.geopf.fr/wmts?', {
         layer: 'CADASTRALPARCELS.PARCELLAIRE_EXPRESS',
         style: 'PCI vecteur',
@@ -141,49 +145,51 @@ function couchesDeFond(layerKeys) {
           '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       }),
 
-    TOP25: new IGNTileLayer(
-      'https://data.geopf.fr/private/wmts?', {
-        layer: 'GEOGRAPHICALGRIDSYSTEMS.MAPS',
-        apikey: 'ign_scan_ws',
-      }),
-    'IGN plan': new IGNTileLayer(
-      'https://data.geopf.fr/wmts?', {
-        layer: 'GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2',
-        format: 'image/png',
-      }),
+    /* //DCMM
+        TOP25: new IGNTileLayer(
+          'https://data.geopf.fr/private/wmts?', {
+            layer: 'GEOGRAPHICALGRIDSYSTEMS.MAPS',
+            apikey: 'ign_scan_ws',
+          }),
+        'IGN plan': new IGNTileLayer(
+          'https://data.geopf.fr/wmts?', {
+            layer: 'GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2',
+            format: 'image/png',
+          }),
 
-    SwissTopo: L.tileLayer.wms(
-      'https://wms.geo.admin.ch/?', {
-        layers: 'ch.swisstopo.pixelkarte-farbe',
-        format: 'image/jpeg',
-        attribution: '<a href="https://map.geo.admin.ch/">SwissTopo</a> | ' +
-          '<a href="https://prod-swishop-s3.s3.eu-central-1.amazonaws.com/2022-04/symbols_fr_0.pdf">Légende</a>',
-        maxZoom: 18,
-      }),
-    //TODO Autriche (Kompass)
-    Espagne: new IGNTileLayer(
-      'https://www.ign.es/wmts/mapa-raster?', {
-        layer: 'MTN',
-        style: 'default',
-        tilematrixset: 'GoogleMapsCompatible',
-      }, {
-        attribution: '<a href="https://www.ign.es/">Instituto Geográfico Nacional</a>'
-      }),
+        SwissTopo: L.tileLayer.wms(
+          'https://wms.geo.admin.ch/?', {
+            layers: 'ch.swisstopo.pixelkarte-farbe',
+            format: 'image/jpeg',
+            attribution: '<a href="https://map.geo.admin.ch/">SwissTopo</a> | ' +
+              '<a href="https://prod-swishop-s3.s3.eu-central-1.amazonaws.com/2022-04/symbols_fr_0.pdf">Légende</a>',
+            maxZoom: 18,
+          }),
+        //TODO Autriche (Kompass)
+        Espagne: new IGNTileLayer(
+          'https://www.ign.es/wmts/mapa-raster?', {
+            layer: 'MTN',
+            style: 'default',
+            tilematrixset: 'GoogleMapsCompatible',
+          }, {
+            attribution: '<a href="https://www.ign.es/">Instituto Geográfico Nacional</a>'
+          }),
 
-    'Photo Maxar': L.tileLayer.wms(
-      'https://api.mapbox.com/v4/mapbox.satellite/{z}/{x}/{y}@2x.webp?access_token=' + layerKeys.mapbox, {
-        maxZoom: 22,
-        attribution: '<a href="https://www.mapbox.com/"> Mapbox</a>',
-      }),
-    'Photo IGN': new IGNTileLayer(
-      'https://data.geopf.fr/wmts?', {
-        layer: 'ORTHOIMAGERY.ORTHOPHOTOS',
-      }),
-    'Photo ArcGIS': L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 19,
-        attribution: '<a href="https://www.arcgis.com/"> ArcGIS (Esri)</a>',
-      }),
+        'Photo Maxar': L.tileLayer.wms(
+          'https://api.mapbox.com/v4/mapbox.satellite/{z}/{x}/{y}@2x.webp?access_token=' + layerKeys.mapbox, {
+            maxZoom: 22,
+            attribution: '<a href="https://www.mapbox.com/"> Mapbox</a>',
+          }),
+        'Photo IGN': new IGNTileLayer(
+          'https://data.geopf.fr/wmts?', {
+            layer: 'ORTHOIMAGERY.ORTHOPHOTOS',
+          }),
+        'Photo ArcGIS': L.tileLayer(
+          'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 19,
+            attribution: '<a href="https://www.arcgis.com/"> ArcGIS (Esri)</a>',
+          }),
+    */ //DCMM
     'Photo Google': L.tileLayer(
       'https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
         subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
@@ -196,10 +202,10 @@ function couchesDeFond(layerKeys) {
 // Couche overlay sélectionnable
 /* eslint-disable-next-line no-unused-vars */
 const coucheItineraires = L.tileLayer(
-  //DCMM n'est pas mémorisée
   'https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', {
     pane: 'overlayPane', // Permet l'affichage au dessus des baseLayers
     maxZoom: 18,
+    storage: ['itineraires', 123], // Pseudo id permettant de mémoriser la sélection
   });
 
 /**************************************************
@@ -251,9 +257,11 @@ function addControlOverlays(
       }
 
       // Affichage des lignes sélectionnées
+      /*//DCMM
       if (sessionStorage[cat] &&
         sessionStorage[cat].split(',').includes(type.id.toString()))
         overlays[titre].addTo(map);
+      */
     }
 
   // Sélecteur de couche
@@ -284,7 +292,8 @@ function addControlOverlays(
         overpass: [], //TODO Ne pas générer d'erreur si non déclaré
       };
 
-      // Numéros de types de points qui correspond aux lignes cochées
+      // Numéros de types de points qui correspondent aux lignes cochées
+      /*//DCMM
       sessionStorage.points = Array.from(inputEls) // Les <inputs> du sélecteur d'overlays
         .filter((el) => el.checked) // Qui sont cochés
         .map((el) => el.parentElement.innerText.trim()) // Isole le titre
@@ -292,12 +301,13 @@ function addControlOverlays(
           if (typeDuNom[titreCase])
             selectionTypesId[typeDuNom[titreCase].cat]
             .push(typeDuNom[titreCase].id);
-        });
+        }); 
 
       for (const cat in selectionTypesId)
         localStorage[cat] = // Mémorise pour la prochaine fenêtre
         sessionStorage[cat] = // Mémorise pour le prochain chargement de la page
         selectionTypesId[cat].join(','); // En fait une string
+      */
 
       // Recharge la couche points
       clusterPoints.fetchData(null, {
