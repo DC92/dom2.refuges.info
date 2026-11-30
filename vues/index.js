@@ -9,7 +9,7 @@ controlesComuns(map).forEach((control) => control.addTo(map)); // Autres control
  * COUCHES DE FOND *
  *******************/
 const tileLayers = couchesDeFond(<?=json_encode($config_wri['mapKeys'])?>),
-  fondDecarteActif = tileLayers[decodeURI(positionMemoryArray[3])] || // Dernière couche affichée
+  fondDecarteActif = tileLayers[decodeURI(positionStorageArray[3])] || // Dernière couche affichée
   Object.values(tileLayers)[0]; // Par défaut, première couche déclarée
 
 fondDecarteActif.addTo(map);
@@ -23,7 +23,7 @@ new ControlLayersPernament(
 ).addTo(map);
 
 // Enregistre la position et la couche de base courantes
-positionMemoryControl(map);
+positionStorageControl(map);
 
 /********************************************
  * POSITION DE LA CARTE ET POLYGONE AFFICHÉ *
@@ -44,8 +44,8 @@ if (polygoneAAfficher) {
   // Place la carte au dernier emplacement visualisé
   //TODO mettre dans un vrai contrôle mieux formalisé
   map.setView(
-    [positionMemoryArray[1], positionMemoryArray[2]],
-    positionMemoryArray[0],
+    [positionStorageArray[1], positionStorageArray[2]],
+    positionStorageArray[0],
   );
 
 /************************

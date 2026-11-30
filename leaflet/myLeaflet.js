@@ -383,10 +383,10 @@ class MarkerCompass extends L.Marker {
  * Saving the map position   *
  * Lon, lat, zoom, baselayer *
  *****************************/
-let positionMemoryArray = []; // For use during the page lifetime.
+let positionStorageArray = []; // For use during the page lifetime.
 
 /* eslint-disable-next-line no-unused-vars */
-function positionMemoryControl(map) {
+function positionStorageControl(map) {
   //TODO BUG pourquoi doit elle être placée avant map.setView ?
   // TODO transform in a true control + url hack permalink
   ['baselayerchange', 'zoom', 'moveend'].forEach((eventName) =>
@@ -400,18 +400,18 @@ function positionMemoryControl(map) {
           baseLayerName = lsInputEl.parentElement.lastChild.innerText.trim(); //BEST remove *ElementChild
 
       // Store the values to resume from the last position at the start of the next session (page, tab)
-      positionMemoryArray = [
+      positionStorageArray = [
         map.getZoom().toFixed(0),
         pos.lat.toFixed(5),
         pos.lng.toFixed(5),
         encodeURI(baseLayerName),
       ];
-      sessionStorage.positionMemory = positionMemoryArray.join('/'); // Store for the session
-      localStorage.positionMemory = sessionStorage.positionMemory; // Store for next sessions
+      sessionStorage.position = positionStorageArray.join('/'); // Store for the session
+      localStorage.position = sessionStorage.position; // Store for next sessions
 
       // Store the values to restart from this position at the next map change
-      positionMemoryArray[0] = Math.max(5, Math.min(10, map.getZoom())).toFixed(0); // In zoom limits
-      localStorage.positionMemory = positionMemoryArray.join('/');
+      positionStorageArray[0] = Math.max(5, Math.min(10, map.getZoom())).toFixed(0); // In zoom limits
+      localStorage.position = positionStorageArray.join('/');
 
       // Hides labels for large scales
       map.getContainer().classList[map.getZoom() < 8 ? 'add' : 'remove']('hide-tooltips');

@@ -1,6 +1,6 @@
 /* global ClusterPointsWri, IGNTileLayer, CouchePolygonesWri, MarkerCompass */
 /* eslint-disable-next-line no-unused-vars */
-/* global positionMemoryArray:writable */
+/* global positionStorageArray:writable */
 
 /*************************************************
  * Ce fichier contient les paramètrages et       *
@@ -10,45 +10,20 @@
 /**********************************
  * POSITION ET COUCHES PAR DÉFAUT *
  **********************************/
-const positionParDefaut = '5/46/5', // Zoom/lat/lon
-  typesPointsParDefaut = '7,9,10', // Cabanes, ...
-  typePolygonesParDefaut = '1', // Massifs, ...
-  typeTilesOverlaysParDefaut = ''; // Itinéraires, ...
-
-sessionStorage.positionMemory ||= // Mémoire en cours de session
-  localStorage.positionMemory || // En début de session, on repart de la position de la dernière session
-  positionParDefaut; // S'il n'y a aucune donnée enregistrée
+for (const [nom, defaut] of Object.entries({
+    position: '5/46/5', // Zoom/lat/lon/baselayer
+    points: '7,9,10', // Cabanes, ...
+    polygones: '1', // Massifs, ...
+    tilesOverlays: '',
+  }))
+  if (typeof sessionStorage[nom] === 'undefined') // Mémoire en cours de session
+    // En début de session, on repart de la position de la dernière session
+    sessionStorage[nom] = typeof localStorage[nom] === 'string' ? localStorage[nom] :
+    // S'il n'y a aucune donnée enregistrée
+    defaut;
 
 // Pour usage au cours de la durée de vie de la page.
-positionMemoryArray = sessionStorage.positionMemory.split('/');
-
-sessionStorage.points = typesPointsParDefaut; //DCMM DELETE
-/*//DCMM
-if (typeof sessionStorage.points === 'undefined') { // Mémoire de la session courante
-  // Teste le type pour ne pas confondre pas de valeurs et une sélection vide
-  if (typeof localStorage.points === 'string')
-    sessionStorage.points = localStorage.points; // Mémoire de la session précédente
-  else
-    sessionStorage.points = typesPointsParDefaut;
-}
-
-if (typeof sessionStorage.polygones === 'undefined') {
-  if (typeof localStorage.polygones === 'string')
-    sessionStorage.polygones = localStorage.polygones;
-  else
-    sessionStorage.polygones = typePolygonesParDefaut;
-}
-
-if (typeof sessionStorage.tilesOverlays === 'undefined') {
-  if (typeof localStorage.tilesOverlays === 'string')
-    sessionStorage.tilesOverlays = localStorage.tilesOverlays;
-  else
-    sessionStorage.tilesOverlays = typeTilesOverlaysParDefaut;
-}
-
-// Les couches overpass sont désactivées à chaque réchargement de page
-sessionStorage.overpass = '';
-*/
+positionStorageArray = sessionStorage.position.split('/');
 
 /*****************************************
  * CONTRÔLES COMMUNS À TOUTES LES CARTES *
@@ -205,7 +180,7 @@ const coucheItineraires = L.tileLayer(
   'https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', {
     pane: 'overlayPane', // Permet l'affichage au dessus des baseLayers
     maxZoom: 18,
-    storage: ['itineraires', 123], // Pseudo id permettant de mémoriser la sélection
+    storage: ['tilesOverlays', 123], // Pseudo id permettant de mémoriser la sélection
   });
 
 /**************************************************
@@ -283,32 +258,6 @@ function addControlOverlays(
   // Insére un listener dans tous les contrôles du sélecteur d'overlays
   for (const elInput of inputEls) {
     elInput.addEventListener('change', () => {
-      // Code exécuté lors du changement de sélection d'un overlay
-      const selectionTypesId = {
-        //TODO moins bidouille SVP !
-        points: [],
-        polygones: [],
-        tilesOverlays: [],
-        overpass: [], //TODO Ne pas générer d'erreur si non déclaré
-      };
-
-      // Numéros de types de points qui correspondent aux lignes cochées
-      /*//DCMM
-      sessionStorage.points = Array.from(inputEls) // Les <inputs> du sélecteur d'overlays
-        .filter((el) => el.checked) // Qui sont cochés
-        .map((el) => el.parentElement.innerText.trim()) // Isole le titre
-        .forEach((titreCase) => {
-          if (typeDuNom[titreCase])
-            selectionTypesId[typeDuNom[titreCase].cat]
-            .push(typeDuNom[titreCase].id);
-        }); 
-
-      for (const cat in selectionTypesId)
-        localStorage[cat] = // Mémorise pour la prochaine fenêtre
-        sessionStorage[cat] = // Mémorise pour le prochain chargement de la page
-        selectionTypesId[cat].join(','); // En fait une string
-      */
-
       // Recharge la couche points
       clusterPoints.fetchData(null, {
         'type_points': sessionStorage.points,

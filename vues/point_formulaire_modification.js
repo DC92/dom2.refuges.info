@@ -28,7 +28,7 @@ const map = L.map('carte-saisie');
 // Couches tuilées
 const tileLayers = couchesDeFond(<?=json_encode($config_wri["mapKeys"])?>);
 // Chargement du fond de carte actif
-(tileLayers[decodeURI(positionMemoryArray[3])] || Object.values(tileLayers)[0]).addTo(map);
+(tileLayers[decodeURI(positionStorageArray[3])] || Object.values(tileLayers)[0]).addTo(map);
 
 // Contrôles
 controlesComuns(map).forEach((control) => control.addTo(map));
@@ -37,15 +37,15 @@ L.control.layers(tileLayers).addTo(map);
 // Initialisation de la position de la carte
 <?php if(empty($vue->point->id_point)) { ?>
   map.setView(
-    [positionMemoryArray[1], positionMemoryArray[2]],
-    positionMemoryArray[0]
+    [positionStorageArray[1], positionStorageArray[2]],
+    positionStorageArray[0]
   );
 <?php } else { ?>
   map.setView([<?=$vue->point->latitude?>,<?=$vue->point->longitude?>], 12);
 <?php } ?>
 
 // Mémorisation des glissements de la carte
-positionMemoryControl(map);
+positionStorageControl(map);
 
 /*********************
  * COUCHE DES POINTS *

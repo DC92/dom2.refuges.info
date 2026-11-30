@@ -16,10 +16,10 @@ new ControlPolygonsUpload({
   title: '<?=_("Importer un fichier")?>',
 }).addTo(map);
 
-positionMemoryControl(map);
+positionStorageControl(map);
 
 // Chargement du fond de carte actif
-(tileLayers[decodeURI(positionMemoryArray[3])] ||
+(tileLayers[decodeURI(positionStorageArray[3])] ||
   Object.values(tileLayers)[0] // La première par défaut
 ).addTo(map);
 
@@ -34,8 +34,8 @@ if (editJsonEl.value) {
 } else {
   // Ou positionne la carte par défaut sur la dernière position utilisée
   map.setView(
-    [positionMemoryArray[1], positionMemoryArray[2]],
-    positionMemoryArray[0],
+    [positionStorageArray[1], positionStorageArray[2]],
+    positionStorageArray[0],
   );
 }
 

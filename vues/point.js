@@ -4,7 +4,7 @@ controlesComuns(map).forEach((control) => control.addTo(map));
 
 // Couches de fond
 const tileLayers = couchesDeFond(<?=json_encode($config_wri['mapKeys'])?>),
-  fondDecarteActif = tileLayers[decodeURI(positionMemoryArray[3])] || // Dernière couche affichée
+  fondDecarteActif = tileLayers[decodeURI(positionStorageArray[3])] || // Dernière couche affichée
   Object.values(tileLayers)[0]; // Par défaut, première couche déclarée
 
 fondDecarteActif.addTo(map);
@@ -17,7 +17,7 @@ L.control.layers(
 ).addTo(map);
 
 // Enregistre la position et la couche de base courantes
-positionMemoryControl(map);
+positionStorageControl(map);
 
 // Cluster des points de tous les types
 const clusterPoints = new ClusterPointsWri(
