@@ -1,3 +1,6 @@
+//DCMM enlever les eslint
+//DCMM enlever //BEST remove *ElementChild
+//DCMM voir autres //TODO //BEST
 /**********************
  * CARTE ET CONTROLES *
  **********************/
