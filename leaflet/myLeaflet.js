@@ -113,9 +113,9 @@ class GeoJsonAjaxBboxLayer extends L.MarkerClusterGroup {
  *   Layer options:                                     *
  *     labels (boolean): displays the point name        *
  *     clic (boolean): redirects to the point's page    *
- //DCMM revoir doc params, options
  *   ...options for GeoJsonAjaxBboxLayer                *
  ********************************************************/
+ //DCMM revoir doc params, options
 /* eslint-disable-next-line no-unused-vars */
 class ClusterPointsWri extends GeoJsonAjaxBboxLayer {
   constructor(host, params = {}, options = {}) {
@@ -226,18 +226,20 @@ class CouchePolygonesWri extends GeoJsonAjaxBboxLayer {
  **************************/
 /* eslint-disable-next-line no-unused-vars */
 function couchesOverpass(definitionCouchesOverpass, options = {}) {
-  const layers = [];
+  const layers = {};
 
   // Couches OSM OverPass
-  for (const [name, query] of Object.entries(definitionCouchesOverpass)) {
-    layers.push({
-      id: name, // Just to identify it
-      'nom_traduit': name,
-      layer: new L.OverPassLayer({ //TODO label on hover
+  for (const [name, def] of Object.entries(definitionCouchesOverpass)) {
+    const query=def.split(':');
+//console.log(name);//DCMM
+//console.log(query);//DCMM
+//console.log(options);//DCMM
+
+const ll=new L.OverPassLayer({ //TODO label on hover
         endPoint: options.overpassApi || 'https://overpass-api.de/api/',
-        query: '(nwr' + query + '({{bbox}}););out center;',
+        query: '(nwr' + query[1] + '({{bbox}}););out center;',
         markerIcon: L.icon({
-          iconUrl: options.iconApi + name
+          iconUrl: options.iconApi + query[0]
             .replaceAll('ô', 'o')
             .replaceAll(/[^a-z]/gu, '') + '.svg',
           iconSize: [24, 24],
@@ -245,9 +247,20 @@ function couchesOverpass(definitionCouchesOverpass, options = {}) {
         }),
         minZoom: 12,
         minZoomIndicatorEnabled: false,
-      }),
+      });
+
+    /*
+    layers.push({
+      id: name, // Just to identify it
+      'nom_traduit': name,
+      layer: ,
     });
+    */
+  
+  layers[name]=ll;
   }
+  console.log(layers);//DCMM
+
   return layers;
 }
 
@@ -455,7 +468,7 @@ class IGNTileLayer extends L.tileLayer {
  ************************************************/
 /* eslint-disable-next-line no-unused-vars */
 const ControlLayersPernament = L.Control.Layers.extend({
-  initialize: function(baseLayers, overlays = {}, options = {}) {
+  initialize: function(baseLayers= {}, overlays = {}, options = {}) {
     L.Control.Layers.prototype.initialize.call(this, baseLayers, overlays, options);
 
     this._overlays = overlays;
@@ -484,9 +497,11 @@ const ControlLayersPernament = L.Control.Layers.extend({
 
       /* eslint-disable-next-line no-unused-vars */
       for (const [name, layer] of Object.entries(this._overlays))
-        if (layer.options.storage)
+        if (layer.options.storage){
           res[layer.options.storage[0]] = []; // Init the category
-
+console.log(layer.options);//DCMM
+        }
+        
       map.eachLayer((layer) => { // Each displayed overlay
         if (layer.options.storage) // That must be saved
           res[layer.options.storage[0]].push(layer.options.storage[1]); // Add the id to the category

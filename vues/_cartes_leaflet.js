@@ -1,4 +1,4 @@
-/* global ClusterPointsWri, IGNTileLayer, CouchePolygonesWri, MarkerCompass */
+/* global ClusterPointsWri, ControlLayersPernament, IGNTileLayer, MarkerCompass */
 /* eslint-disable-next-line no-unused-vars */
 /* global positionStorageArray:writable */
 
@@ -120,8 +120,7 @@ function couchesDeFond(layerKeys) {
           '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       }),
 
-    /* //DCMM
-        TOP25: new IGNTileLayer(
+         TOP25: new IGNTileLayer(
           'https://data.geopf.fr/private/wmts?', {
             layer: 'GEOGRAPHICALGRIDSYSTEMS.MAPS',
             apikey: 'ign_scan_ws',
@@ -164,8 +163,7 @@ function couchesDeFond(layerKeys) {
             maxZoom: 19,
             attribution: '<a href="https://www.arcgis.com/"> ArcGIS (Esri)</a>',
           }),
-    */ //DCMM
-    'Photo Google': L.tileLayer(
+     'Photo Google': L.tileLayer(
       'https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
         subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
         maxZoom: 22,
@@ -174,7 +172,7 @@ function couchesDeFond(layerKeys) {
   };
 }
 
-// Couche overlay sélectionnable
+// Couches overlays sélectionnables
 /* eslint-disable-next-line no-unused-vars */
 const coucheItineraires = L.tileLayer(
   'https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', {
@@ -190,13 +188,10 @@ const coucheItineraires = L.tileLayer(
  **************************************************/
 //TODO documenter options
 //TODO faire une classe dérivée de L.Control.layers
+  //TODO remonter dans myLeaflet.js
 /* eslint-disable-next-line no-unused-vars */
-function addControlOverlays(
-  map,
-  categoriesCouches,
-  options,
-) {
-  //TODO remonter en myLeaflet.js
+function addControlOverlays(  map,overlays,  options={}) {
+  /*
   const overlays = {}, // Liste à fournir à L.control.layers
     typeDuNom = {}; // Traduction du titre de la ligne en type_id
 
@@ -229,18 +224,22 @@ function addControlOverlays(
 
         default:
           overlays[titre] = type.layer;
-      }
+      }   }
+console.log(overlays);//DCMM
 
-      // Affichage des lignes sélectionnées
-      /*//DCMM
-      if (sessionStorage[cat] &&
-        sessionStorage[cat].split(',').includes(type.id.toString()))
-        overlays[titre].addTo(map);
-      */
-    }
+// Sélecteur de couches de fond
+new ControlLayersPernament(
+  tileLayers, {
+    '<?=_("Itinéraires")?>': coucheItineraires,
+    //DCMM pas mémorisé
+  },
+).addTo(map);
+
+*/
 
   // Sélecteur de couche
-  L.control.layers(null, overlays).addTo(map);
+ //DCMM L.control.layers(null, overlays).addTo(map);
+new  ControlLayersPernament(null, overlays).addTo(map);
 
   // Cluster des points sélectionnés
   const clusterPoints = new ClusterPointsWri(

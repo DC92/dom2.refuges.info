@@ -49,7 +49,7 @@ if (polygoneAAfficher) {
   );
 
 /************************
- * COUCHES SUPERPOSÉES  *
+ * COUCHES VECTORIELLES *
  ************************/
 // CAS DE LA CARTE D'UNE ZONE (/nav/id_de_zone)
 if (polygoneAAfficher && polygoneAAfficher.id_polygone_type === 11) {
@@ -76,24 +76,39 @@ else {
 
   // Sélecteur de couches overlays
   addControlOverlays(map, {
-    // Liste des couches
     //DCMM /nav/massif les points ne cliquent pas / les massifs et régions ne dervraient pas cliquer
+    // Liste des couches
+    
+    ...couchesOverpass({
+      'OSM <?=_("hôtel")?>': 'hotel:["tourism"~"hotel|guest_house|chalet|hostel|apartment"]',
+      'OSM <?=_("camping")?>': 'camping:["tourism"="camp_site"]',
+      'OSM <?=_("point d\'eau")?>': 'point d\'eau:["natural"="spring"]({{bbox}});nwr["amenity"="drinking_water"]',
+      'OSM <?=_("ravitaillement")?>': 'ravitaillement:["shop"~"supermarket|convenience"]',
+      'OSM <?=_("parking")?>': 'parking:["amenity"="parking"]["access"!="private"]',
+      'OSM <?=_("bus")?>': 'bus:["highway"="bus_stop"]',
+    }, {
+      overpassApi: '<?=$config_wri["mapKeys"]["overpass"]??""?>',
+      iconApi: 'https://<?=$_SERVER["SERVER_NAME"]?>/images/icones/',
+    }),
+    
+    /*
     points: <?=json_encode($types_points)?>, //DCMM BUG n'est pas persistant dans les choix
     polygones: <?=json_encode($types_polygones)?>,
     <?php if(empty($vue->polygone)) {?> // Pour la carte d'accueil uniquement
     overpass: couchesOverpass({
       //TODO employer un codage moins bidouille !
       'hôtel': '["tourism"~"hotel|guest_house|chalet|hostel|apartment"]',
-      'camping': '["tourism"="camp_site"]',
-      'point d\'eau': '["natural"="spring"]({{bbox}});nwr["amenity"="drinking_water"]',
-      'ravitaillement': '["shop"~"supermarket|convenience"]',
-      'parking': '["amenity"="parking"]["access"!="private"]',
-      'bus': '["highway"="bus_stop"]',
+      '': '["tourism"="camp_site"]',
+      '': '["natural"="spring"]({{bbox}});nwr["amenity"="drinking_water"]',
+      '': '["shop"~"supermarket|convenience"]',
+      '': '["amenity"="parking"]["access"!="private"]',
+      '': '["highway"="bus_stop"]',
     }, {
       overpassApi: '<?=$config_wri["mapKeys"]["overpass"]??""?>',
       iconApi: 'https://<?=$_SERVER["SERVER_NAME"]?>/images/icones/',
     }),
     <?php } ?>
+    */
   }, {
     serveurAPI: 'https://<?=$_SERVER["SERVER_NAME"]?>',
     version: <?=$vue->version_features?>,
