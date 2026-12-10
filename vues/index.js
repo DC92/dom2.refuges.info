@@ -1,6 +1,5 @@
 //DCMM enlever les eslint
-//DCMM enlever //BEST remove *ElementChild
-//DCMM voir autres //TODO //BEST
+//DCMM fichiers data trace
 /**********************
  * CARTE ET CONTROLES *
  **********************/
@@ -45,7 +44,6 @@ if (polygoneAAfficher) {
   map.fitBounds(massifLayer.getBounds());
 } else
   // Place la carte au dernier emplacement visualisé
-  //TODO mettre dans un vrai contrôle mieux formalisé
   map.setView(
     [positionStorageArray[1], positionStorageArray[2]],
     positionStorageArray[0],
@@ -68,7 +66,7 @@ if (polygoneAAfficher && polygoneAAfficher.id_polygone_type === 11) {
         fillOpacity: 0.5, // Un peu plus visibles que sur les autres cartes car il n'y a que ça
       },
     }).addTo(map);
-  //TODO recadrer le <div> carte toujours sur la largeur de la page ou mettre quelque chose à gauche
+  //TODO il n'y a rien dans la colonne de gauche quand c'est un affichage de massif
 }
 
 // CARTE NORMALE (/) OU PAGE D'UN MASSIF (/nav/id_de_massif)
@@ -81,7 +79,7 @@ else {
   addControlOverlays(map, {
     //DCMM /nav/massif les points ne cliquent pas / les massifs et régions ne dervraient pas cliquer
     // Liste des couches
-    
+
     ...couchesOverpass({
       'OSM <?=_("hôtel")?>': 'hotel:["tourism"~"hotel|guest_house|chalet|hostel|apartment"]',
       'OSM <?=_("camping")?>': 'camping:["tourism"="camp_site"]',
@@ -93,13 +91,12 @@ else {
       overpassApi: '<?=$config_wri["mapKeys"]["overpass"]??""?>',
       iconApi: 'https://<?=$_SERVER["SERVER_NAME"]?>/images/icones/',
     }),
-    
-    /*
+
+    /*//DCMM
     points: <?=json_encode($types_points)?>, //DCMM BUG n'est pas persistant dans les choix
     polygones: <?=json_encode($types_polygones)?>,
     <?php if(empty($vue->polygone)) {?> // Pour la carte d'accueil uniquement
     overpass: couchesOverpass({
-      //TODO employer un codage moins bidouille !
       'hôtel': '["tourism"~"hotel|guest_house|chalet|hostel|apartment"]',
       '': '["tourism"="camp_site"]',
       '': '["natural"="spring"]({{bbox}});nwr["amenity"="drinking_water"]',
@@ -129,7 +126,6 @@ else {
 /*****************
  * LIEN D'EXPORT *
  *****************/
-//TODO remonter dans myLeaflet ??
 const exportCarteEl = document.getElementById('export-carte');
 
 // Mise à jour du bouton "exporter" quand la sélection change
@@ -141,12 +137,12 @@ map.on('layeradd moveend', (evt) => {
     cc = (coord) => Math.ceil(coord * 10000) / 10000;
 
   if (exportCarteEl) {
-    exportCarteEl.children[1].href = '/api/bbox' + //BEST remove *ElementChild
+    exportCarteEl.children[1].href = '/api/bbox' +
       '?type_points=' + sessionStorage.points +
       '&nb_points=all' +
       (polygoneAAfficher ? '&massif=' + polygoneAAfficher.id_polygone : '') +
       '&bbox=' + fc(bsw.lng) + ',' + fc(bsw.lat) + ',' + cc(bne.lng) + ',' + cc(bne.lat) +
-      '&format=' + exportCarteEl.firstElementChild.value; //BEST remove *ElementChild
+      '&format=' + exportCarteEl.firstElementChild.value;
 
     // Affiche seulement quand il y a quelque chose à exporter
     exportCarteEl.style.display = sessionStorage.points ? 'block' : 'none';
@@ -156,11 +152,9 @@ map.on('layeradd moveend', (evt) => {
 // Réponse au bouton "exporter"
 /* eslint-disable-next-line no-unused-vars */
 function copyExportLink() {
-  //TODO BUG affiche les ""
-  //TODO traiter les pages /nav massifs dans le lien export (critère polygone intersect)
+  //TODO /nav : ajouter le filtre &intersect=massif dans le lien export
   if (exportCarteEl)
-    navigator.clipboard.writeText(exportCarteEl.lastChild.href) //BEST remove *ElementChild
+    navigator.clipboard.writeText(exportCarteEl.lastChild.href)
     .then(() => alert('<?=json_encode(_("Lien copié dans le presse-papier"))?> :\n\n' +
-      exportCarteEl.lastChild.href)); //DCMM BUG undefined
-  //BEST remove *ElementChild
+      exportCarteEl.lastChild.href));
 }

@@ -9,7 +9,6 @@
  * Helpers *
  ***********/
 // Swap lon/lat between Leaflet to geoJson & GPX
-//TODO latLngToCoords(latlng: LatLng, precision?: Number|false): Position
 function flipLonLatRecursive(arrayOfLonLat) {
   if (Array.isArray(arrayOfLonLat) && typeof arrayOfLonLat[0] === 'number')
     return [arrayOfLonLat[1], arrayOfLonLat[0]];
@@ -30,7 +29,6 @@ function removeEmpty(obj) {
 }
 
 function roundBounds(bounds, decimals) {
-  //TODO .toFixed(decimals)
   const factor = 10 ** decimals,
     round = (num) => Math.round(num * factor) / factor,
     sw = bounds.getSouthWest(),
@@ -115,12 +113,11 @@ class GeoJsonAjaxBboxLayer extends L.MarkerClusterGroup {
  *     clic (boolean): redirects to the point's page    *
  *   ...options for GeoJsonAjaxBboxLayer                *
  ********************************************************/
- //DCMM revoir doc params, options
 /* eslint-disable-next-line no-unused-vars */
 class ClusterPointsWri extends GeoJsonAjaxBboxLayer {
   constructor(host, params = {}, options = {}) {
     super(host + (params.massif ? '/api/massif' : '/api/bbox'), {
-      'nb_points': 'all', //TODO masquage de la couche si limite de points atteinte
+      'nb_points': 'all',
       'type_points': params.typePoints,
       massif: params.massif,
       version: params.version,
@@ -132,7 +129,6 @@ class ClusterPointsWri extends GeoJsonAjaxBboxLayer {
           layer.bindTooltip(
             feature.properties.nom, {
               permanent: true,
-              //TODO ?? sticky: true,
               direction: 'center',
             }).openTooltip();
 
@@ -230,24 +226,21 @@ function couchesOverpass(definitionCouchesOverpass, options = {}) {
 
   // Couches OSM OverPass
   for (const [name, def] of Object.entries(definitionCouchesOverpass)) {
-    const query=def.split(':');
-//console.log(name);//DCMM
-//console.log(query);//DCMM
-//console.log(options);//DCMM
+    const query = def.split(':');
 
-const ll=new L.OverPassLayer({ //TODO label on hover
-        endPoint: options.overpassApi || 'https://overpass-api.de/api/',
-        query: '(nwr' + query[1] + '({{bbox}}););out center;',
-        markerIcon: L.icon({
-          iconUrl: options.iconApi + query[0]
-            .replaceAll('ô', 'o')
-            .replaceAll(/[^a-z]/gu, '') + '.svg',
-          iconSize: [24, 24],
-          iconAnchor: [12, 12],
-        }),
-        minZoom: 12,
-        minZoomIndicatorEnabled: false,
-      });
+    const ll = new L.OverPassLayer({ //TODO label on hover
+      endPoint: options.overpassApi || 'https://overpass-api.de/api/',
+      query: '(nwr' + query[1] + '({{bbox}}););out center;',
+      markerIcon: L.icon({
+        iconUrl: options.iconApi + query[0]
+          .replaceAll('ô', 'o')
+          .replaceAll(/[^a-z]/gu, '') + '.svg',
+        iconSize: [24, 24],
+        iconAnchor: [12, 12],
+      }),
+      minZoom: 12,
+      minZoomIndicatorEnabled: false,
+    });
 
     /*
     layers.push({
@@ -256,10 +249,9 @@ const ll=new L.OverPassLayer({ //TODO label on hover
       layer: ,
     });
     */
-  
-  layers[name]=ll;
+
+    layers[name] = ll;
   }
-  console.log(layers);//DCMM
 
   return layers;
 }
@@ -285,7 +277,7 @@ const ControlPolygonsUpload = L.Control.extend({
     buttonDiv.addEventListener('click', () => buttonDiv.classList.add('buttonSelected'));
 
     // A file has been selected
-    buttonDiv.lastChild.addEventListener('change', (evt) => { //BEST remove *ElementChild
+    buttonDiv.lastChild.addEventListener('change', (evt) => {
       const reader = new FileReader();
 
       reader.readAsText(evt.target.files[0]);
@@ -305,7 +297,7 @@ const ControlPolygonsUpload = L.Control.extend({
 
         // XML, KML, GML
         for (const match of fileText.matchAll(/coordinates>([0-9,. ]+)/gu))
-          polygonsCoords.push(flipLonLatRecursive(JSON.parse( //TODO flipLonLatRecursive -> L.polygon
+          polygonsCoords.push(flipLonLatRecursive(JSON.parse(
             '[[' + match[1].trim().replaceAll(' ', '],[') + ']]'
           )));
 
@@ -400,8 +392,7 @@ let positionStorageArray = []; // For use during the page lifetime.
 
 /* eslint-disable-next-line no-unused-vars */
 function positionStorageControl(map) {
-  //TODO BUG pourquoi doit elle être placée avant map.setView ?
-  // TODO transform in a true control + url hack permalink
+  //TODO pourquoi doit elle être placée avant map.setView ?
   ['baselayerchange', 'zoom', 'moveend'].forEach((eventName) =>
     map.on(eventName, () => {
       const baselayerSelector = document.querySelectorAll('.leaflet-control-layers-base input'),
@@ -410,7 +401,7 @@ function positionStorageControl(map) {
 
       for (const lsInputEl of baselayerSelector)
         if (lsInputEl.checked || !baseLayerName)
-          baseLayerName = lsInputEl.parentElement.lastChild.innerText.trim(); //BEST remove *ElementChild
+          baseLayerName = lsInputEl.parentElement.lastChild.innerText.trim();
 
       // Store the values to resume from the last position at the start of the next session (page, tab)
       positionStorageArray = [
@@ -468,7 +459,7 @@ class IGNTileLayer extends L.tileLayer {
  ************************************************/
 /* eslint-disable-next-line no-unused-vars */
 const ControlLayersPernament = L.Control.Layers.extend({
-  initialize: function(baseLayers= {}, overlays = {}, options = {}) {
+  initialize: function(baseLayers = {}, overlays = {}, options = {}) {
     L.Control.Layers.prototype.initialize.call(this, baseLayers, overlays, options);
 
     this._overlays = overlays;
@@ -497,11 +488,11 @@ const ControlLayersPernament = L.Control.Layers.extend({
 
       /* eslint-disable-next-line no-unused-vars */
       for (const [name, layer] of Object.entries(this._overlays))
-        if (layer.options.storage){
+        if (layer.options.storage) {
           res[layer.options.storage[0]] = []; // Init the category
-console.log(layer.options);//DCMM
+          console.log(layer.options); //DCMM
         }
-        
+
       map.eachLayer((layer) => { // Each displayed overlay
         if (layer.options.storage) // That must be saved
           res[layer.options.storage[0]].push(layer.options.storage[1]); // Add the id to the category

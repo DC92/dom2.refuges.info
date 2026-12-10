@@ -33,7 +33,7 @@ if(!empty($controlleur->url_decoupee[1])) {
 }
 
 // Récupère les soumissions du formulaire de modification de paramètres de massifs
-//TODO BUG ne réaffiche pas quand les champs sont modifiés
+//TODO BUG ne réaffiche pas la page quand les champs sont modifiés
 if (est_moderateur() and !empty($_POST))
   edit_info_polygone();
 

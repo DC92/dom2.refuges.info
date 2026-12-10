@@ -120,50 +120,49 @@ function couchesDeFond(layerKeys) {
           '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       }),
 
-         TOP25: new IGNTileLayer(
-          'https://data.geopf.fr/private/wmts?', {
-            layer: 'GEOGRAPHICALGRIDSYSTEMS.MAPS',
-            apikey: 'ign_scan_ws',
-          }),
-        'IGN plan': new IGNTileLayer(
-          'https://data.geopf.fr/wmts?', {
-            layer: 'GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2',
-            format: 'image/png',
-          }),
+    TOP25: new IGNTileLayer(
+      'https://data.geopf.fr/private/wmts?', {
+        layer: 'GEOGRAPHICALGRIDSYSTEMS.MAPS',
+        apikey: 'ign_scan_ws',
+      }),
+    'IGN plan': new IGNTileLayer(
+      'https://data.geopf.fr/wmts?', {
+        layer: 'GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2',
+        format: 'image/png',
+      }),
 
-        SwissTopo: L.tileLayer.wms(
-          'https://wms.geo.admin.ch/?', {
-            layers: 'ch.swisstopo.pixelkarte-farbe',
-            format: 'image/jpeg',
-            attribution: '<a href="https://map.geo.admin.ch/">SwissTopo</a> | ' +
-              '<a href="https://prod-swishop-s3.s3.eu-central-1.amazonaws.com/2022-04/symbols_fr_0.pdf">Légende</a>',
-            maxZoom: 18,
-          }),
-        //TODO Autriche (Kompass)
-        Espagne: new IGNTileLayer(
-          'https://www.ign.es/wmts/mapa-raster?', {
-            layer: 'MTN',
-            style: 'default',
-            tilematrixset: 'GoogleMapsCompatible',
-          }, {
-            attribution: '<a href="https://www.ign.es/">Instituto Geográfico Nacional</a>'
-          }),
+    SwissTopo: L.tileLayer.wms(
+      'https://wms.geo.admin.ch/?', {
+        layers: 'ch.swisstopo.pixelkarte-farbe',
+        format: 'image/jpeg',
+        attribution: '<a href="https://map.geo.admin.ch/">SwissTopo</a> | ' +
+          '<a href="https://prod-swishop-s3.s3.eu-central-1.amazonaws.com/2022-04/symbols_fr_0.pdf">Légende</a>',
+        maxZoom: 18,
+      }),
+    Espagne: new IGNTileLayer(
+      'https://www.ign.es/wmts/mapa-raster?', {
+        layer: 'MTN',
+        style: 'default',
+        tilematrixset: 'GoogleMapsCompatible',
+      }, {
+        attribution: '<a href="https://www.ign.es/">Instituto Geográfico Nacional</a>'
+      }),
 
-        'Photo Maxar': L.tileLayer.wms(
-          'https://api.mapbox.com/v4/mapbox.satellite/{z}/{x}/{y}@2x.webp?access_token=' + layerKeys.mapbox, {
-            maxZoom: 22,
-            attribution: '<a href="https://www.mapbox.com/"> Mapbox</a>',
-          }),
-        'Photo IGN': new IGNTileLayer(
-          'https://data.geopf.fr/wmts?', {
-            layer: 'ORTHOIMAGERY.ORTHOPHOTOS',
-          }),
-        'Photo ArcGIS': L.tileLayer(
-          'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-            maxZoom: 19,
-            attribution: '<a href="https://www.arcgis.com/"> ArcGIS (Esri)</a>',
-          }),
-     'Photo Google': L.tileLayer(
+    'Photo Maxar': L.tileLayer.wms(
+      'https://api.mapbox.com/v4/mapbox.satellite/{z}/{x}/{y}@2x.webp?access_token=' + layerKeys.mapbox, {
+        maxZoom: 22,
+        attribution: '<a href="https://www.mapbox.com/"> Mapbox</a>',
+      }),
+    'Photo IGN': new IGNTileLayer(
+      'https://data.geopf.fr/wmts?', {
+        layer: 'ORTHOIMAGERY.ORTHOPHOTOS',
+      }),
+    'Photo ArcGIS': L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: '<a href="https://www.arcgis.com/"> ArcGIS (Esri)</a>',
+      }),
+    'Photo Google': L.tileLayer(
       'https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
         subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
         maxZoom: 22,
@@ -186,12 +185,9 @@ const coucheItineraires = L.tileLayer(
  * Déclare le sélecteur et le rattache à la carte *
  * Gére la mémorisation des couches sélectionnées *
  **************************************************/
-//TODO documenter options
-//TODO faire une classe dérivée de L.Control.layers
-  //TODO remonter dans myLeaflet.js
 /* eslint-disable-next-line no-unused-vars */
-function addControlOverlays(  map,overlays,  options={}) {
-  /*
+function addControlOverlays(map, overlays, options = {}) {
+  /*//DCMM
   const overlays = {}, // Liste à fournir à L.control.layers
     typeDuNom = {}; // Traduction du titre de la ligne en type_id
 
@@ -238,8 +234,8 @@ new ControlLayersPernament(
 */
 
   // Sélecteur de couche
- //DCMM L.control.layers(null, overlays).addTo(map);
-new  ControlLayersPernament(null, overlays).addTo(map);
+  //DCMM L.control.layers(null, overlays).addTo(map);
+  new ControlLayersPernament(null, overlays).addTo(map);
 
   // Cluster des points sélectionnés
   const clusterPoints = new ClusterPointsWri(
@@ -270,7 +266,7 @@ new  ControlLayersPernament(null, overlays).addTo(map);
   if (options.externalContainer) {
     const conteneurSelecteurExterneEl = document.getElementById(options.externalContainer.containerElId),
       conteneurDeuxiemeSelecteurEl = document.querySelector(':has(>.leaflet-control-layers)')
-      .lastChild.lastChild, //BEST remove *ElementChild
+      .lastChild.lastChild,
       selecteursPointsEl = document.querySelector('.leaflet-control-layers-overlays:has(img)');
 
     if (conteneurSelecteurExterneEl && selecteursPointsEl)
@@ -281,7 +277,7 @@ new  ControlLayersPernament(null, overlays).addTo(map);
           else
             conteneurSelecteurExterneEl.insertBefore(
               selecteursPointsEl,
-              conteneurSelecteurExterneEl.firstElementChild //BEST remove *ElementChild
+              conteneurSelecteurExterneEl.firstElementChild
             );
         }));
   }
