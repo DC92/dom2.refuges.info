@@ -1,4 +1,4 @@
-/* global ClusterPointsWri, ControlLayersPernament, IGNTileLayer, MarkerCompass */
+/* global ClusterPointsWri, ControlLayersPermanent, IGNTileLayer, MarkerCompass */
 /* eslint-disable-next-line no-unused-vars */
 /* global positionStorageArray:writable */
 
@@ -91,8 +91,8 @@ function couchesDeFond(layerKeys) {
         attribution: '<a href="https://wiki.openstreetmap.org/wiki/OpenHikingMap"> OpenHikingMap</a> | ' +
           '<a href="https://openmaps.fr/map-legend/openhikingmap-legend.html">Légende</a>',
       }),
-    'AlpineQuest Topo': L.tileLayer( //DCMM KO
-      '/proxy/aq-topo/?x={x}&y={y}&z={z}', {
+    'AlpineQuest Topo': L.tileLayer(
+      'https://www.refuges.info/proxy/aq-topo/?x={x}&y={y}&z={z}', {
         maxZoom: 16,
         attribution: '<a href="https://alpinequest.net">AlpineQuest</a> | ' +
           '<a href="https://www.openstreetmap.org/copyright">OSM</a> | ' +
@@ -177,7 +177,7 @@ const coucheItineraires = L.tileLayer(
   'https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', {
     pane: 'overlayPane', // Permet l'affichage au dessus des baseLayers
     maxZoom: 18,
-    storage: ['tilesOverlays', 123], // Pseudo id permettant de mémoriser la sélection
+    storage: ['tilesOverlays', 1], // Pseudo id permettant de mémoriser la sélection
   });
 
 /**************************************************
@@ -187,55 +187,8 @@ const coucheItineraires = L.tileLayer(
  **************************************************/
 /* eslint-disable-next-line no-unused-vars */
 function addControlOverlays(map, overlays, options = {}) {
-  /*//DCMM
-  const overlays = {}, // Liste à fournir à L.control.layers
-    typeDuNom = {}; // Traduction du titre de la ligne en type_id
-
-  for (const [cat, ovl] of Object.entries(categoriesCouches))
-    for (const type of Object.values(ovl)) {
-      typeDuNom[type.nom_traduit] = type;
-      typeDuNom[type.nom_traduit].cat = cat;
-
-      const titre = (type.icone ?
-        '<img src="/images/icones/' + type.icone + '.svg"> ' :
-        '') + type.nom_traduit;
-
-      // Lignes du sélecteur
-      switch (cat) {
-        case 'points':
-          // Couche invisible sélectionnable permettant de récupérer l'état de la sélection
-          overlays[titre] = L.circle([0, 0], {
-            stroke: false,
-          });
-          break;
-
-        case 'polygones':
-          overlays[titre] = new CouchePolygonesWri(
-            options.serveurAPI, {
-              'type_polygon': type.id,
-            },
-            options,
-          );
-          break;
-
-        default:
-          overlays[titre] = type.layer;
-      }   }
-console.log(overlays);//DCMM
-
-// Sélecteur de couches de fond
-new ControlLayersPernament(
-  tileLayers, {
-    '<?=_("Itinéraires")?>': coucheItineraires,
-    //DCMM pas mémorisé
-  },
-).addTo(map);
-
-*/
-
   // Sélecteur de couche
-  //DCMM L.control.layers(null, overlays).addTo(map);
-  new ControlLayersPernament(null, overlays).addTo(map);
+  new ControlLayersPermanent(null, overlays).addTo(map);
 
   // Cluster des points sélectionnés
   const clusterPoints = new ClusterPointsWri(
@@ -243,7 +196,7 @@ new ControlLayersPernament(
       typePoints: sessionStorage.points, // Paramètre à mofifier dynamiquement
       massif: options.idPolygoneFiltre, // Si /nav/<n° massif> //DCMM BUG KO ????
     }, {
-      hide: !sessionStorage.points,
+      hide: !sessionStorage.points, // N'appelle pas ajax s'il n'y a pas de sélection
     }
   ).addTo(map);
 

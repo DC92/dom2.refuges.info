@@ -17,10 +17,9 @@ const tileLayers = couchesDeFond(<?=json_encode($config_wri['mapKeys'])?>),
 fondDecarteActif.addTo(map);
 
 // Sélecteur de couches de fond
-new ControlLayersPernament(
+new ControlLayersPermanent(
   tileLayers, {
     '<?=_("Itinéraires")?>': coucheItineraires,
-    //DCMM pas mémorisé
   },
 ).addTo(map);
 
@@ -52,7 +51,7 @@ if (polygoneAAfficher) {
 /************************
  * COUCHES VECTORIELLES *
  ************************/
-// CAS DE LA CARTE D'UNE ZONE (/nav/id_de_zone)
+// CAS DE LA CARTE D'UNE REGION (/nav/id_zone)
 if (polygoneAAfficher && polygoneAAfficher.id_polygone_type === 11) {
   new CouchePolygonesWri(
     'https://<?=$_SERVER["SERVER_NAME"]?>', {
@@ -75,46 +74,44 @@ else {
   if (polygoneAAfficher && polygoneAAfficher.id_polygone_type === 1)
     sessionStorage.points = typesPointsParDefaut;
 
+  const typesPoints = <?=json_encode($types_points)?>,
+    overlays = {};
+
+  typesPoints.forEach((definitionPoint) => {
+    const titre = '<img src="/images/icones/' + definitionPoint.icone + '.svg"> ' + definitionPoint.nom_traduit;
+
+    // Couche invisible sélectionnable permettant de récupérer l'état de la sélection
+    overlays[titre] = L.circle([0, 0], {
+      stroke: false,
+      storage: ['points', definitionPoint.id],
+    });
+  });
+
+  const definitionCouchesOverpass = {
+    'OSM <?=_("hôtel")?>': 'hotel:["tourism"~"hotel|guest_house|chalet|hostel|apartment"]',
+    'OSM <?=_("camping")?>': 'camping:["tourism"="camp_site"]',
+    'OSM <?=_("point d\'eau")?>': 'point d\'eau:["natural"="spring"]({{bbox}});nwr["amenity"="drinking_water"]',
+    'OSM <?=_("ravitaillement")?>': 'ravitaillement:["shop"~"supermarket|convenience"]',
+    'OSM <?=_("parking")?>': 'parking:["amenity"="parking"]["access"!="private"]',
+    'OSM <?=_("bus")?>': 'bus:["highway"="bus_stop"]',
+  };
+
+  // Couches OSM OverPass
+  // L'état des couches OverPass n'est pas mémorisé
+  for (const [name, definition] of Object.entries(definitionCouchesOverpass))
+    overlays[name] = overPassLayer(definition, {
+      overpassApi: '<?=$config_wri["mapKeys"]["overpass"]??""?>',
+      iconApi: 'https://<?=$_SERVER["SERVER_NAME"]?>/images/icones/',
+    });
+
   // Sélecteur de couches overlays
-  addControlOverlays(map, {
-    //DCMM /nav/massif les points ne cliquent pas / les massifs et régions ne dervraient pas cliquer
-    // Liste des couches
-
-    ...couchesOverpass({
-      'OSM <?=_("hôtel")?>': 'hotel:["tourism"~"hotel|guest_house|chalet|hostel|apartment"]',
-      'OSM <?=_("camping")?>': 'camping:["tourism"="camp_site"]',
-      'OSM <?=_("point d\'eau")?>': 'point d\'eau:["natural"="spring"]({{bbox}});nwr["amenity"="drinking_water"]',
-      'OSM <?=_("ravitaillement")?>': 'ravitaillement:["shop"~"supermarket|convenience"]',
-      'OSM <?=_("parking")?>': 'parking:["amenity"="parking"]["access"!="private"]',
-      'OSM <?=_("bus")?>': 'bus:["highway"="bus_stop"]',
-    }, {
-      overpassApi: '<?=$config_wri["mapKeys"]["overpass"]??""?>',
-      iconApi: 'https://<?=$_SERVER["SERVER_NAME"]?>/images/icones/',
-    }),
-
-    /*//DCMM
-    points: <?=json_encode($types_points)?>, //DCMM BUG n'est pas persistant dans les choix
-    polygones: <?=json_encode($types_polygones)?>,
-    <?php if(empty($vue->polygone)) {?> // Pour la carte d'accueil uniquement
-    overpass: couchesOverpass({
-      'hôtel': '["tourism"~"hotel|guest_house|chalet|hostel|apartment"]',
-      '': '["tourism"="camp_site"]',
-      '': '["natural"="spring"]({{bbox}});nwr["amenity"="drinking_water"]',
-      '': '["shop"~"supermarket|convenience"]',
-      '': '["amenity"="parking"]["access"!="private"]',
-      '': '["highway"="bus_stop"]',
-    }, {
-      overpassApi: '<?=$config_wri["mapKeys"]["overpass"]??""?>',
-      iconApi: 'https://<?=$_SERVER["SERVER_NAME"]?>/images/icones/',
-    }),
-    <?php } ?>
-    */
-  }, {
+  addControlOverlays(map, overlays, {
     serveurAPI: 'https://<?=$_SERVER["SERVER_NAME"]?>',
     version: <?=$vue->version_features?>,
     labels: true,
     clic: true,
     idPolygoneFiltre: polygoneAAfficher ? polygoneAAfficher.id_polygone : 0,
+
     // Externalise le sélecteur
     externalContainer: {
       containerElId: 'conteneur-selecteur-points',

@@ -218,42 +218,26 @@ class CouchePolygonesWri extends GeoJsonAjaxBboxLayer {
 }
 
 /**************************
- * Couches OSM - Overpass *
+ * Couches OSM - OverPass *
  **************************/
 /* eslint-disable-next-line no-unused-vars */
-function couchesOverpass(definitionCouchesOverpass, options = {}) {
-  const layers = {};
+function overPassLayer(definition, options = {}) {
+  const query = definition.split(':');
 
-  // Couches OSM OverPass
-  for (const [name, def] of Object.entries(definitionCouchesOverpass)) {
-    const query = def.split(':');
-
-    const ll = new L.OverPassLayer({ //TODO label on hover
-      endPoint: options.overpassApi || 'https://overpass-api.de/api/',
-      query: '(nwr' + query[1] + '({{bbox}}););out center;',
-      markerIcon: L.icon({
-        iconUrl: options.iconApi + query[0]
-          .replaceAll('ô', 'o')
-          .replaceAll(/[^a-z]/gu, '') + '.svg',
-        iconSize: [24, 24],
-        iconAnchor: [12, 12],
-      }),
-      minZoom: 12,
-      minZoomIndicatorEnabled: false,
-    });
-
-    /*
-    layers.push({
-      id: name, // Just to identify it
-      'nom_traduit': name,
-      layer: ,
-    });
-    */
-
-    layers[name] = ll;
-  }
-
-  return layers;
+  return new L.OverPassLayer({
+    endPoint: options.overpassApi || 'https://overpass-api.de/api/',
+    query: '(nwr' + query[1] + '({{bbox}}););out center;',
+    markerIcon: L.icon({
+      iconUrl: options.iconApi + query[0]
+        .replaceAll('ô', 'o')
+        .replaceAll(/[^a-z]/gu, '') + '.svg',
+      iconSize: [24, 24],
+      iconAnchor: [12, 12],
+    }),
+    minZoom: 12,
+    minZoomIndicatorEnabled: false,
+    //TODO label on hover
+  });
 }
 
 /**********************
@@ -458,7 +442,7 @@ class IGNTileLayer extends L.tileLayer {
  * Control.Layers with diplayed overlays saving *
  ************************************************/
 /* eslint-disable-next-line no-unused-vars */
-const ControlLayersPernament = L.Control.Layers.extend({
+const ControlLayersPermanent = L.Control.Layers.extend({
   initialize: function(baseLayers = {}, overlays = {}, options = {}) {
     L.Control.Layers.prototype.initialize.call(this, baseLayers, overlays, options);
 
@@ -488,13 +472,12 @@ const ControlLayersPernament = L.Control.Layers.extend({
 
       /* eslint-disable-next-line no-unused-vars */
       for (const [name, layer] of Object.entries(this._overlays))
-        if (layer.options.storage) {
+        if (layer.options.storage)
           res[layer.options.storage[0]] = []; // Init the category
-          console.log(layer.options); //DCMM
-        }
 
       map.eachLayer((layer) => { // Each displayed overlay
-        if (layer.options.storage) // That must be saved
+        if (layer.options.storage && // That must be saved
+          res[layer.options.storage[0]])
           res[layer.options.storage[0]].push(layer.options.storage[1]); // Add the id to the category
       });
 
