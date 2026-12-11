@@ -72,21 +72,41 @@ if (polygoneAAfficher && polygoneAAfficher.id_polygone_type === 11) {
 else {
   // Restaure l'affichage minimum des points du massif
   if (polygoneAAfficher && polygoneAAfficher.id_polygone_type === 1)
-    sessionStorage.points = typesPointsParDefaut;
+    sessionStorage.points = defautSelection.points;
 
   const typesPoints = <?=json_encode($types_points)?>,
     overlays = {};
 
   typesPoints.forEach((definitionPoint) => {
-    const titre = '<img src="/images/icones/' + definitionPoint.icone + '.svg"> ' + definitionPoint.nom_traduit;
+    const titre =
+      '<img src="/images/icones/' + definitionPoint.icone + '.svg"> ' +
+      definitionPoint.nom_traduit;
 
     // Couche invisible sélectionnable permettant de récupérer l'état de la sélection
     overlays[titre] = L.circle([0, 0], {
       stroke: false,
-      storage: ['points', definitionPoint.id],
+      storage: ['points', definitionPoint.id], // Mémorisation de la sélection
     });
   });
 
+  // Couches polygones
+  const definitionCouchesPolygones = {
+    '<?=_("Massifs")?>': 1,
+    '<?=_("Régions")?>': 11,
+  };
+
+  for (const [name, id] of Object.entries(definitionCouchesPolygones))
+    overlays[name] = new CouchePolygonesWri(
+      'https://<?=$_SERVER["SERVER_NAME"]?>', {
+        'type_polygon': id,
+        version: <?=$vue->version_features?>,
+      }, {
+        labels: true,
+        clic: true,
+        storage: ['polygones', id],
+      });
+
+  // Couches OSM OverPass
   const definitionCouchesOverpass = {
     'OSM <?=_("hôtel")?>': 'hotel:["tourism"~"hotel|guest_house|chalet|hostel|apartment"]',
     'OSM <?=_("camping")?>': 'camping:["tourism"="camp_site"]',
@@ -96,12 +116,11 @@ else {
     'OSM <?=_("bus")?>': 'bus:["highway"="bus_stop"]',
   };
 
-  // Couches OSM OverPass
-  // L'état des couches OverPass n'est pas mémorisé
   for (const [name, definition] of Object.entries(definitionCouchesOverpass))
     overlays[name] = overPassLayer(definition, {
       overpassApi: '<?=$config_wri["mapKeys"]["overpass"]??""?>',
       iconApi: 'https://<?=$_SERVER["SERVER_NAME"]?>/images/icones/',
+      // L'état des couches OverPass n'est pas mémorisé
     });
 
   // Sélecteur de couches overlays

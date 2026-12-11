@@ -10,12 +10,14 @@
 /**********************************
  * POSITION ET COUCHES PAR DÉFAUT *
  **********************************/
-for (const [nom, defaut] of Object.entries({
-    position: '5/46/5', // Zoom/lat/lon/baselayer
-    points: '7,9,10', // Cabanes, ...
-    polygones: '1', // Massifs, ...
-    tilesOverlays: '',
-  }))
+const defautSelection = {
+  position: '5/46/5', // Zoom/lat/lon/baselayer
+  points: '7,9,10', // Cabanes, ...
+  polygones: '1', // Massifs, ...
+  tilesOverlays: '', // Itinéraires
+};
+
+for (const [nom, defaut] of Object.entries(defautSelection))
   if (typeof sessionStorage[nom] === 'undefined') // Mémoire en cours de session
     // En début de session, on repart de la position de la dernière session
     sessionStorage[nom] = typeof localStorage[nom] === 'string' ? localStorage[nom] :
@@ -194,9 +196,11 @@ function addControlOverlays(map, overlays, options = {}) {
   const clusterPoints = new ClusterPointsWri(
     options.serveurAPI, {
       typePoints: sessionStorage.points, // Paramètre à mofifier dynamiquement
-      massif: options.idPolygoneFiltre, // Si /nav/<n° massif> //DCMM BUG KO ????
+      massif: options.idPolygoneFiltre, // Si /nav/<n° massif>
     }, {
       hide: !sessionStorage.points, // N'appelle pas ajax s'il n'y a pas de sélection
+      labels: true,
+      clic: true,
     }
   ).addTo(map);
 
