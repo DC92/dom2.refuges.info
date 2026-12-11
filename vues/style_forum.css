@@ -81,3 +81,16 @@ a[href*="contactadmin"],
 .style-switch {
   display: none;
 }
+
+/* Bandeau du formulaire de contact (extension rmcgirr83/contactadmin) : ses couleurs fixes sont remplacées par celles du thème clair/sombre.
+   Ici et non dans prosilver_fr, dont les fichiers sont remplacés à chaque upgrade phpBB. */
+html .contactpanel {
+	background-color: var(--color03);
+	color: var(--color13);
+}
+
+/* Bouton clair/sombre de prosilver_fr : il ne changeait que le forum, pas le reste du site.
+   Le thème suit le réglage du navigateur (voir aussi l'extension RefugesInfo/couplage). */
+li:has(> #switch-theme) {
+  display: none;
+}
