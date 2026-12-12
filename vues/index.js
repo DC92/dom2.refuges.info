@@ -1,5 +1,4 @@
 //DCMM enlever les eslint
-//DCMM fichiers data trace
 /**********************
  * CARTE ET CONTROLES *
  **********************/
@@ -65,7 +64,6 @@ if (polygoneAAfficher && polygoneAAfficher.id_polygone_type === 11) {
         fillOpacity: 0.5, // Un peu plus visibles que sur les autres cartes car il n'y a que ça
       },
     }).addTo(map);
-  //TODO il n'y a rien dans la colonne de gauche quand c'est un affichage de massif
 }
 
 // CARTE NORMALE (/) OU PAGE D'UN MASSIF (/nav/id_de_massif)
@@ -89,39 +87,41 @@ else {
     });
   });
 
-  // Couches polygones
-  const definitionCouchesPolygones = {
-    '<?=_("Massifs")?>': 1,
-    '<?=_("Régions")?>': 11,
-  };
+  if (!polygoneAAfficher) {
+    // Couches polygones
+    const definitionCouchesPolygones = {
+      '<?=_("Massifs")?>': 1,
+      '<?=_("Régions")?>': 11,
+    };
 
-  for (const [name, id] of Object.entries(definitionCouchesPolygones))
-    overlays[name] = new CouchePolygonesWri(
-      'https://<?=$_SERVER["SERVER_NAME"]?>', {
-        'type_polygon': id,
-        version: <?=$vue->version_features?>,
-      }, {
-        labels: true,
-        clic: true,
-        storage: ['polygones', id],
+    for (const [name, id] of Object.entries(definitionCouchesPolygones))
+      overlays[name] = new CouchePolygonesWri(
+        'https://<?=$_SERVER["SERVER_NAME"]?>', {
+          'type_polygon': id,
+          version: <?=$vue->version_features?>,
+        }, {
+          labels: true,
+          clic: true,
+          storage: ['polygones', id],
+        });
+
+    // Couches OSM OverPass
+    const definitionCouchesOverpass = {
+      'OSM <?=_("hôtel")?>': 'hotel:["tourism"~"hotel|guest_house|chalet|hostel|apartment"]',
+      'OSM <?=_("camping")?>': 'camping:["tourism"="camp_site"]',
+      'OSM <?=_("point d\'eau")?>': 'point d\'eau:["natural"="spring"]({{bbox}});nwr["amenity"="drinking_water"]',
+      'OSM <?=_("ravitaillement")?>': 'ravitaillement:["shop"~"supermarket|convenience"]',
+      'OSM <?=_("parking")?>': 'parking:["amenity"="parking"]["access"!="private"]',
+      'OSM <?=_("bus")?>': 'bus:["highway"="bus_stop"]',
+    };
+
+    for (const [name, definition] of Object.entries(definitionCouchesOverpass))
+      overlays[name] = overPassLayer(definition, {
+        overpassApi: '<?=$config_wri["mapKeys"]["overpass"]??""?>',
+        iconApi: 'https://<?=$_SERVER["SERVER_NAME"]?>/images/icones/',
+        // L'état des couches OverPass n'est pas mémorisé
       });
-
-  // Couches OSM OverPass
-  const definitionCouchesOverpass = {
-    'OSM <?=_("hôtel")?>': 'hotel:["tourism"~"hotel|guest_house|chalet|hostel|apartment"]',
-    'OSM <?=_("camping")?>': 'camping:["tourism"="camp_site"]',
-    'OSM <?=_("point d\'eau")?>': 'point d\'eau:["natural"="spring"]({{bbox}});nwr["amenity"="drinking_water"]',
-    'OSM <?=_("ravitaillement")?>': 'ravitaillement:["shop"~"supermarket|convenience"]',
-    'OSM <?=_("parking")?>': 'parking:["amenity"="parking"]["access"!="private"]',
-    'OSM <?=_("bus")?>': 'bus:["highway"="bus_stop"]',
-  };
-
-  for (const [name, definition] of Object.entries(definitionCouchesOverpass))
-    overlays[name] = overPassLayer(definition, {
-      overpassApi: '<?=$config_wri["mapKeys"]["overpass"]??""?>',
-      iconApi: 'https://<?=$_SERVER["SERVER_NAME"]?>/images/icones/',
-      // L'état des couches OverPass n'est pas mémorisé
-    });
+  }
 
   // Sélecteur de couches overlays
   addControlOverlays(map, overlays, {

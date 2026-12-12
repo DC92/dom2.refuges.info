@@ -54,6 +54,7 @@ class GeoJsonAjaxBboxLayer extends L.MarkerClusterGroup {
       spiderfyOnMaxZoom: true, // Overlapping markers will spiderfy when clicked
       showCoverageOnHover: false, // Hides the cluster bounds polygon
       maxClusterRadius: 30, // Adjust the number of points versus clusters
+      ...options,
     });
 
     this._url = url;
@@ -176,6 +177,7 @@ class ClusterPointsWri extends GeoJsonAjaxBboxLayer {
 class CouchePolygonesWri extends GeoJsonAjaxBboxLayer {
   constructor(host, params = {}, options = {}) {
     super(host + '/api/polygones', params, {
+      ...options,
       onEachFeature: (feature, layer) => {
         // Labels
         //TODO label on hover
