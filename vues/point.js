@@ -1,3 +1,4 @@
+// Initialisation de la carte
 const map = L.map('carte-point');
 
 controlesComuns(map).forEach((control) => control.addTo(map));
@@ -24,7 +25,8 @@ const clusterPoints = new ClusterPointsWri(
   'https://<?=$_SERVER["SERVER_NAME"]?>', {
     typePoints: 'all',
   }, {
-    labels: true, //DCMM n'affiche pas
+    labels: true,
+    clic: true,
   }
 ).addTo(map);
 

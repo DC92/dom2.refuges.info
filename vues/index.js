@@ -1,4 +1,3 @@
-//DCMM enlever les eslint
 /**********************
  * CARTE ET CONTROLES *
  **********************/
@@ -168,7 +167,6 @@ map.on('layeradd moveend', (evt) => {
 // Réponse au bouton "exporter"
 /* eslint-disable-next-line no-unused-vars */
 function copyExportLink() {
-  //TODO /nav : ajouter le filtre &intersect=massif dans le lien export
   if (exportCarteEl)
     navigator.clipboard.writeText(exportCarteEl.lastChild.href)
     .then(() => alert('<?=json_encode(_("Lien copié dans le presse-papier"))?> :\n\n' +

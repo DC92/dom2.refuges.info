@@ -1,5 +1,9 @@
 <?php
 // Editeur de massifs
+//TODO BUG ne réaffiche pas la page quand les champs sont modifiés
+//DOM c'est un problème de contrôleur assez ancien
+//DOM le traitement des données post remontées doit avoir lieu après l'extraction du polygone à afficher
+//DOM mais je n'ai pas trouvé où et commenr se fait ce traitement
 
 if (!est_moderateur()) {
   $vue->type="page_simple";
@@ -33,7 +37,6 @@ if(!empty($controlleur->url_decoupee[1])) {
 }
 
 // Récupère les soumissions du formulaire de modification de paramètres de massifs
-//TODO BUG ne réaffiche pas la page quand les champs sont modifiés
 if (est_moderateur() and !empty($_POST))
   edit_info_polygone();
 
