@@ -4,8 +4,8 @@
   "author": "Dominique Cavailhez",
   "type": "module",
   "scripts": {
-    "lint": "npx eslint *.js leaflet/*.js vues/_cartes*.js vues/index.js vues/point.js vues/edit.js",
-    "beautify": "js-beautify -s=2 *.js* leaflet/*.[chj]* vues/_cartes*.js vues/index.js vues/point.js vues/edit.js vues/style_pages.css"
+    "lint": "npx eslint *.js leaflet/2.0/*.js *.js leaflet/*.js vues/_cartes*.js",
+    "beautify": "js-beautify -s=2 *.js* leaflet/*.[chj]* leaflet/2.0/*.[chj]* vues/_cartes*.js vues/index.js vues/point.js vues/edit.js vues/style_pages.css"
   },
   "dependencies": {
     "eslint": "latest",
