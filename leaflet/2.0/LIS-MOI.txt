@@ -1,0 +1,6 @@
+ecrit moi une page web avec leaflet 2.0 identique à celle de https://www.refuges.info/
+
+ecrit moi une page web avec une carte leaflet 2.0 identique à la carte de https://www.refuges.info/
+
+ecrit moi le code d'une page web avec une carte leaflet 2.0 incorporant les icones de la carte de la page https://www.refuges.info/
+
