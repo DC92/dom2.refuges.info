@@ -10,7 +10,7 @@ import {
 //import { Control, DomUtil } from 'leaflet';
 
 export class CursorCoordinatesControl extends Control {
-  // Remplace l'ancien objet "options" de Leaflet 1.x
+  //TODO ne rien afficher qnd le curseur est out
   static defaultOptions = {
     position: 'bottomleft',
     decimals: 5,

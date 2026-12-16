@@ -25,3 +25,5 @@ new GpsControl({
   position: 'topleft',
   watch: true // Passez à false pour une localisation ponctuelle au clic
 }).addTo(map);
+
+//TODO il n'y a pas de Geoman L.2.0

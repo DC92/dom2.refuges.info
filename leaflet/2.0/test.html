@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refuges.info — Leaflet 2.0 BBOX MarkerCluster</title>
+
+  <!-- Leaflet 2.0 & MarkerCluster 2.0 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://www.refuges.info/leaflet/markercluster/dist2.0/MarkerCluster.Default.css?md=0679a4" />
+
+  <style>
+    html,
+    body,
+    #map {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+
+  <!-- Import Map for Leaflet 2.0 & MarkerCluster 2.0 ES Modules -->
+  <script type="importmap">
+    {
+      "imports": {
+        "leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js",
+        "markercluster": "https://cdn.jsdelivr.net/npm/leaflet.markercluster@2.0.0/dist/leaflet.markercluster.js"
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <div id="map"></div>
+
+  <script type="module">
+    import {
+      LeafletMap,
+      TileLayer,
+      GeoJSON
+    } from 'leaflet';
+    import {
+      MarkerClusterGroup
+    } from 'markercluster';
+
+    // 1. Initialize Leaflet 2.0 Map
+    const map = new LeafletMap('map').setView([45.1885, 5.7245], 11);
+
+    new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    // 2. Initialize MarkerClusterGroup v2.0
+    const clusterGroup = new MarkerClusterGroup({
+      chunkedLoading: true,
+      maxClusterRadius: 50,
+    });
+    map.addLayer(clusterGroup);
+
+    let abortController = null;
+    let debounceTimer = null;
+
+    // 3. Fetch only points inside the current map bounding box
+    async function loadRefugesInBbox() {
+      // Cancel any previous in-flight request when the user pans/zooms again
+      if (abortController) {
+        abortController.abort();
+      }
+      abortController = new AbortController();
+
+      // Convert Leaflet bounds to Refuges.info format: west,south,east,north
+      const bounds = map.getBounds();
+      const bbox = [
+        bounds.getWest().toFixed(5),
+        bounds.getSouth().toFixed(5),
+        bounds.getEast().toFixed(5),
+        bounds.getNorth().toFixed(5)
+      ].join(',');
+
+      /*https://www.refuges.info/api/bbox?
+      nb_points=all
+      type_points=7%2C10%2C9%2C29%2C23%2C3%2C28
+      massif=0
+      version=1797437173
+      cache=604800
+      bbox=-11.46973%2C30.29702%2C27.55371%2C61.2068
+      cluster=1.758
+      */
+
+      //https://refuges.info/?bbox=5.56801%2C44.96043%2C5.88112%2C45.41532&format=geojson&detail=simple&nb_points=500
+      //https://www.refuges.info/api/bbox?bbox=-0.52734%2C27.80021%2C19.51172%2C57.30279&format=geojson&detail=simple&nb_points=500
+
+      const url = new URL('https://www.refuges.info/api/bbox');
+      url.searchParams.set('bbox', bbox);
+      url.searchParams.set('format', 'geojson');
+      url.searchParams.set('detail', 'simple');
+      url.searchParams.set('nb_points', 'all');
+
+      try {
+        const response = await fetch(url, {
+          signal: abortController.signal
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const geojson = await response.json();
+
+        const geoJsonLayer = new GeoJSON(geojson, {
+          onEachFeature: (feature, layer) => {
+            const p = feature.properties || {};
+            const name = p.nom || 'Point sans nom';
+            const type = p.type?.valeur || '';
+            const alt = p.coord?.alt ? `${p.coord.alt} m` : '';
+            const places = p.places?.valeur != null ? `<br>Places : ${p.places.valeur}` : '';
+            const link = p.lien ?
+              `<br><a href="${p.lien}" target="_blank" rel="noopener">Voir la fiche</a>` :
+              '';
+
+            layer.bindPopup(`<strong>${name}</strong><br>${type} ${alt ? `(${alt})` : ''}${places}${link}`);
+          }
+        });
+
+        // Replace markers with those strictly inside the current viewport
+        clusterGroup.clearLayers();
+        clusterGroup.addLayer(geoJsonLayer);
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          console.error('Erreur API Refuges.info :', err);
+        }
+      }
+    }
+
+    // Debounce moveend events (300 ms) so rapid zooming doesn't spam the API
+    function scheduleBboxReload() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(loadRefugesInBbox, 300);
+    }
+
+    loadRefugesInBbox();
+    map.on('moveend', scheduleBboxReload);
+  </script>
+</body>
+
+</html>
