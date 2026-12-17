@@ -1,15 +1,8 @@
 //TODO ne prend pas en compte les traductions
+import * as L from 'leaflet';
+import * as MarkerCluster from 'markercluster';
 
-import {
-  Control,
-  Marker,
-  Circle,
-  DomUtil,
-  DomEvent
-} from 'leaflet';
-//import { Control, DomUtil } from 'leaflet';
-
-export class CursorCoordinatesControl extends Control {
+export class CursorCoordinatesControl extends L.Control {
   //TODO ne rien afficher qnd le curseur est out
   static defaultOptions = {
     position: 'bottomleft',
@@ -27,7 +20,7 @@ export class CursorCoordinatesControl extends Control {
 
   onAdd(map) {
     // Création du conteneur avec les classes CSS natives de Leaflet
-    this._container = DomUtil.create('div', 'leaflet-control leaflet-bar cursor-coords-control');
+    this._container = L.DomUtil.create('div', 'leaflet-control leaflet-bar cursor-coords-control');
     this._container.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
     this._container.style.padding = '4px 8px';
     this._container.style.fontFamily = 'monospace';
@@ -67,7 +60,7 @@ export class CursorCoordinatesControl extends Control {
 /**
  * Module GPS dérivé de la classe Control de Leaflet 2.0
  */
-export class GpsControl extends Control {
+export class GpsControl extends L.Control {
   static defaultOptions = {
     position: 'topleft',
     maxZoom: 16,
@@ -87,23 +80,23 @@ export class GpsControl extends Control {
     this._map = map;
 
     // Création du conteneur HTML du contrôle
-    this._container = DomUtil.create('div', 'leaflet-control-gps leaflet-bar');
-    this._button = DomUtil.create('button', '', this._container);
+    this._container = L.DomUtil.create('div', 'leaflet-control-gps leaflet-bar');
+    this._button = L.DomUtil.create('button', '', this._container);
     this._button.type = 'button';
     this._button.title = 'Me localiser';
     this._button.setAttribute('aria-label', 'Me localiser');
     this._button.innerHTML = '📍';
 
     // Empêche la propagation des clics/zooms vers la carte
-    DomEvent.disableClickPropagation(this._container);
-    DomEvent.on(this._button, 'click', this._toggleLocation, this);
+    L.DomEvent.disableClickPropagation(this._container);
+    L.DomEvent.on(this._button, 'click', this._toggleLocation, this);
 
     return this._container;
   }
 
   onRemove() {
     this._stopTracking();
-    DomEvent.off(this._button, 'click', this._toggleLocation, this);
+    L.DomEvent.off(this._button, 'click', this._toggleLocation, this);
     this._clearLayers();
   }
 
@@ -171,7 +164,7 @@ export class GpsControl extends Control {
       this._marker.setLatLng(latlng);
       this._marker.getPopup().setContent(`Vous êtes ici (précision : ~${Math.round(accuracy)} m)`);
     } else {
-      this._marker = new Marker(latlng)
+      this._marker = new L.Marker(latlng)
         .addTo(this._map)
         .bindPopup(`Vous êtes ici (précision : ~${Math.round(accuracy)} m)`);
     }
@@ -181,7 +174,7 @@ export class GpsControl extends Control {
       this._accuracyCircle.setLatLng(latlng);
       this._accuracyCircle.setRadius(accuracy);
     } else {
-      this._accuracyCircle = new Circle(latlng, {
+      this._accuracyCircle = new L.Circle(latlng, {
         radius: accuracy,
         color: '#0284c7',
         fillColor: '#38bdf8',
@@ -220,4 +213,80 @@ export class GpsControl extends Control {
       this._accuracyCircle = null;
     }
   }
+}
+
+// 2. Initialize MarkerClusterGroup v2.0
+export function mcg(map) {
+  const clusterGroup = new MarkerCluster.MarkerClusterGroup({
+    chunkedLoading: true,
+    maxClusterRadius: 50,
+  });
+  map.addLayer(clusterGroup);
+
+  let abortController = null;
+  let debounceTimer = null;
+
+  // 3. Fetch only points inside the current map bounding box
+  async function loadRefugesInBbox() {
+    // Cancel any previous in-flight request when the user pans/zooms again
+    if (abortController) {
+      abortController.abort();
+    }
+    abortController = new AbortController();
+
+    // Convert Leaflet bounds to Refuges.info format: west,south,east,north
+    const bounds = map.getBounds();
+    const bbox = [
+      bounds.getWest().toFixed(5),
+      bounds.getSouth().toFixed(5),
+      bounds.getEast().toFixed(5),
+      bounds.getNorth().toFixed(5)
+    ].join(',');
+
+    const url = new URL('https://www.refuges.info/api/bbox');
+    url.searchParams.set('bbox', bbox);
+    url.searchParams.set('format', 'geojson');
+    url.searchParams.set('detail', 'simple');
+    url.searchParams.set('nb_points', 'all');
+
+    try {
+      const response = await fetch(url, {
+        signal: abortController.signal
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const geojson = await response.json();
+
+      const geoJsonLayer = new L.GeoJSON(geojson, {
+        onEachFeature: (feature, layer) => {
+          const p = feature.properties || {};
+          const name = p.nom || 'Point sans nom';
+          const type = p.type?.valeur || '';
+          const alt = p.coord?.alt ? `${p.coord.alt} m` : '';
+          const places = p.places?.valeur !== null ? `<br>Places : ${p.places.valeur}` : '';
+          const link = p.lien ?
+            `<br><a href="${p.lien}" target="_blank" rel="noopener">Voir la fiche</a>` :
+            '';
+
+          layer.bindPopup(`<strong>${name}</strong><br>${type} ${alt ? `(${alt})` : ''}${places}${link}`);
+        }
+      });
+
+      // Replace markers with those strictly inside the current viewport
+      clusterGroup.clearLayers();
+      clusterGroup.addLayer(geoJsonLayer);
+    } catch (err) {
+      if (err.name !== 'AbortError') {
+        console.error('Erreur API Refuges.info :', err);
+      }
+    }
+  }
+
+  // Debounce moveend events (300 ms) so rapid zooming doesn't spam the API
+  function scheduleBboxReload() {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(loadRefugesInBbox, 300);
+  }
+
+  loadRefugesInBbox();
+  map.on('moveend', scheduleBboxReload);
 }
