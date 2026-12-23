@@ -139,6 +139,7 @@ $lang = array_merge($lang, array(
 	'USERNAME_BEGINS_WITH'	=> 'Nome utente inizia per',
 	'USER_ADMIN'			=> 'Amministra utente',
 	'USER_BAN'				=> 'Effettua ban',
+	'USER_BANNED'			=> 'Bannato',
 	'USER_FORUM'			=> 'Statistiche utente',
 	'USER_LAST_REMINDED'	=> array(
 		0		=> 'Nessun sollecito inviato in questo momento',

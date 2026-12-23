@@ -375,9 +375,9 @@ $lang = array_merge($lang, array(
 	'ERROR_MBSTRING_ENCODING_TRANSLATION'			=> 'La codifica trasparente dei caratteri non è correttamente configurata',
 	'ERROR_MBSTRING_ENCODING_TRANSLATION_EXPLAIN'	=> '<var>mbstring.encoding_translation</var> deve essere impostata su 0. Puoi controllare il valore corrente nella pagina <samp>Informazioni *php</samp>.',
 	'ERROR_MBSTRING_HTTP_INPUT'						=> 'La codifica HTTP dei caratteri in ingresso non è correttamente configurata',
-	'ERROR_MBSTRING_HTTP_INPUT_EXPLAIN'				=> '<var>mbstring.http_input</var> deve essere lasciato vuoto. Puoi controllare il valore corrente nella pagina <samp>Informazioni *php</samp>.',
+	'ERROR_MBSTRING_HTTP_INPUT_EXPLAIN'				=> '<var>mbstring.http_input</var> deve essere lasciato vuoto o impostato su <samp>UTF-8</samp>. Puoi controllare il valore attuale nella pagina <samp>Informazioni PHP</samp>.',
 	'ERROR_MBSTRING_HTTP_OUTPUT'					=> 'La codifica HTTP dei caratteri in uscita non è correttamente configurata',
-	'ERROR_MBSTRING_HTTP_OUTPUT_EXPLAIN'			=> '<var>mbstring.http_output</var> deve essere lasciato vuoto. Puoi controllare il valore corrente nella pagina <samp>Informazioni *php</samp>.',
+	'ERROR_MBSTRING_HTTP_OUTPUT_EXPLAIN'			=> '<var>mbstring.http_output</var> deve essere lasciato vuoto o impostato su <samp>UTF-8</samp>. Puoi controllare il valore attuale nella pagina <samp>Informazioni PHP</samp>.',
     'ERROR_DEFAULT_CHARSET'							=> 'Il set di caratteri predefinito non è configurato correttamente',
 	'ERROR_DEFAULT_CHARSET_EXPLAIN'					=> '<var>set di caratteri predefinito</var> deve essere impostato su <samp>UTF-8</samp>. Puoi controllare il valore corrente nella pagina <samp>Informazioni *php</samp>.',
 	

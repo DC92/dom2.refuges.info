@@ -119,6 +119,7 @@ $lang = array_merge($lang, array(
 		2	=> '%d mensajes',
 	),
 	'VIEW_UNREAD_POST'		=> 'Primer mensaje sin leer',
+	'VOTE_ALREADY_CAST'		=> 'Ya has votado en esta encuesta.',
 	'VOTE_SUBMITTED'		=> 'Tu voto ha sido enviado',
 	'VOTE_CONVERTED'		=> 'El cambio de voto no está soportado en encuestas convertidas.',
 ));

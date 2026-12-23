@@ -64,7 +64,6 @@ $lang = array_merge($lang, array(
 	'ACCOUNT_DEACTIVATED'			=> 'Tu cuenta ha sido desactivada manualmente y solo puede ser reactivada por la Administración.',
 	'ACP'							=> 'Ir al Panel de Control de Administración (PCA)',
 	'ACP_SHORT'						=> 'PCA',
-	'ACTIVATION_ALREADY_SENT'		=> 'El correo electrónico de activación ya ha sido enviado a tu dirección de correo electrónico. Puedes volver a intentarlo después de 24 horas. Si continúas teniendo problemas para activar tu cuenta, contacta con un Administrador del foro.',
 	'ACTIVE'						=> 'Activo',
 	'ACTIVE_ERROR'					=> 'El usuario especificado está inactivo de momento. Si tienes problemas para activar tu cuenta, por favor contacta con la Administración del sitio.',
 	'ADMINISTRATOR'					=> 'Administrador',
@@ -101,7 +100,7 @@ $lang = array_merge($lang, array(
 	'AUTH_PROVIDER_OAUTH_SERVICE_BITLY'						=> 'Bitly',
 	'AUTH_PROVIDER_OAUTH_SERVICE_FACEBOOK'					=> 'Facebook',
 	'AUTH_PROVIDER_OAUTH_SERVICE_GOOGLE'					=> 'Google',
-	'AUTH_PROVIDER_OAUTH_SERVICE_TWITTER'					=> 'Twitter',
+	'AUTH_PROVIDER_OAUTH_SERVICE_TWITTER'					=> 'X',
 	'AUTH_PROVIDER_OAUTH_TOKEN_ERROR_NOT_STORED'			=> 'Muestra de OAuth no almacenado.',
 	'AUTH_PROVIDER_OAUTH_TOKEN_ERROR_INCORRECTLY_STORED'	=> 'Muestra de OAuth incorrectamente almacenado.',
 	'AVATAR_DISALLOWED_CONTENT'		=> 'La subida fue rechazada porque el archivo a subir fue identificado como un posible vector de ataque.',
@@ -185,6 +184,7 @@ $lang = array_merge($lang, array(
 	'CONFIRM_CODE'			=> 'Código de confirmación',
 	'CONFIRM_CODE_EXPLAIN'	=> 'Introduce el código exactamente como lo ves en la imagen. Las letras no son sensibles a las mayúsculas y minúsculas.',
 	'CONFIRM_CODE_WRONG'	=> 'El código de confirmación que has introducido es incorrecto.',
+	'CONFIRM_EXPIRED'		=> 'Esta confirmación ha caducado. Por favor, vuelve a confirmarla.<br><br>%s',
 	'CONFIRM_OPERATION'		=> '¿Estás seguro de querer realizar esta operación?',
 	'CONFIRM_AVATAR_DELETE' => '¿Estás seguro de querer borrar este avatar?',
 	'CONGRATULATIONS'		=> 'Felicidades para',
@@ -338,6 +338,7 @@ $lang = array_merge($lang, array(
 		2	=> '%d invitados',
 	),
 	'G_ADMINISTRATORS'	=> 'Administradores',
+	'G_AI_CRAWLERS'		=> 'Robots de IA',
 	'G_BOTS'	=> 'Robots',
 	'G_GUESTS'	=> 'Invitados',
 	'G_REGISTERED'	=> 'Usuarios registrados',
@@ -399,7 +400,7 @@ $lang = array_merge($lang, array(
 	'LOCATION'	=> 'Ubicación',
 	'LOCK_POST'	=> 'Mensaje cerrado',
 	'LOCK_POST_EXPLAIN'	=> 'Prevenir edición',
-	'LOCK_TOPIC'	=> 'Cerrar Tema',
+	'LOCK_TOPIC'	=> 'Cerrar tema',
 	'LOGIN'	=> 'Identificarse',
 	'LOGIN_CHECK_PM'	=> 'Autentifíquese para leer sus mensajes privados',
 	'LOGIN_CONFIRMATION'	=> 'Confirmación de conexión',
@@ -509,6 +510,9 @@ $lang = array_merge($lang, array(
 	'NOTIFICATION_TOPIC_IN_QUEUE'		=> '<strong>Aprobación del tema</strong> requerida por %1$s:',
 	'NOTIFICATION_TYPE_NOT_EXIST'		=> 'El tipo de notificación "%s" no se encuentra en el sistema de archivos.',
 	'NOTIFICATION_ADMIN_ACTIVATE_USER'	=> '<strong>Activación requerida</strong> para nuevo usuario registrado: “%1$s”',
+	'NOTIFICATION_UPDATE_CRITICAL'		=> '<strong>Hay una actualización disponible para phpBB %2$s - Se requiere una actualización crítica</strong>: Tu foro funciona con la versión %1$s  y deberías instalar de inmediato una nueva versión que incluye correcciones de seguridad críticas.',
+	'NOTIFICATION_UPDATE_MAINTENANCE'	=> '<strong>Hay una actualización disponible para phpBB %2$s disponible</strong>: Tu foro está ejecutando la versión %1$s y hay una nueva versión disponible.',
+	'NOTIFICATION_UPDATE_SECURITY'		=> '<strong>Actualización de phpBB %2$s disponible — Actualización de seguridad</strong>: Tu foro está ejecutando la versión %1$s y hay una nueva versión disponible que incluye correcciones de seguridad. Te recomendamos que actualices tu foro para mantenerlo seguro y protegido.',
 	// Used in conjunction with NOTIFICATION_BOOKMARK and NOTIFICATION_POST.
     	'NOTIFICATION_MANY_OTHERS'			=> 'otros',
 	'NOTIFICATION_X_OTHERS'				=> array(
@@ -842,7 +846,7 @@ $lang = array_merge($lang, array(
 		2	=> 'Usuarios totales <strong>%d</strong>',
 	),
 	'TRACKED_PHP_ERROR'	=> 'Tracked PHP errores: %s',
-	'TWITTER'			=> 'Twitter',
+	'TWITTER'			=> 'X',
 
 	'UNABLE_GET_IMAGE_SIZE'	=> 'No fue posible determinar las dimensiones de la imagen. Por favor, verifica que la URL que has introducido es correcta.',
 	'UNABLE_TO_DELIVER_FILE'=> 'Imposible enviar archivo.',
@@ -990,6 +994,16 @@ $lang = array_merge($lang, array(
 		'Oct'		=> 'Oct',
 		'Nov'		=> 'Nov',
 		'Dec'		=> 'Dic',
+
+		// Ante meridiem and post meridiem for the "a" (lowercase) and "A" (uppercase) date format characters.
+		// These entries are required for all languages. Translate them if your language writes am/pm
+		// differently from English, otherwise keep the English values unchanged.
+		'MERIDIEM'	=> array(
+			'am'	=> 'am',
+			'pm'	=> 'pm',
+			'AM'	=> 'AM',
+			'PM'	=> 'PM',
+		),
 	),
 
 	// Timezones can be translated. We use this for the Etc/GMT timezones here,

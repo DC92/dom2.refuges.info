@@ -233,8 +233,9 @@ $lang = array_merge($lang, array(
 	'SERVER_CONFIG'				=> 'Configurazione del server',
 	'SCRIPT_PATH'				=> 'Percorso script',
 	'SCRIPT_PATH_EXPLAIN'		=> 'Il percorso dove è situato phpbb relativo al nome di dominio, es. <samp>/phpBB3</samp>',
+	// Errors
+	'INST_ERR_MISSING_SERVER_NAME'	=> 'Devi specificare un nome di dominio.',
 ));
-
 // Default database schema entries...
 $lang = array_merge($lang, array(
 	'CONFIG_BOARD_EMAIL_SIG'		=> 'Grazie, l’amministrazione',

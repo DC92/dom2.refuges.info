@@ -666,6 +666,7 @@ $lang = array_merge($lang, array(
 	),
 
 	'GROUPS_EXPLAIN'	=> 'I gruppi permettono agli amministratori di gestire al meglio gli utenti. All’inizio verrai inserito in un gruppo che sarà il tuo gruppo predefinito. Questo gruppo definisce come tu apparirai agli altri utenti, ad esempio la colorazione del tuo nome utente, l’avatar, il livello, ecc. Qualora gli amministratori lo concedano, potrai cambiare il tuo gruppo predefinito. Potresti essere inserito in altri gruppi o avere la possibilità di iscriverti. Alcuni gruppi potrebbero darti permessi aggiuntivi per vedere contenuti o aumentare le tue possibilità in altre sezioni del Forum.',
+	'GROUPS_MANAGE_EXPLAIN'	=> 'I leader dei gruppi possono modificare i dettagli dei propri gruppi utente, come il nome, la descrizione, il colore, il livello o l’avatar, oltre ad aggiungere, rimuovere o approvare i membri. A seconda dei tuoi permessi, alcune di queste opzioni potrebbero non essere disponibili.',
 	'GROUP_LEADER'		=> 'Leader gruppo',
 	'GROUP_MEMBER'		=> 'Iscrizioni',
 	'GROUP_PENDING'		=> 'Iscrizione in attesa',

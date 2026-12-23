@@ -1,14 +1,14 @@
-Subject: Mise à jour de phpBB {NEW_VERSION} disponible pour « {SITENAME} »
+Subject: phpBB {NEW_VERSION} est disponible pour « {SITENAME} »
 
 Bonjour {USERNAME},
 
-Ceci est une notification pour vous informer qu’une nouvelle mise à jour est disponible pour votre installation de phpBB.
+Une nouvelle mise à jour est disponible pour votre installation de phpBB.
 
-Votre version actuelle est la {CURRENT_VERSION} et la dernière version disponible est la {NEW_VERSION}. Il est vivement recommandé de maintenir votre forum à jour afin de garantir le meilleur niveau de sécurité, de stabilité et de performance.
+Votre forum utilise la version {CURRENT_VERSION}, et la dernière version disponible est la {NEW_VERSION}. Nous vous recommandons fortement de maintenir votre forum à jour pour garantir le meilleur niveau de sécurité, de stabilité et de performances.
 
-Vous pouvez consulter les détails de cette version dans le panneau d’administration de votre installation de phpBB.
+Les détails de cette version sont consultables dans le panneau de contrôle d’administration de votre forum :
 {U_BOARD}
 
-Pour obtenir de l’aide sur la procédure de mise à jour, consultez la documentation ou rendez-vous sur les forums de support de phpBB.
+Si vous avez besoin d’aide pour la mise à jour, consultez la documentation ou rendez-vous sur nos forums d’assistance : https://www.phpbb.com/community/ (en anglais)
 
 {EMAIL_SIG}

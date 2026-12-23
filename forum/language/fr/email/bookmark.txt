@@ -1,19 +1,19 @@
-Subject: Réponse dans « {TOPIC_TITLE} »
+Subject: Publication d’une nouvelle réponse dans « {TOPIC_TITLE} »
 
 Bonjour {USERNAME},
 
-Depuis votre dernière visite sur « {SITENAME} », votre sujet favori « {TOPIC_TITLE} » a reçu une nouvelle réponse. Aucun autre courriel ne vous sera envoyé jusqu’à votre prochaine consultation du sujet.
+Depuis votre dernière visite sur « {SITENAME} », une nouvelle réponse a été publiée dans le sujet « {TOPIC_TITLE} » que vous avez ajouté aux favoris. Aucune nouvelle notification ne vous sera envoyée tant que vous n’aurez pas consulté le sujet.
 
-Pour consulter le premier message non lu, cliquez sur le lien suivant :
+Pour consulter le nouveau message publié, cliquez sur le lien suivant :
 {U_NEWEST_POST}
 
-Pour consulter le sujet dans son ensemble, cliquez sur le lien suivant :
+Pour consulter le sujet, cliquez sur le lien suivant :
 {U_TOPIC}
 
 Pour consulter le forum, cliquez sur le lien suivant :
 {U_FORUM}
 
-Si vous ne souhaitez plus recevoir de notifications de vos sujets favoris, veuillez modifier vos paramètres de notifications en cliquant sur le lien suivant :
+Pour ne plus recevoir de notifications lorsqu’un utilisateur répond à un sujet que vous avez ajouté aux favoris, configurez vos paramètres de notification depuis le lien suivant :
 {U_NOTIFICATION_SETTINGS}
 
 {EMAIL_SIG}

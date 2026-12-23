@@ -1,12 +1,14 @@
 <?php
 /**
- *
- * This file is part of the French language pack for the phpBB Forum Software package.
- * This file is translated by phpBB-fr.com <https://www.phpbb-fr.com>
+ * This file is part of the French language pack for the
+ * phpBB forum software.
  *
  * @copyright (c) phpBB Limited <https://www.phpbb.com>
+ * @copyright (c) Qiaeru <https://qiaeru.com>
  * @license GNU General Public License, version 2 (GPL-2.0)
  *
+ * For more information about the language pack, please visit
+ * https://www.phpbb.com/customise/db/translation/french/
  */
 
 /**
@@ -19,7 +21,7 @@ if (!defined('IN_PHPBB'))
 
 if (empty($lang) || !is_array($lang))
 {
-	$lang = array();
+	$lang = [];
 }
 
 // DEVELOPERS PLEASE NOTE
@@ -33,145 +35,141 @@ if (empty($lang) || !is_array($lang))
 // You do not need this where single placeholders are used, e.g. 'Message %d' is fine
 // equally where a string contains only two placeholders which are used to wrap text
 // in a url you again do not need to specify an order e.g., 'Click %sHERE%s' is fine
-//
-// Some characters you may want to copy&paste:
-// ’ « » “ ” …
-//
 
 // Custom profile fields
-$lang = array_merge($lang, array(
-	'ADDED_PROFILE_FIELD'	=> 'Le champ de profil personnalisé a été ajouté.',
-	'ALPHA_DOTS'			=> 'Alphanumérique et points',
-	'ALPHA_ONLY'			=> 'Alphanumérique uniquement',
-	'ALPHA_SPACERS'			=> 'Alphanumérique et espaces',
-	'ALPHA_UNDERSCORE'		=> 'Alphanumérique et tirets bas (underscore)',
-	'ALPHA_PUNCTUATION'		=> 'Alphanumérique, virgules, points, tirets bas (underscore), tirets et commençant par une lettre',
-	'ALWAYS_TODAY'			=> 'Date du jour par défaut',
+$lang = array_merge($lang, [
+	'ADDED_PROFILE_FIELD' => 'Le champ de profil personnalisé a été ajouté.',
+	'ALPHA_DOTS'          => 'Lettres (sans accent), chiffres et points',
+	'ALPHA_ONLY'          => 'Lettres (sans accent) et chiffres uniquement',
+	'ALPHA_SPACERS'       => 'Lettres (sans accent), chiffres et séparateurs',
+	'ALPHA_UNDERSCORE'    => 'Lettres (sans accent), chiffres et tirets bas',
+	'ALPHA_PUNCTUATION'   => 'Lettres (sans accent), chiffres, virgules, points, tirets bas et tirets ; la première lettre doit être une lettre',
+	'ALWAYS_TODAY'        => 'Toujours la date actuelle',
 
-	'BOOL_ENTRIES_EXPLAIN'	=> 'Saisissez vos options',
-	'BOOL_TYPE_EXPLAIN'		=> 'Détermine le type, soit une case à cocher, soit un bouton radio. La case à cocher s’affichera uniquement si l’option est cochée dans le profil du membre. Dans ce cas, seulement la <strong>deuxième</strong> option de langue sera utilisée. Les boutons radios seront affichés indépendamment de leur valeur.',
+	'BOOL_ENTRIES_EXPLAIN' => 'Saisissez vos options.',
+	'BOOL_TYPE_EXPLAIN'    => 'Détermine le type : case à cocher ou bouton radio. Les cases à cocher ne s’affichent que si elles sont cochées pour l’utilisateur ; la seconde option de langue est alors utilisée. Les boutons radio s’affichent dans tous les cas.',
 
-	'CHANGED_PROFILE_FIELD'		=> 'Le champ de profil a été modifié.',
-	'CHARS_ANY'					=> 'N’importe quel caractère',
-	'CHECKBOX'					=> 'Case à cocher',
-	'COLUMNS'					=> 'Colonnes',
-	'CP_LANG_DEFAULT_VALUE'		=> 'Valeur par défaut',
-	'CP_LANG_EXPLAIN'			=> 'Description du champ',
-	'CP_LANG_EXPLAIN_EXPLAIN'	=> 'Cette description sera affichée à l’utilisateur.',
-	'CP_LANG_NAME'				=> 'Nom de champ/titre affiché à l’utilisateur',
-	'CP_LANG_OPTIONS'			=> 'Options',
-	'CREATE_NEW_FIELD'			=> 'Créer un nouveau champ',
-	'CUSTOM_FIELDS_NOT_TRANSLATED'	=> 'Au moins un champ de profil personnalisé n’a pas encore été traduit. Veuillez saisir les informations nécessaires en cliquant sur le lien « Traduire ».',
+	'CHANGED_PROFILE_FIELD'        => 'Le champ de profil a été modifié.',
+	'CHARS_ANY'                    => 'N’importe quel caractère',
+	'CHECKBOX'                     => 'Case à cocher',
+	'COLUMNS'                      => 'Colonnes',
+	'CP_LANG_DEFAULT_VALUE'        => 'Valeur par défaut',
+	'CP_LANG_EXPLAIN'              => 'Description du champ',
+	'CP_LANG_EXPLAIN_EXPLAIN'      => 'Description de ce champ, affichée aux utilisateurs.',
+	'CP_LANG_NAME'                 => 'Nom ou titre du champ affiché aux utilisateurs',
+	'CP_LANG_OPTIONS'              => 'Options',
+	'CREATE_NEW_FIELD'             => 'Créer un nouveau champ',
+	'CUSTOM_FIELDS_NOT_TRANSLATED' => 'Au moins un champ de profil personnalisé n’a pas encore été traduit. Complétez l’information demandée en cliquant sur le lien « Traduire ».',
 
-	'DEFAULT_ISO_LANGUAGE'			=> 'Langue par défaut [%s]',
-	'DEFAULT_LANGUAGE_NOT_FILLED'	=> 'La clé de langue pour la langue par défaut n’a pas été renseignée pour ce champ de profil.',
-	'DEFAULT_VALUE'					=> 'Valeur par défaut',
-	'DELETE_PROFILE_FIELD'			=> 'Supprimer le champ de profil',
-	'DELETE_PROFILE_FIELD_CONFIRM'	=> 'Êtes-vous sûr de supprimer ce champ de profil ?',
-	'DISPLAY_AT_PROFILE'			=> 'Afficher dans le panneau de l’utilisateur',
-	'DISPLAY_AT_PROFILE_EXPLAIN'	=> 'Le membre peut modifier ce champ de profil dans le panneau de l’utilisateur.',
-	'DISPLAY_AT_REGISTER'			=> 'Afficher sur la page d’enregistrement',
-	'DISPLAY_AT_REGISTER_EXPLAIN'	=> 'Si cette option est activée, le champ sera affiché dans le formulaire d’enregistrement au forum.',
-	'DISPLAY_ON_MEMBERLIST'			=> 'Afficher dans la liste des membres',
-	'DISPLAY_ON_MEMBERLIST_EXPLAIN'	=> 'Si cette option est activée, le champ sera affiché dans la ligne des utilisateurs de la liste des membres.',
-	'DISPLAY_ON_PM'					=> 'Afficher dans les messages privés',
-	'DISPLAY_ON_PM_EXPLAIN'			=> 'Si cette option est activée, le champ sera affiché dans le mini-profil des messages privés.',
-	'DISPLAY_ON_VT'					=> 'Afficher dans les sujets',
-	'DISPLAY_ON_VT_EXPLAIN'			=> 'Si cette option est activée, le champ sera affiché dans le mini-profil des sujets.',
-	'DISPLAY_PROFILE_FIELD'			=> 'Afficher publiquement le champ de profil',
-	'DISPLAY_PROFILE_FIELD_EXPLAIN'	=> 'Le champ de profil sera visible dans tous les endroits autorisés dans la page « Paramètres de charge ». Réglez cela sur « Non » masquera le champ des pages de sujets, des profils et de la liste des membres.',
-	'DROPDOWN_ENTRIES_EXPLAIN'		=> 'Saisissez vos options, chaque option doit être sur une ligne différente.',
+	'DEFAULT_ISO_LANGUAGE'          => 'Langue par défaut [%s]',
+	'DEFAULT_LANGUAGE_NOT_FILLED'   => 'Les éléments de langue de la langue par défaut ne sont pas indiqués pour ce champ de profil.',
+	'DEFAULT_VALUE'                 => 'Valeur par défaut',
+	'DELETE_PROFILE_FIELD'          => 'Supprimer le champ de profil',
+	'DELETE_PROFILE_FIELD_CONFIRM'  => 'Voulez-vous vraiment supprimer ce champ de profil ?',
+	'DISPLAY_AT_PROFILE'            => 'Afficher dans le panneau de contrôle utilisateur',
+	'DISPLAY_AT_PROFILE_EXPLAIN'    => 'L’utilisateur peut modifier ce champ de profil depuis son panneau de contrôle.',
+	'DISPLAY_AT_REGISTER'           => 'Afficher lors de l’inscription',
+	'DISPLAY_AT_REGISTER_EXPLAIN'   => 'Si cette option est activée, le champ est affiché lors de l’inscription.',
+	'DISPLAY_ON_MEMBERLIST'         => 'Afficher sur la page de la liste des membres',
+	'DISPLAY_ON_MEMBERLIST_EXPLAIN' => 'Si cette option est activée, le champ est affiché dans la colonne « Utilisateurs » de la liste des membres.',
+	'DISPLAY_ON_PM'                 => 'Afficher sur la page de consultation des messages privés',
+	'DISPLAY_ON_PM_EXPLAIN'         => 'Si cette option est activée, le champ est affiché dans le profil miniature de la page des messages privés.',
+	'DISPLAY_ON_VT'                 => 'Afficher sur la page du sujet',
+	'DISPLAY_ON_VT_EXPLAIN'         => 'Si cette option est activée, le champ est affiché dans le profil miniature de la page du sujet.',
+	'DISPLAY_PROFILE_FIELD'         => 'Afficher publiquement le champ de profil',
+	'DISPLAY_PROFILE_FIELD_EXPLAIN' => 'Le champ de profil est affiché à tous les emplacements autorisés par les paramètres de la charge. Désactivez cette option pour masquer le champ sur les pages des sujets, les profils et la liste des membres.',
+	'DROPDOWN_ENTRIES_EXPLAIN'      => 'Saisissez vos options. Chaque option doit être sur une nouvelle ligne.',
 
-	'EDIT_DROPDOWN_LANG_EXPLAIN'	=> 'Notez que vous pouvez modifier le texte de vos options et ajouter de nouvelles options en fin de liste. Il est déconseillé d’insérer de nouvelles options entre celles existantes - cela pourrait entraîner l’attribution d’options erronées à vos utilisateurs. Ceci peut également se produire si vous supprimez des options parmi d’autres. La suppression d’options en partant de la fin va entraîner, pour les utilisateurs ayant sélectionné ces options, l’activation de l’option définie par défaut.',
-	'EMPTY_FIELD_IDENT'				=> 'L’identification du champ est vide',
-	'EMPTY_USER_FIELD_NAME'			=> 'Saisissez un nom/titre du champ',
-	'ENTRIES'						=> 'Entrées',
-	'EVERYTHING_OK'					=> 'Tout est correct',
+	'EDIT_DROPDOWN_LANG_EXPLAIN' => 'Vous pourrez modifier les libellés et ajouter de nouvelles options à la fin de la liste. Évitez d’insérer de nouvelles options entre des options existantes ou d’en supprimer au milieu de la liste : cela pourrait attribuer une mauvaise option à vos utilisateurs. Si vous supprimez les dernières options, les utilisateurs qui les avaient choisies retrouveront l’option par défaut.',
+	'EMPTY_FIELD_IDENT'          => 'L’identifiant du champ est vide.',
+	'EMPTY_USER_FIELD_NAME'      => 'Saisissez le nom ou le titre du champ.',
+	'ENTRIES'                    => 'Éléments',
+	'EVERYTHING_OK'              => 'Tout est correct.',
 
-	'FIELD_BOOL'				=> 'Booléen (oui/non)',
-	'FIELD_CONTACT_DESC'		=> 'Description du contact',
-	'FIELD_CONTACT_URL'			=> 'Lien du contact',
-	'FIELD_DATE'				=> 'Date',
-	'FIELD_DESCRIPTION'			=> 'Description du champ',
-	'FIELD_DESCRIPTION_EXPLAIN'	=> 'Cette description sera affichée à l’utilisateur.',
-	'FIELD_DROPDOWN'			=> 'Liste déroulante',
-	'FIELD_IDENT'				=> 'Identification du champ',
-	'FIELD_IDENT_ALREADY_EXIST'	=> 'L’identification du champ choisie existe déjà. Saisissez un autre nom.',
-	'FIELD_IDENT_EXPLAIN'		=> 'L’identification du champ est un nom qui vous permet d’identifier le champ de profil dans la base de données et les templates.',
-	'FIELD_INT'					=> 'Nombres',
-	'FIELD_IS_CONTACT'			=> 'Afficher le champ comme un champ de contact',
-	'FIELD_IS_CONTACT_EXPLAIN'	=> 'Les champs de contact sont affichés dans la section contact du profil du membre et sont affichés différemment dans le mini-profil des messages et messages privés. Vous pouvez utiliser <samp>%s</samp> comme texte indicatif qui sera remplacé dès que l’utilisateur saisira une valeur.',
-	'FIELD_LENGTH'				=> 'Taille de la zone de saisie',
-	'FIELD_NOT_FOUND'			=> 'Le champ de profil est introuvable.',
-	'FIELD_STRING'				=> 'Champ de texte simple',
-	'FIELD_TEXT'				=> 'Zone de texte',
-	'FIELD_TYPE'				=> 'Type de champ',
-	'FIELD_TYPE_EXPLAIN'		=> 'Une fois défini, le type de champ ne pourra plus être changé.',
-	'FIELD_URL'					=> 'URL (Lien)',
-	'FIELD_VALIDATION'			=> 'Validation du champ',
-	'FIRST_OPTION'				=> 'Première option',
+	'FIELD_BOOL'                => 'Booléen (oui ou non)',
+	'FIELD_CONTACT_DESC'        => 'Description du contact',
+	'FIELD_CONTACT_URL'         => 'Lien du contact',
+	'FIELD_DATE'                => 'Date',
+	'FIELD_DESCRIPTION'         => 'Description du champ',
+	'FIELD_DESCRIPTION_EXPLAIN' => 'Description de ce champ, affichée aux utilisateurs.',
+	'FIELD_DROPDOWN'            => 'Liste déroulante',
+	'FIELD_IDENT'               => 'Identifiant du champ',
+	'FIELD_IDENT_ALREADY_EXIST' => 'Cet identifiant de champ existe déjà. Saisissez-en un autre.',
+	'FIELD_IDENT_EXPLAIN'       => 'L’identifiant du champ permet de l’identifier dans la base de données et les modèles.',
+	'FIELD_INT'                 => 'Nombres',
+	'FIELD_IS_CONTACT'          => 'Afficher le champ comme un champ de contact',
+	'FIELD_IS_CONTACT_EXPLAIN'  => 'Les champs de contact sont affichés dans la section de contact sur le profil des utilisateurs et sont affichés différemment dans le profil miniature situé à côté des messages et des messages privés. Vous pouvez utiliser « %s » comme variable substitutive : elle sera remplacée par la valeur saisie par l’utilisateur.',
+	'FIELD_LENGTH'              => 'Largeur de la zone de saisie',
+	'FIELD_NOT_FOUND'           => 'Le champ de profil est introuvable.',
+	'FIELD_STRING'              => 'Champ de texte simple',
+	'FIELD_TEXT'                => 'Zone de texte',
+	'FIELD_TYPE'                => 'Type de champ',
+	'FIELD_TYPE_EXPLAIN'        => 'Le type de champ ne pourra pas être modifié plus tard.',
+	'FIELD_URL'                 => 'Lien',
+	'FIELD_VALIDATION'          => 'Validation du champ',
+	'FIRST_OPTION'              => 'Première option',
 
-	'HIDE_PROFILE_FIELD'			=> 'Masquer le champ de profil',
-	'HIDE_PROFILE_FIELD_EXPLAIN'	=> 'Masque le champ de profil à tous les utilisateurs sauf pour les administrateurs et les modérateurs. Si l’option « Afficher dans le panneau de l’utilisateur » est désactivée, l’utilisateur ne pourra pas voir ou modifier ce champ, seuls les administrateurs le pourront.',
+	'HIDE_PROFILE_FIELD'         => 'Masquer le champ de profil',
+	'HIDE_PROFILE_FIELD_EXPLAIN' => 'Le champ de profil est invisible aux utilisateurs ; seuls les administrateurs et modérateurs le voient. Si l’affichage est désactivé dans le panneau de contrôle utilisateur, l’utilisateur ne peut ni voir ni modifier ce champ : seul un administrateur peut le modifier.',
 
-	'INVALID_CHARS_FIELD_IDENT'	=> 'L’identification du champ ne peut contenir que des minuscules a-z et _',
-	'INVALID_FIELD_IDENT_LEN'	=> 'La longueur de l’identification du champ ne peut dépasser 17 caractères',
-	'ISO_LANGUAGE'				=> 'Langue [%s]',
+	'INVALID_CHARS_FIELD_IDENT' => 'L’identifiant du champ ne peut contenir que des lettres minuscules de A à Z et des tirets bas.',
+	'INVALID_FIELD_IDENT_LEN'   => 'L’identifiant du champ est limité à 17 caractères.',
+	'ISO_LANGUAGE'              => 'Langue [%s]',
 
-	'LANG_SPECIFIC_OPTIONS'		=> 'Options particulières à la langue [<strong>%s</strong>]',
+	'LANG_SPECIFIC_OPTIONS' => 'Options spécifiques à la langue [<strong>%s</strong>]',
 
-	'LETTER_NUM_DOTS'			=> 'Toutes lettres, chiffres et points',
-	'LETTER_NUM_ONLY'			=> 'Toutes lettres et chiffres',
-	'LETTER_NUM_PUNCTUATION'	=> 'Toutes lettres, chiffres, virgules, points, tirets bas (underscores), tirets et commençant par une lettre',
-	'LETTER_NUM_SPACERS'		=> 'Toutes lettres, chiffres et espaces',
-	'LETTER_NUM_UNDERSCORE'		=> 'Toutes lettres, chiffres et tirets bas (underscore)',
+	'LETTER_NUM_DOTS'        => 'Lettres (avec ou sans accent), chiffres et points',
+	'LETTER_NUM_ONLY'        => 'Lettres (avec ou sans accent) et chiffres',
+	'LETTER_NUM_PUNCTUATION' => 'Lettres (avec ou sans accent), chiffres, virgules, points, tirets bas et tirets ; la première lettre doit être une lettre',
+	'LETTER_NUM_SPACERS'     => 'Lettres (avec ou sans accent), chiffres et séparateurs',
+	'LETTER_NUM_UNDERSCORE'  => 'Lettres (avec ou sans accent), chiffres et tirets bas',
 
-	'MAX_FIELD_CHARS'		=> 'Nombre maximum de caractères',
-	'MAX_FIELD_NUMBER'		=> 'Nombre maximal autorisé',
-	'MIN_FIELD_CHARS'		=> 'Nombre minimum de caractères',
-	'MIN_FIELD_NUMBER'		=> 'Nombre minimal autorisé',
+	'MAX_FIELD_CHARS'  => 'Nombre maximal de caractères',
+	'MAX_FIELD_NUMBER' => 'Nombre le plus élevé autorisé',
+	'MIN_FIELD_CHARS'  => 'Nombre minimal de caractères',
+	'MIN_FIELD_NUMBER' => 'Nombre le plus faible autorisé',
 
-	'NO_FIELD_ENTRIES'			=> 'Aucune entrée définie',
-	'NO_FIELD_ID'				=> 'Aucun ID de champ indiqué.',
-	'NO_FIELD_TYPE'				=> 'Aucun type de champ indiqué.',
-	'NO_VALUE_OPTION'			=> 'Option égale à la valeur de non-saisie',
-	'NO_VALUE_OPTION_EXPLAIN'	=> 'Valeur de non-saisie. Si le champ est obligatoire, une erreur est affichée lorsque cette valeur est saisie par l’utilisateur.',
-	'NUMBERS_ONLY'				=> 'Uniquement des chiffres (0-9)',
+	'NO_FIELD_ENTRIES'        => 'Aucun élément n’a été indiqué.',
+	'NO_FIELD_ID'             => 'Aucun identifiant de champ n’a été indiqué.',
+	'NO_FIELD_TYPE'           => 'Aucun type de champ n’a été indiqué.',
+	'NO_VALUE_OPTION'         => 'Option égale à la valeur de non-saisie',
+	'NO_VALUE_OPTION_EXPLAIN' => 'Valeur de non-saisie. Si ce champ est obligatoire et que cette option est sélectionnée, les utilisateurs verront une erreur.',
+	'NUMBERS_ONLY'            => 'Chiffres uniquement (0-9)',
 
-	'PROFILE_BASIC_OPTIONS'		=> 'Options de base',
-	'PROFILE_FIELD_ACTIVATED'	=> 'Le champ de profil a été activé.',
-	'PROFILE_FIELD_DEACTIVATED'	=> 'Le champ de profil a été désactivé.',
-	'PROFILE_LANG_OPTIONS'		=> 'Options particulières de langue',
-	'PROFILE_TYPE_OPTIONS'		=> 'Options particulières du type de champ',
+	'PROFILE_BASIC_OPTIONS'     => 'Options de base',
+	'PROFILE_FIELD_ACTIVATED'   => 'Le champ de profil a été activé.',
+	'PROFILE_FIELD_DEACTIVATED' => 'Le champ de profil a été désactivé.',
+	'PROFILE_LANG_OPTIONS'      => 'Options spécifiques à la langue',
+	'PROFILE_TYPE_OPTIONS'      => 'Options spécifiques au type de profil',
 
-	'RADIO_BUTTONS'				=> 'Boutons radio',
-	'REMOVED_PROFILE_FIELD'		=> 'Le champ de profil a été supprimé.',
-	'REQUIRED_FIELD'			=> 'Champ obligatoire',
-	'REQUIRED_FIELD_EXPLAIN'	=> 'Oblige l’utilisateur ou les administrateurs à remplir ou à préciser le champ. Si l’option « Afficher sur la page d’enregistrement » est désactivée, le champ sera seulement requis lorsque l’utilisateur modifiera son profil.',
-	'ROWS'						=> 'Lignes',
+	'RADIO_BUTTONS'          => 'Boutons radio',
+	'REMOVED_PROFILE_FIELD'  => 'Le champ de profil a été supprimé.',
+	'REQUIRED_FIELD'         => 'Champ obligatoire',
+	'REQUIRED_FIELD_EXPLAIN' => 'Les utilisateurs devront obligatoirement renseigner ce champ de profil. Si l’affichage est désactivé sur la page d’inscription, le champ n’est requis que lors de la modification du profil.',
+	'ROWS'                   => 'Lignes',
 
-	'SAVE'							=> 'Sauvegarder',
-	'SECOND_OPTION'					=> 'Deuxième option',
-	'SHOW_NOVALUE_FIELD'			=> 'Afficher le champ si aucune valeur n’a été sélectionnée',
-	'SHOW_NOVALUE_FIELD_EXPLAIN'	=> 'Détermine si le champ de profil doit être affiché si aucune valeur n’a été sélectionnée pour les champs optionnels ou si aucune valeur n’est déjà sélectionnée pour les champs requis.',
-	'STEP_1_EXPLAIN_CREATE'			=> 'Vous pouvez saisir les premiers paramètres de base du nouveau champ de profil. Ces informations sont requises pour la seconde étape où vous pourrez régler les options restantes et améliorer davantage votre champ de profil.',
-	'STEP_1_EXPLAIN_EDIT'			=> 'Vous pouvez modifier les paramètres de base de votre champ de profil. Les options appropriées sont recalculées dans la seconde étape.',
-	'STEP_1_TITLE_CREATE'			=> 'Ajouter un champ de profil',
-	'STEP_1_TITLE_EDIT'				=> 'Modifier le champ de profil',
-	'STEP_2_EXPLAIN_CREATE'			=> 'Vous pouvez définir quelques options courantes que vous pouvez vouloir ajuster.',
-	'STEP_2_EXPLAIN_EDIT'			=> 'Vous pouvez modifier quelques options courantes.<br><strong>Notez que les modifications faites aux champs de profil n’affecteront pas les valeurs déjà saisies par les utilisateurs.</strong>',
-	'STEP_2_TITLE_CREATE'			=> 'Options particulières du type de champ',
-	'STEP_2_TITLE_EDIT'				=> 'Options particulières du type de champ',
-	'STEP_3_EXPLAIN_CREATE'			=> 'Comme vous avez plus d’une langue installée, vous devez aussi traduire chacun des éléments dans chaque langue. En l’absence de traduction, les paramètres définis pour la langue par défaut de ce champ de profil personnalisé seront utilisés. Vous pourrez traduire ces éléments de langue ultérieurement.',
-	'STEP_3_EXPLAIN_EDIT'			=> 'Comme vous avez plus d’une langue installée, vous pouvez maintenant modifier ou ajouter les éléments de langue restants. En l’absence de traduction, les paramètres définis pour la langue par défaut de ce champ de profil personnalisé seront utilisés.',
-	'STEP_3_TITLE_CREATE'			=> 'Traduire le champ',
-	'STEP_3_TITLE_EDIT'				=> 'Modifier les traductions',
-	'STRING_DEFAULT_VALUE_EXPLAIN'	=> 'Saisissez une phrase à afficher comme valeur par défaut. Laissez vide si vous préférez ne pas afficher une valeur par défaut.',
+	'SAVE'                         => 'Enregistrer',
+	'SECOND_OPTION'                => 'Seconde option',
+	'SHOW_NOVALUE_FIELD'           => 'Afficher le champ même si aucune valeur n’a été saisie',
+	'SHOW_NOVALUE_FIELD_EXPLAIN'   => 'Le champ de profil est affiché même si aucune valeur n’a été saisie dans les champs facultatifs, ou si les champs obligatoires ne sont pas encore remplis.',
+	'STEP_1_EXPLAIN_CREATE'        => 'Depuis cette page, vous pouvez renseigner les options de base de votre champ de profil. Ces informations sont nécessaires pour passer à la seconde étape, où vous pourrez définir les options restantes et ajuster le champ de profil si besoin.',
+	'STEP_1_EXPLAIN_EDIT'          => 'Depuis cette page, vous pouvez modifier les options de base de votre champ de profil. Les options correspondantes seront recalculées à la seconde étape.',
+	'STEP_1_TITLE_CREATE'          => 'Ajouter un champ de profil',
+	'STEP_1_TITLE_EDIT'            => 'Modifier le champ de profil',
+	'STEP_2_EXPLAIN_CREATE'        => 'Depuis cette page, vous pouvez renseigner les options spécifiques à votre champ de profil.',
+	'STEP_2_EXPLAIN_EDIT'          => 'Depuis cette page, vous pouvez modifier les options spécifiques à votre champ de profil.<br><strong>Les modifications n’affectent pas les champs de profil déjà remplis par vos utilisateurs.</strong>',
+	'STEP_2_TITLE_CREATE'          => 'Options spécifiques au type de profil',
+	'STEP_2_TITLE_EDIT'            => 'Options spécifiques au type de profil',
+	'STEP_3_EXPLAIN_CREATE'        => 'Plusieurs langues sont installées sur votre forum. Renseignez les éléments restants pour chaque langue. Sans cela, le paramètre de langue par défaut sera utilisé. Vous pourrez compléter ces éléments plus tard.',
+	'STEP_3_EXPLAIN_EDIT'          => 'Plusieurs langues sont installées sur votre forum. Vous pouvez modifier ou ajouter les éléments restants pour chaque langue. Sans cela, le paramètre de langue par défaut sera utilisé.',
+	'STEP_3_TITLE_CREATE'          => 'Définitions de langue restantes',
+	'STEP_3_TITLE_EDIT'            => 'Définitions de langue',
+	'STRING_DEFAULT_VALUE_EXPLAIN' => 'Saisissez une phrase ou une valeur affichée par défaut. Laissez vide pour ne rien afficher.',
 
-	'TEXT_DEFAULT_VALUE_EXPLAIN'	=> 'Saisissez un texte à afficher comme valeur par défaut. Laissez vide si vous préférez ne pas afficher une valeur par défaut.',
-	'TRANSLATE'						=> 'Traduire',
+	'TEXT_DEFAULT_VALUE_EXPLAIN' => 'Saisissez un texte ou une valeur affichée par défaut. Laissez vide pour ne rien afficher.',
+	'TRANSLATE'                  => 'Traduire',
 
-	'USER_FIELD_NAME'	=> 'Nom/titre du champ affiché à l’utilisateur',
+	'USER_FIELD_NAME' => 'Nom ou titre du champ affiché aux utilisateurs',
 
-	'VISIBILITY_OPTION'	=> 'Options de visibilité',
-));
+	'VISIBILITY_OPTION' => 'Options de visibilité',
+]);

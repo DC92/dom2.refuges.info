@@ -1,28 +1,32 @@
 <?php
 /**
- *
- * This file is part of the French language pack for the phpBB Forum Software package.
- * This file is translated by phpBB-fr.com <https://www.phpbb-fr.com>
+ * This file is part of the French language pack for the
+ * phpBB forum software.
  *
  * @copyright (c) phpBB Limited <https://www.phpbb.com>
+ * @copyright (c) Qiaeru <https://qiaeru.com>
  * @license GNU General Public License, version 2 (GPL-2.0)
  *
+ * For more information about the language pack, please visit
+ * https://www.phpbb.com/customise/db/translation/french/
  */
 
+/**
+ * DO NOT CHANGE
+ */
 if (!defined('IN_PHPBB'))
 {
 	exit;
 }
 
-/**
-* DO NOT CHANGE
-*/
 if (empty($lang) || !is_array($lang))
 {
-	$lang = array();
+	$lang = [];
 }
 
 // DEVELOPERS PLEASE NOTE
+//
+// All language files should use UTF-8 as their encoding and the files must not contain a BOM.
 //
 // Placeholders can now contain order information, e.g. instead of
 // 'Page %s of %s' you can (and should) write 'Page %1$s of %2$s', this allows
@@ -31,156 +35,152 @@ if (empty($lang) || !is_array($lang))
 // You do not need this where single placeholders are used, e.g. 'Message %d' is fine
 // equally where a string contains only two placeholders which are used to wrap text
 // in a url you again do not need to specify an order e.g., 'Click %sHERE%s' is fine
-//
-// Some characters you may want to copy&paste:
-// ’ « » “ ” …
-//
 
-$lang = array_merge($lang, array(
-	'CLI_APCU_CACHE_NOTICE'				=> 'Le cache APCu a été purgé depuis le panneau d’administration.',
+$lang = array_merge($lang, [
+	'CLI_APCU_CACHE_NOTICE' => 'Le cache « APCu » doit être vidé depuis le panneau de contrôle d’administration.',
 
-	'CLI_CONFIG_CANNOT_CACHED'			=> 'Utilisez cette option si l’option de configuration change trop souvent pour être efficacement mise en cache',
-	'CLI_CONFIG_CURRENT'				=> 'Valeur actuelle de la configuration. Utilisez 0 ou 1 pour spécifier des valeurs booléennes',
-	'CLI_CONFIG_DELETE_SUCCESS'			=> 'La configuration « %s » a été supprimée',
-	'CLI_CONFIG_NEW'					=> 'Nouvelle valeur de la configuration. Utilisez 0 ou 1 pour spécifier des valeurs booléennes',
-	'CLI_CONFIG_NOT_EXISTS'				=> 'La configuration « %s » n’existe pas',
-	'CLI_CONFIG_OPTION_NAME'			=> 'Le nom de l’option de configuration',
-	'CLI_CONFIG_PRINT_WITHOUT_NEWLINE'	=> 'Utilisez cette option si la valeur doit être affichée à l’écran sans effectuer de retour à la ligne',
-	'CLI_CONFIG_INCREMENT_BY'			=> 'Valeur de l’incrément',
-	'CLI_CONFIG_INCREMENT_SUCCESS'		=> 'La valeur de la configuration « %s » a été incrémentée',
-	'CLI_CONFIG_SET_FAILURE'			=> 'Impossible de paramétrer la configuration « %s »',
-	'CLI_CONFIG_SET_SUCCESS'			=> 'La configuration « %s » a été paramétrée',
+	'CLI_CONFIG_CANNOT_CACHED'         => 'Activez cette option si la valeur de configuration change trop fréquemment pour être mise en cache efficacement.',
+	'CLI_CONFIG_CURRENT'               => 'Valeur actuelle de la configuration. Utilisez « 0 » et « 1 » pour les valeurs booléennes.',
+	'CLI_CONFIG_DELETE_SUCCESS'        => 'La configuration « %s » a été supprimée.',
+	'CLI_CONFIG_NEW'                   => 'Nouvelle valeur de configuration. Utilisez « 0 » et « 1 » pour les valeurs booléennes.',
+	'CLI_CONFIG_NOT_EXISTS'            => 'La configuration « %s » n’existe pas.',
+	'CLI_CONFIG_OPTION_NAME'           => 'Nom de l’option de configuration.',
+	'CLI_CONFIG_PRINT_WITHOUT_NEWLINE' => 'Activez cette option pour afficher la valeur sans ajouter de nouvelle ligne.',
+	'CLI_CONFIG_INCREMENT_BY'          => 'Valeur de l’incrément.',
+	'CLI_CONFIG_INCREMENT_SUCCESS'     => 'La valeur de la configuration « %s » a été incrémentée.',
+	'CLI_CONFIG_SET_FAILURE'           => 'Impossible de définir la configuration « %s ».',
+	'CLI_CONFIG_SET_SUCCESS'           => 'La configuration « %s » a été définie.',
 
-	'CLI_DESCRIPTION_CRON_LIST'					=> 'Afficher à l’écran la liste de tâches cron prêtes et non prêtes',
-	'CLI_DESCRIPTION_CRON_RUN'					=> 'Exécuter toutes les tâches cron prêtes',
-	'CLI_DESCRIPTION_CRON_RUN_ARGUMENT_1'		=> 'Nom de la tâche à exécuter',
-	'CLI_DESCRIPTION_DB_LIST'					=> 'Lister toutes les migrations installées et disponibles',
-	'CLI_DESCRIPTION_DB_MIGRATE'				=> 'Mettre à jour la base de données en appliquant les migrations',
-	'CLI_DESCRIPTION_DB_REVERT'					=> 'Revenir à une migration',
-	'CLI_DESCRIPTION_DELETE_CONFIG'				=> 'Supprimer une option de configuration',
-	'CLI_DESCRIPTION_DISABLE_EXTENSION'			=> 'Désactiver l’extension spécifiée',
-	'CLI_DESCRIPTION_ENABLE_EXTENSION'			=> 'Activer l’extension spécifiée',
-	'CLI_DESCRIPTION_FIND_MIGRATIONS'			=> 'Trouver les migrations qui ne sont pas dépendantes',
-	'CLI_DESCRIPTION_FIX_LEFT_RIGHT_IDS'		=> 'Réparer l’arborescence des forums et des modules',
-	'CLI_DESCRIPTION_GET_CONFIG'				=> 'Obtenir la valeur d’une option de configuration',
-	'CLI_DESCRIPTION_INCREMENT_CONFIG'			=> 'Incrémenter la valeur d’une option de configuration',
-	'CLI_DESCRIPTION_LIST_EXTENSIONS'			=> 'Lister toutes les extensions présentes dans la base de données et le système de fichiers',
+	'CLI_DESCRIPTION_CRON_LIST'           => 'Affiche une liste de tâches cron prêtes et non prêtes.',
+	'CLI_DESCRIPTION_CRON_RUN'            => 'Exécute toutes les tâches cron prêtes.',
+	'CLI_DESCRIPTION_CRON_RUN_ARGUMENT_1' => 'Nom de la tâche à exécuter',
+	'CLI_DESCRIPTION_DB_LIST'             => 'Liste toutes les migrations installées et disponibles.',
+	'CLI_DESCRIPTION_DB_MIGRATE'          => 'Met à jour la base de données en appliquant les migrations.',
+	'CLI_DESCRIPTION_DB_REVERT'           => 'Annule une migration.',
+	'CLI_DESCRIPTION_DELETE_CONFIG'       => 'Supprime une option de configuration.',
+	'CLI_DESCRIPTION_DISABLE_EXTENSION'   => 'Désactive l’extension indiquée.',
+	'CLI_DESCRIPTION_ENABLE_EXTENSION'    => 'Active l’extension indiquée.',
+	'CLI_DESCRIPTION_FIND_MIGRATIONS'     => 'Détecte les migrations dont aucune autre migration ne dépend.',
+	'CLI_DESCRIPTION_FIX_LEFT_RIGHT_IDS'  => 'Répare l’arborescence des forums et des modules.',
+	'CLI_DESCRIPTION_GET_CONFIG'          => 'Obtient la valeur d’une option de configuration.',
+	'CLI_DESCRIPTION_INCREMENT_CONFIG'    => 'Incrémente la valeur entière d’une option de configuration.',
+	'CLI_DESCRIPTION_LIST_EXTENSIONS'     => 'Liste toutes les extensions présentes dans la base de données et sur le système de fichiers.',
 
-	'CLI_DESCRIPTION_OPTION_ENV'				=> 'Le nom de l’environnement',
-	'CLI_DESCRIPTION_OPTION_SAFE_MODE'			=> 'Exécuter en mode sans échec (sans les extensions)',
-	'CLI_DESCRIPTION_OPTION_SHELL'				=> 'Lancer la console',
+	'CLI_DESCRIPTION_OPTION_ENV'       => 'Le nom de l’environnement.',
+	'CLI_DESCRIPTION_OPTION_SAFE_MODE' => 'Exécute en mode sans échec (sans extension).',
+	'CLI_DESCRIPTION_OPTION_SHELL'     => 'Lance l’interpréteur de commandes.',
 
-	'CLI_DESCRIPTION_PURGE_EXTENSION'			=> 'Désactiver et supprimer les données de l’extension spécifiée',
+	'CLI_DESCRIPTION_PURGE_EXTENSION' => 'Purge l’extension indiquée.',
 
-	'CLI_DESCRIPTION_REPARSER_LIST'						=> 'Lister les types de textes qui peuvent être réanalysés',
-	'CLI_DESCRIPTION_REPARSER_AVAILABLE'				=> 'Analyseurs disponibles :',
-	'CLI_DESCRIPTION_REPARSER_REPARSE'					=> 'Analyser les contenus stockés avec les services « text_formatter » actuels',
-	'CLI_DESCRIPTION_REPARSER_REPARSE_ARG_1'			=> 'Type de texte à analyser. Laisser vide pour tout analyser',
-	'CLI_DESCRIPTION_REPARSER_REPARSE_OPT_DRY_RUN'		=> 'Ne pas enregistrer les modifications ; seulement afficher ce qui se passerait',
-	'CLI_DESCRIPTION_REPARSER_REPARSE_OPT_FORCE_BBCODE'	=> 'Réanalyse tous les BBCodes sans exception. Notez que tous les BBCodes précédemment désactivés seront retraités, activés et correctement affichés.',
-	'CLI_DESCRIPTION_REPARSER_REPARSE_OPT_RANGE_MIN'	=> 'Plus petit ID d’enregistrement à traiter',
-	'CLI_DESCRIPTION_REPARSER_REPARSE_OPT_RANGE_MAX'	=> 'Plus grand ID d’enregistrement à traiter',
-	'CLI_DESCRIPTION_REPARSER_REPARSE_OPT_RANGE_SIZE'	=> 'Nombre approximatif d’enregistrements à traiter à la fois',
-	'CLI_DESCRIPTION_REPARSER_REPARSE_OPT_RESUME'		=> 'Redémarrer l’analyse où la dernière exécution a été arrêtée',
+	'CLI_DESCRIPTION_REPARSER_LIST'                     => 'Liste les types de textes qui peuvent être réanalysés.',
+	'CLI_DESCRIPTION_REPARSER_AVAILABLE'                => 'Réanalyseurs syntaxiques disponibles :',
+	'CLI_DESCRIPTION_REPARSER_REPARSE'                  => 'Réanalyse le texte stocké avec les services « text_formatter » actuels.',
+	'CLI_DESCRIPTION_REPARSER_REPARSE_ARG_1'            => 'Le type de texte à réanalyser. Laissez ce champ vide pour tout réanalyser.',
+	'CLI_DESCRIPTION_REPARSER_REPARSE_OPT_DRY_RUN'      => 'N’enregistre aucune modification et affiche uniquement ce qui serait fait.',
+	'CLI_DESCRIPTION_REPARSER_REPARSE_OPT_FORCE_BBCODE' => 'Réanalyse tous les BBCodes sans exception. Les BBCodes précédemment désactivés seront retraités, activés et entièrement rendus.',
+	'CLI_DESCRIPTION_REPARSER_REPARSE_OPT_RANGE_MIN'    => 'Identifiant d’enregistrement minimal à traiter.',
+	'CLI_DESCRIPTION_REPARSER_REPARSE_OPT_RANGE_MAX'    => 'Identifiant d’enregistrement maximal à traiter.',
+	'CLI_DESCRIPTION_REPARSER_REPARSE_OPT_RANGE_SIZE'   => 'Nombre approximatif d’enregistrements à traiter à la fois.',
+	'CLI_DESCRIPTION_REPARSER_REPARSE_OPT_RESUME'       => 'Reprend la réanalyse là où la dernière exécution s’est arrêtée.',
 
-	'CLI_DESCRIPTION_SET_ATOMIC_CONFIG'					=> 'Définir la valeur d’une option de configuration seulement si l’ancienne correspond à la valeur actuelle',
-	'CLI_DESCRIPTION_SET_CONFIG'						=> 'Définir la valeur d’une option de configuration',
+	'CLI_DESCRIPTION_SET_ATOMIC_CONFIG' => 'Définit la valeur d’une option de configuration uniquement si l’ancienne correspond à la valeur actuelle.',
+	'CLI_DESCRIPTION_SET_CONFIG'        => 'Définit la valeur d’une option de configuration.',
 
-	'CLI_DESCRIPTION_THUMBNAIL_DELETE'					=> 'Supprimer toutes les vignettes existantes',
-	'CLI_DESCRIPTION_THUMBNAIL_GENERATE'				=> 'Générer toutes les vignettes manquantes',
-	'CLI_DESCRIPTION_THUMBNAIL_RECREATE'				=> 'Recréer toutes les vignettes',
+	'CLI_DESCRIPTION_THUMBNAIL_DELETE'   => 'Supprime toutes les miniatures existantes.',
+	'CLI_DESCRIPTION_THUMBNAIL_GENERATE' => 'Génère toutes les miniatures manquantes.',
+	'CLI_DESCRIPTION_THUMBNAIL_RECREATE' => 'Recrée toutes les miniatures.',
 
-	'CLI_DESCRIPTION_UPDATE_CHECK'					=> 'Vérifier si le forum est à jour',
-	'CLI_DESCRIPTION_UPDATE_CHECK_ARGUMENT_1'		=> 'Nom de l’extension à vérifier (si <info>all</info>, toutes les extensions seront vérifiées)',
-	'CLI_DESCRIPTION_UPDATE_CHECK_OPTION_CACHE'		=> 'Exécuter la commande en utilisant le cache',
-	'CLI_DESCRIPTION_UPDATE_CHECK_OPTION_STABILITY'	=> 'Exécuter la commande permettant de contrôler seulement les versions stables ou non stables',
+	'CLI_DESCRIPTION_UPDATE_CHECK'                  => 'Vérifie si le forum est à jour.',
+	'CLI_DESCRIPTION_UPDATE_CHECK_ARGUMENT_1'       => 'Nom de l’extension à vérifier (utilisez « all » pour vérifier toutes les extensions).',
+	'CLI_DESCRIPTION_UPDATE_CHECK_OPTION_CACHE'     => 'Exécute la commande de vérification avec le cache.',
+	'CLI_DESCRIPTION_UPDATE_CHECK_OPTION_STABILITY' => 'Exécute la commande en ne vérifiant que les versions stables ou instables.',
 
-	'CLI_DESCRIPTION_UPDATE_HASH_BCRYPT'		=> 'Mettre à jour le hachage obsolète des mots de passe avec le hachage bcrypt',
+	'CLI_DESCRIPTION_UPDATE_HASH_BCRYPT' => 'Met à jour les hachages obsolètes des mots de passe avec « bcrypt ».',
 
-	'CLI_ERROR_INVALID_STABILITY' => '« %s » doit être paramétré sur « stable » ou « unstable »',
+	'CLI_ERROR_INVALID_STABILITY' => '« %s » doit être réglé sur « stable » ou « unstable ».',
 
-	'CLI_DESCRIPTION_USER_ACTIVATE'				=> 'Activer (ou désactiver) le compte d’un membre',
-	'CLI_DESCRIPTION_USER_ACTIVATE_USERNAME'	=> 'Nom d’utilisateur du compte à activer',
-	'CLI_DESCRIPTION_USER_ACTIVATE_DEACTIVATE'	=> 'Désactiver le compte du membre',
-	'CLI_DESCRIPTION_USER_ACTIVATE_ACTIVE'		=> 'Le compte du membre est déjà activé',
-	'CLI_DESCRIPTION_USER_ACTIVATE_INACTIVE'	=> 'Le compte du membre est déjà désactivé',
-	'CLI_DESCRIPTION_USER_ADD'					=> 'Ajouter un nouveau membre',
-	'CLI_DESCRIPTION_USER_ADD_OPTION_USERNAME'	=> 'Nom d’utilisateur du nouveau membre',
-	'CLI_DESCRIPTION_USER_ADD_OPTION_PASSWORD'	=> 'Mot de passe du nouveau membre',
-	'CLI_DESCRIPTION_USER_ADD_OPTION_EMAIL'		=> 'Adresse courriel du nouveau membre',
-	'CLI_DESCRIPTION_USER_ADD_OPTION_NOTIFY'	=> 'Envoyer un courriel d’activation du compte au nouveau membre (non envoyé par défaut)',
-	'CLI_DESCRIPTION_USER_DELETE'				=> 'Supprimer le compte d’un membre',
-	'CLI_DESCRIPTION_USER_DELETE_USERNAME'		=> 'Nom d’utilisateur du compte à supprimer',
-	'CLI_DESCRIPTION_USER_DELETE_ID'			=> 'Supprimer le compte d’un membre par son ID.',
-	'CLI_DESCRIPTION_USER_DELETE_ID_OPTION_ID'	=> 'ID utilisateur du compte à supprimer',
-	'CLI_DESCRIPTION_USER_DELETE_OPTION_POSTS'	=> 'Supprimer tous les messages du membre. Si cette option n’est pas utilisée, les messages du membre seront conservés',
-	'CLI_DESCRIPTION_USER_RECLEAN'				=> 'Nettoyer les noms d’utilisateurs',
+	'CLI_DESCRIPTION_USER_ACTIVATE'            => 'Active (ou désactive) le compte d’un utilisateur.',
+	'CLI_DESCRIPTION_USER_ACTIVATE_USERNAME'   => 'Nom d’utilisateur du compte à activer.',
+	'CLI_DESCRIPTION_USER_ACTIVATE_DEACTIVATE' => 'Désactive le compte de l’utilisateur.',
+	'CLI_DESCRIPTION_USER_ACTIVATE_ACTIVE'     => 'L’utilisateur est déjà actif.',
+	'CLI_DESCRIPTION_USER_ACTIVATE_INACTIVE'   => 'L’utilisateur est déjà inactif.',
+	'CLI_DESCRIPTION_USER_ADD'                 => 'Ajoute un nouvel utilisateur.',
+	'CLI_DESCRIPTION_USER_ADD_OPTION_USERNAME' => 'Nom d’utilisateur du nouvel utilisateur.',
+	'CLI_DESCRIPTION_USER_ADD_OPTION_PASSWORD' => 'Mot de passe du nouvel utilisateur.',
+	'CLI_DESCRIPTION_USER_ADD_OPTION_EMAIL'    => 'Adresse e-mail du nouvel utilisateur.',
+	'CLI_DESCRIPTION_USER_ADD_OPTION_NOTIFY'   => 'Envoie l’e-mail d’activation du compte au nouvel utilisateur (non envoyé par défaut).',
+	'CLI_DESCRIPTION_USER_DELETE'              => 'Supprime le compte d’un utilisateur.',
+	'CLI_DESCRIPTION_USER_DELETE_USERNAME'     => 'Nom d’utilisateur du compte à supprimer.',
+	'CLI_DESCRIPTION_USER_DELETE_ID'           => 'Supprime des comptes d’utilisateurs par identifiant.',
+	'CLI_DESCRIPTION_USER_DELETE_ID_OPTION_ID' => 'Identifiants des utilisateurs à supprimer.',
+	'CLI_DESCRIPTION_USER_DELETE_OPTION_POSTS' => 'Supprime tous les messages de cet utilisateur. Sans cette option, les messages sont conservés.',
+	'CLI_DESCRIPTION_USER_RECLEAN'             => 'Renettoie les noms d’utilisateurs.',
 
-	'CLI_EXTENSION_DISABLE_FAILURE'		=> 'Impossible de désactiver l’extension « %s »',
-	'CLI_EXTENSION_DISABLE_SUCCESS'		=> 'L’extension « %s » a été désactivée',
-	'CLI_EXTENSION_DISABLED'			=> 'L’extension « %s » n’est pas activée',
-	'CLI_EXTENSION_ENABLE_FAILURE'		=> 'Impossible d’activer l’extension « %s »',
-	'CLI_EXTENSION_ENABLE_SUCCESS'		=> 'L’extension « %s » a été activée',
-	'CLI_EXTENSION_ENABLED'				=> 'L’extension « %s » est déjà activée',
-	'CLI_EXTENSION_NOT_EXIST'			=> 'L’extension « %s » n’existe pas',
-	'CLI_EXTENSION_NAME'				=> 'Nom de l’extension',
-	'CLI_EXTENSION_PURGE_FAILURE'		=> 'Impossible de désactiver et de supprimer les données de l’extension « %s »',
-	'CLI_EXTENSION_PURGE_SUCCESS'		=> 'L’extension « %s » a été désactivée et ses données ont été supprimées',
-	'CLI_EXTENSION_UPDATE_FAILURE'		=> 'Impossible de mettre à jour l’extension « %s »',
-	'CLI_EXTENSION_UPDATE_SUCCESS'		=> 'L’extension « %s » a été mise à jour',
-	'CLI_EXTENSION_NOT_FOUND'			=> 'Aucune extension n’a été trouvée',
-	'CLI_EXTENSION_NOT_ENABLEABLE'		=> 'L’extension « %s » ne peut pas être activée.',
-	'CLI_EXTENSIONS_AVAILABLE'			=> 'Disponibles',
-	'CLI_EXTENSIONS_DISABLED'			=> 'Désactivées',
-	'CLI_EXTENSIONS_ENABLED'			=> 'Activées',
+	'CLI_EXTENSION_DISABLE_FAILURE' => 'Impossible de désactiver l’extension « %s ».',
+	'CLI_EXTENSION_DISABLE_SUCCESS' => 'L’extension « %s » a été désactivée.',
+	'CLI_EXTENSION_DISABLED'        => 'L’extension « %s » n’est pas activée.',
+	'CLI_EXTENSION_ENABLE_FAILURE'  => 'Impossible d’activer l’extension « %s ».',
+	'CLI_EXTENSION_ENABLE_SUCCESS'  => 'L’extension « %s » a été activée.',
+	'CLI_EXTENSION_ENABLED'         => 'L’extension « %s » est déjà activée.',
+	'CLI_EXTENSION_NOT_EXIST'       => 'L’extension « %s » n’existe pas.',
+	'CLI_EXTENSION_NAME'            => 'Nom de l’extension',
+	'CLI_EXTENSION_PURGE_FAILURE'   => 'Impossible de purger l’extension « %s ».',
+	'CLI_EXTENSION_PURGE_SUCCESS'   => 'L’extension « %s » a été purgée.',
+	'CLI_EXTENSION_UPDATE_FAILURE'  => 'Impossible de mettre à jour l’extension « %s ».',
+	'CLI_EXTENSION_UPDATE_SUCCESS'  => 'L’extension « %s » a été mise à jour.',
+	'CLI_EXTENSION_NOT_FOUND'       => 'Aucune extension n’a été trouvée.',
+	'CLI_EXTENSION_NOT_ENABLEABLE'  => 'L’extension « %s » n’est pas activable.',
+	'CLI_EXTENSIONS_AVAILABLE'      => 'Disponible',
+	'CLI_EXTENSIONS_DISABLED'       => 'Désactivée',
+	'CLI_EXTENSIONS_ENABLED'        => 'Activée',
 
-	'CLI_FIXUP_FIX_LEFT_RIGHT_IDS_SUCCESS'		=> 'L’arborescence des forums et des modules a été réparée',
-	'CLI_FIXUP_UPDATE_HASH_BCRYPT_SUCCESS'		=> 'Tous les hachages obsolètes des mots de passe ont été mis à jour vers le hachage bcrypt',
+	'CLI_FIXUP_FIX_LEFT_RIGHT_IDS_SUCCESS'     => 'L’arborescence des forums et des modules a été réparée.',
+	'CLI_FIXUP_UPDATE_HASH_BCRYPT_SUCCESS'     => 'Les hachages obsolètes des mots de passe ont été mis à jour avec « bcrypt ».',
 
-	'CLI_MIGRATION_NAME'					=> 'Nom de la migration, espace de nom inclus (utilisez des barres obliques au lieu de barres obliques inversées afin d’éviter tout problème)',
-	'CLI_MIGRATIONS_AVAILABLE'				=> 'Migrations disponibles',
-	'CLI_MIGRATIONS_INSTALLED'				=> 'Migrations installées',
-	'CLI_MIGRATIONS_ONLY_AVAILABLE'			=> 'N’afficher que les migrations disponibles',
-	'CLI_MIGRATIONS_EMPTY'					=> 'Aucune migration',
+	'CLI_MIGRATION_NAME'            => 'Nom de la migration, espace de noms inclus (utilisez des barres obliques au lieu des barres obliques inversées pour éviter les problèmes).',
+	'CLI_MIGRATIONS_AVAILABLE'      => 'Migrations disponibles',
+	'CLI_MIGRATIONS_INSTALLED'      => 'Migrations installées',
+	'CLI_MIGRATIONS_ONLY_AVAILABLE' => 'N’afficher que les migrations disponibles.',
+	'CLI_MIGRATIONS_EMPTY'          => 'Aucune migration n’est disponible.',
 
-	'CLI_REPARSER_REPARSE_REPARSING'		=> 'Réanalyse de %1$s (ligne %2$d…%3$d)',
-	'CLI_REPARSER_REPARSE_REPARSING_START'	=> 'Réanalyse de %s…',
-	'CLI_REPARSER_REPARSE_SUCCESS'			=> 'Réanalyse terminée',
+	'CLI_REPARSER_REPARSE_REPARSING'       => 'Réanalyse de « %1$s » (enregistrements %2$d à %3$d)',
+	'CLI_REPARSER_REPARSE_REPARSING_START' => 'Réanalyse de « %s »…',
+	'CLI_REPARSER_REPARSE_SUCCESS'         => 'Réanalyse terminée',
 
 	// In all the case %1$s is the logical name of the file and %2$s the real name on the filesystem
 	// eg: big_image.png (2_a51529ae7932008cf8454a95af84cacd) generated.
-	'CLI_THUMBNAIL_DELETED'		=> '%1$s (%2$s) supprimée.',
-	'CLI_THUMBNAIL_DELETING'	=> 'Suppression des vignettes',
-	'CLI_THUMBNAIL_SKIPPED'		=> '%1$s (%2$s) ignorée',
-	'CLI_THUMBNAIL_GENERATED'	=> '%1$s (%2$s) générée',
-	'CLI_THUMBNAIL_GENERATING'	=> 'Génération des vignettes',
-	'CLI_THUMBNAIL_GENERATING_DONE'	=> 'Toutes les vignettes ont été régénérées',
-	'CLI_THUMBNAIL_DELETING_DONE'	=> 'Toutes les vignettes ont été supprimées',
+	'CLI_THUMBNAIL_DELETED'         => '%1$s (%2$s) a été supprimée.',
+	'CLI_THUMBNAIL_DELETING'        => 'Suppression des miniatures',
+	'CLI_THUMBNAIL_SKIPPED'         => '%1$s (%2$s) a été ignorée.',
+	'CLI_THUMBNAIL_GENERATED'       => '%1$s (%2$s) a été générée.',
+	'CLI_THUMBNAIL_GENERATING'      => 'Génération des miniatures',
+	'CLI_THUMBNAIL_GENERATING_DONE' => 'Toutes les miniatures ont été générées.',
+	'CLI_THUMBNAIL_DELETING_DONE'   => 'Toutes les miniatures ont été supprimées.',
 
-	'CLI_THUMBNAIL_NOTHING_TO_GENERATE'	=> 'Aucune vignette à générer',
-	'CLI_THUMBNAIL_NOTHING_TO_DELETE'	=> 'Aucune vignette à supprimer',
+	'CLI_THUMBNAIL_NOTHING_TO_GENERATE' => 'Il n’y a aucune miniature à générer.',
+	'CLI_THUMBNAIL_NOTHING_TO_DELETE'   => 'Il n’y a aucune miniature à supprimer.',
 
-	'CLI_USER_ADD_SUCCESS'			=> 'Le membre « %s » a été ajouté',
-	'CLI_USER_DELETE_CONFIRM'		=> 'Êtes-vous sûr de vouloir supprimer « %s » ? [y/N]',
-	'CLI_USER_DELETE_ID_CONFIRM'	=> 'Êtes-vous sûr de vouloir supprimer cette liste d’ID d’utilisateurs « %s » ? [y/N]',
-	'CLI_USER_DELETE_ID_SUCCESS'	=> 'Les ID d’utilisateurs ont été supprimés',
-	'CLI_USER_DELETE_ID_START'		=> 'Suppression des comptes par ID',
-	'CLI_USER_DELETE_NONE'			=> 'Aucun compte n’a été supprimé par ID d’utilisateur',
-	'CLI_USER_RECLEAN_START'		=> 'Nettoyage des noms d’utilisateurs',
-	'CLI_USER_RECLEAN_DONE'			=> [
-		0	=> 'Nettoyage terminé. Aucun nom d’utilisateur n’a nécessité d’être nettoyé',
-		1	=> 'Nettoyage terminé. %d nom d’utilisateur a été nettoyé',
-		2	=> 'Nettoyage terminé. %d noms d’utilisateurs ont été nettoyés',
+	'CLI_USER_ADD_SUCCESS'       => 'L’utilisateur « %s » a été ajouté.',
+	'CLI_USER_DELETE_CONFIRM'    => 'Voulez-vous vraiment supprimer « %s » ? Saisissez « y » pour confirmer ou « N » pour annuler.',
+	'CLI_USER_DELETE_ID_CONFIRM' => 'Voulez-vous vraiment supprimer les utilisateurs dont les identifiants sont « %s » ? Saisissez « y » pour confirmer ou « N » pour annuler.',
+	'CLI_USER_DELETE_ID_SUCCESS' => 'Les utilisateurs ont été supprimés par identifiant.',
+	'CLI_USER_DELETE_ID_START'   => 'Suppression des utilisateurs par identifiant',
+	'CLI_USER_DELETE_NONE'       => 'Aucun utilisateur n’a été supprimé par identifiant.',
+	'CLI_USER_RECLEAN_START'     => 'Renettoyage des noms d’utilisateurs',
+	'CLI_USER_RECLEAN_DONE'      => [
+		0 => 'Renettoyage terminé. Aucun nom d’utilisateur n’a nécessité d’être nettoyé.',
+		1 => 'Renettoyage terminé. %d nom d’utilisateur a été nettoyé.',
+		2 => 'Renettoyage terminé. %d noms d’utilisateurs ont été nettoyés.',
 	],
-));
+]);
 
 // Additional help for commands.
-$lang = array_merge($lang, array(
-	'CLI_HELP_CRON_RUN'			=> $lang['CLI_DESCRIPTION_CRON_RUN'] . '. Optionnellement, vous pouvez spécifier le nom d’une seule tâche afin de n’exécuter que celle-ci.',
-	'CLI_HELP_USER_ACTIVATE'	=> 'Activez ou désactivez le compte d’un membre en utilisant l’option <info>--deactivate</info>.
-Pour éventuellement envoyer un courriel d’activation au membre en utilisant l’option <info>--send-email</info>.',
-	'CLI_HELP_USER_ADD'			=> 'La commande <info>%command.name%</info> ajoute un nouveau membre :
-Si cette commande est exécutée sans options, vous serez invité à les saisir.
-Pour éventuellement envoyer un courriel au nouveau membre, utilisez l’option <info>--send-email</info>.',
-	'CLI_HELP_USER_RECLEAN'		=> 'La commande <info>%command.name%</info> analysera tous les noms d’utilisateurs de la base de données et s’assurera qu’une version nettoyée y sera stockée. Les noms d’utilisateurs nettoyés sont rendus insensibles à la casse, normalisés NFC et transformés en ASCII.',
-));
+$lang = array_merge($lang, [
+	'CLI_HELP_CRON_RUN'      => $lang['CLI_DESCRIPTION_CRON_RUN'].' Vous pouvez indiquer un nom de tâche cron pour n’exécuter que cette tâche.',
+	'CLI_HELP_USER_ACTIVATE' => 'Active le compte d’un utilisateur, ou le désactive avec l’option « --deactivate ».
+Pour envoyer un e-mail d’activation à l’utilisateur, utilisez l’option « --send-email ».',
+	'CLI_HELP_USER_ADD' => 'La commande « %command.name% » ajoute un nouvel utilisateur :
+Si la commande est exécutée sans option, les valeurs vous sont demandées.
+Pour envoyer un e-mail au nouvel utilisateur, utilisez l’option « --send-email ».',
+	'CLI_HELP_USER_RECLEAN' => 'Le renettoyage des noms d’utilisateurs vérifie tous les noms d’utilisateurs et s’assure que les versions propres sont également stockées. Les noms d’utilisateurs propres sont insensibles à la casse, normalisés en NFC et transformés en ASCII.',
+]);

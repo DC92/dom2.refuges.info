@@ -3193,7 +3193,7 @@
                 ""
             ],
             "user_last_confirm_key": [
-                "VCHAR:10",
+                "VCHAR:32",
                 ""
             ],
             "user_last_search": [

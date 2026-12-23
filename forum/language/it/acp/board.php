@@ -358,7 +358,8 @@ $lang = array_merge($lang, array(
 	'COOKIE_DOMAIN'				=> 'Dominio cookie',
 	'COOKIE_DOMAIN_EXPLAIN'		=> 'Nella maggior parte dei casi il dominio dei cookie è facoltativo. Lascia il campo vuoto se non sei sicuro.<br /><br />Nel caso in cui tu abbia una Board integrata con altri software o con più domini, per determinare il dominio dei cookie, devi fare quanto segue: se hai un dominio come <i>esempio.it </i> e <i>forum.esempio.it</i>, o  <i>blog.esempio.it</i>, rimuovi i sottodomini fino a trovare il dominio comune, <i>esempio.it</i>. Ora aggiungi un punto davanti al dominio comune e entra in .esempio.it (nota il punto all’inizio).',
 	'COOKIE_NAME'				=> 'Nome cookie',
-	'COOKIE_NAME_EXPLAIN'		=> 'Questo può essere modificato a propria discrezione. Ogni volta che vengono modificate le impostazioni dei cookie, il nome del cookie deve essere modificato.',
+	'COOKIE_NAME_EXPLAIN'			=> 'Può essere qualsiasi nome tu voglia, scegline uno originale. Può contenere solo caratteri alfanumerici, trattini bassi (underscore) e trattini. Ogni volta che vengono modificate le impostazioni dei cookie, è necessario cambiare anche il nome del cookie.',
+	'COOKIE_NAME_INVALID'			=> 'Il nome del cookie può contenere solo caratteri alfanumerici, trattini bassi (underscore) e trattini.',
 	'COOKIE_NOTICE'				=> 'Avviso cookie',
 	'COOKIE_NOTICE_EXPLAIN'		=> 'Se abilitato, un avviso cookie verrà mostrato agli utenti che visitano la tua Board. Questo potrebbe essere richiesto dalla legge in base al contenuto della tua Board o in base alle estensioni abilitate.',
 	'COOKIE_PATH'				=> 'Percorso cookie',
@@ -449,7 +450,7 @@ $lang = array_merge($lang, array(
 	'AUTH_PROVIDER_OAUTH_TITLE'					=> 'OAuth',
 	'AUTH_PROVIDER_OAUTH_SECRET'				=> 'Segreta',
 
-	'APACHE_SETUP_BEFORE_USE'	=> 'Devi impostare l’autenticazione Apache prima di configurare su phpBB questo metodo di autenticazione. Ricorda che il nome utente che usi per l’autenticazione Apache deve essere uguale al tuo nome utente per phpBB. L’autenticazione Apache può essere usata solo con mod_php (non con una versione CGI).',
+	'APACHE_SETUP_BEFORE_USE'	=> 'Devi configurare l’autenticazione del server web prima di impostare phpBB su questo metodo di autenticazione. Il server web deve fornire il nome utente autenticato nella variabile REMOTE_USER e l’intera Board deve essere protetta da essa. Tieni presente che il nome utente utilizzato per l’autenticazione del server web deve corrispondere al tuo nome utente su phpBB.',
 
 	'LDAP'							=> 'LDAP',
 	'LDAP_DN'						=> 'LDAP base <var>dn</var>',
@@ -495,7 +496,7 @@ $lang = array_merge($lang, array(
 	'SERVER_NAME'				=> 'Nome del dominio',
 	'SERVER_NAME_EXPLAIN'		=> 'Nome del dominio relativo alla Board (per esempio: <samp>esempio.com</samp>).',
 	'SERVER_PORT'				=> 'Porta del server',
-	'SERVER_PORT_EXPLAIN'		=> 'La porta del tuo server, di solito 80. Cambiala solo se è diversa.',
+	'SERVER_PORT_EXPLAIN'		=> 'La porta su cui è in esecuzione il tuo server (es. "443" con <em>https</em> o "80" con <em>http</em>). Modifica questo valore solo se diverso.',
 	'SERVER_PROTOCOL'			=> 'Protocollo del server',
 	'SERVER_PROTOCOL_EXPLAIN'	=> 'Questo verrà usato come protocollo del server se queste impostazioni saranno forzate. Se vuoto o non forzato il protocollo sarà determinato dalle impostazioni cookie sicuri (<samp>http://</samp> o <samp>https://</samp>)',
 	'SERVER_URL_SETTINGS'		=> 'Impostazioni server URL',

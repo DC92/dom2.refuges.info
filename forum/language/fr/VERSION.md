@@ -1,6 +1,6 @@
 Pack de langue
 --------------
 
-Version : 3.0.20  
-Mis à jour le : 26 septembre 2026  
-phpBB : 3.3.19
+Version : 5.2.0  
+Mis ? jour le : 11 d?cembre 2026  
+phpBB : 3.3.20

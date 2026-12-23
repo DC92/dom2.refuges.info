@@ -1,18 +1,32 @@
 {
-    "name": "phpbbfr/trad-fr",
-    "type": "phpbb-language",
-    "description": "phpBB 3.3 French translation",
-    "version": "3.0.20",
-    "license": "GPL-2.0-only",
-    "authors": [
-        {
-            "name": "phpBB-fr.com translation team",
-            "email": "traducteurs@phpbb-fr.com",
-            "homepage": "https://www.phpbb-fr.com/go/translation-team"
-        }
-    ],
-    "require": {
-        "php": ">=7.2.0",
-        "composer/installers": "~1.0"
-    }
+	"name": "qiaeru/phpbb-language-fr",
+	"description": "French language pack for phpBB 3.3",
+	"type": "phpbb-language",
+	"homepage": "https://www.phpbb.com/customise/db/translation/french/",
+	"version": "5.2.0",
+	"license": "GPL-2.0-only",
+	"keywords": ["phpbb", "language", "translation", "french", "francais", "fr"],
+	"authors": [
+		{
+			"name": "Qiaeru",
+			"homepage": "https://qiaeru.com"
+		}
+	],
+	"support": {
+		"issues": "https://github.com/qiaeru/phpbb-language-fr/issues",
+		"source": "https://github.com/qiaeru/phpbb-language-fr",
+		"docs": "https://www.phpbb.com/customise/db/translation/french/"
+	},
+	"require": {
+		"php": ">=8.1"
+	},
+	"require-dev": {
+		"phpbb/translation-validator": "1.6.*"
+	},
+	"extra": {
+		"language-iso": "fr",
+		"english-name": "French",
+		"local-name": "Français",
+		"phpbb-version": "3.3.20"
+	}
 }

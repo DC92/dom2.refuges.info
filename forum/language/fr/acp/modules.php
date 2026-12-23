@@ -1,12 +1,14 @@
 <?php
 /**
- *
- * This file is part of the French language pack for the phpBB Forum Software package.
- * This file is translated by phpBB-fr.com <https://www.phpbb-fr.com>
+ * This file is part of the French language pack for the
+ * phpBB forum software.
  *
  * @copyright (c) phpBB Limited <https://www.phpbb.com>
+ * @copyright (c) Qiaeru <https://qiaeru.com>
  * @license GNU General Public License, version 2 (GPL-2.0)
  *
+ * For more information about the language pack, please visit
+ * https://www.phpbb.com/customise/db/translation/french/
  */
 
 /**
@@ -19,7 +21,7 @@ if (!defined('IN_PHPBB'))
 
 if (empty($lang) || !is_array($lang))
 {
-	$lang = array();
+	$lang = [];
 }
 
 // DEVELOPERS PLEASE NOTE
@@ -33,53 +35,49 @@ if (empty($lang) || !is_array($lang))
 // You do not need this where single placeholders are used, e.g. 'Message %d' is fine
 // equally where a string contains only two placeholders which are used to wrap text
 // in a url you again do not need to specify an order e.g., 'Click %sHERE%s' is fine
-//
-// Some characters you may want to copy&paste:
-// ’ « » “ ” …
-//
 
-$lang = array_merge($lang, array(
-	'ACP_MODULE_MANAGEMENT_EXPLAIN'	=> 'Vous pouvez gérer l’ensemble des modules. Notez bien que le panneau d’administration comporte 3 niveaux de menu (Catégorie -> Catégorie -> Module) alors que les autres ne comportent que 2 niveaux (Catégorie -> Module) qui doivent être conservés. Soyez également conscient que vous pouvez vous bloquer si vous désactivez ou supprimez les modules responsables de la gestion des modules eux-mêmes.',
-	'ADD_MODULE'					=> 'Ajouter un module',
-	'ADD_MODULE_CONFIRM'			=> 'Êtes-vous sûr de vouloir ajouter le module sélectionné avec le mode sélectionné ?',
-	'ADD_MODULE_TITLE'				=> 'Ajouter un module',
+$lang = array_merge($lang, [
+	'ACP_MODULE_MANAGEMENT_EXPLAIN' => 'Depuis cette page, vous pouvez gérer les modules. Le panneau de contrôle d’administration utilise une structure à trois niveaux (Catégorie → Catégorie → Module) tandis que les autres panneaux n’en ont que deux (Catégorie → Module). Cette structure doit être conservée. Attention : vous risquez de perdre l’accès à l’administration si vous désactivez ou supprimez les modules qui gèrent les modules eux-mêmes.',
+	'ADD_MODULE'                    => 'Ajouter un module',
+	'ADD_MODULE_CONFIRM'            => 'Voulez-vous vraiment ajouter ce module avec le mode sélectionné ?',
+	'ADD_MODULE_TITLE'              => 'Ajouter un module',
 
-	'CANNOT_REMOVE_MODULE'	=> 'Impossible de supprimer le module parent. Supprimez ou déplacez les sous-modules avant de tenter cette action.',
-	'CATEGORY'				=> 'Catégorie',
-	'CHOOSE_MODE'			=> 'Sélectionner un mode de module',
-	'CHOOSE_MODE_EXPLAIN'	=> 'Sélectionnez le mode qui doit être utilisé.',
-	'CHOOSE_MODULE'			=> 'Sélectionner un module',
-	'CHOOSE_MODULE_EXPLAIN'	=> 'Sélectionnez le fichier appelé par ce module.',
-	'CREATE_MODULE'			=> 'Créer un nouveau module',
+	'CANNOT_REMOVE_MODULE'  => 'Impossible de supprimer le module : il contient des sous-modules. Supprimez ou déplacez tous les sous-modules avant de poursuivre.',
+	'CATEGORY'              => 'Catégorie',
+	'CHOOSE_MODE'           => 'Sélectionner un mode de module',
+	'CHOOSE_MODE_EXPLAIN'   => 'Sélectionnez le mode utilisé par les modules.',
+	'CHOOSE_MODULE'         => 'Sélectionner un module',
+	'CHOOSE_MODULE_EXPLAIN' => 'Sélectionnez le fichier utilisé par ce module.',
+	'CREATE_MODULE'         => 'Créer un nouveau module',
 
-	'DEACTIVATED_MODULE'	=> 'Désactiver le module',
-	'DELETE_MODULE'			=> 'Supprimer le module',
-	'DELETE_MODULE_CONFIRM'	=> 'Êtes-vous sûr de vouloir supprimer ce module ?',
+	'DEACTIVATED_MODULE'    => 'Module désactivé',
+	'DELETE_MODULE'         => 'Supprimer le module',
+	'DELETE_MODULE_CONFIRM' => 'Voulez-vous vraiment supprimer ce module ?',
 
-	'EDIT_MODULE'			=> 'Modifier le module',
-	'EDIT_MODULE_EXPLAIN'	=> 'Vous pouvez entrer une configuration particulière au module.',
+	'EDIT_MODULE'         => 'Modifier le module',
+	'EDIT_MODULE_EXPLAIN' => 'Depuis cette page, vous pouvez configurer les paramètres relatifs au module.',
 
-	'HIDDEN_MODULE'			=> 'Module caché',
+	'HIDDEN_MODULE' => 'Module masqué',
 
-	'MODULE'					=> 'Module',
-	'MODULE_ADDED'				=> 'Module ajouté.',
-	'MODULE_DELETED'			=> 'Module supprimé.',
-	'MODULE_DISPLAYED'			=> 'Afficher le module',
-	'MODULE_DISPLAYED_EXPLAIN'	=> 'Si vous ne souhaitez pas afficher ce module mais tout de même l’utiliser, mettez ceci à non.',
-	'MODULE_EDITED'				=> 'Module mis à jour.',
-	'MODULE_ENABLED'			=> 'Activer le module',
-	'MODULE_LANGNAME'			=> 'Libellé du module',
-	'MODULE_LANGNAME_EXPLAIN'	=> 'Saisissez le libellé qui sera affiché pour ce module. Vous pouvez utiliser une clé de langue si elle est définie dans le fichier de langue.',
-	'MODULE_TYPE'				=> 'Type de module',
+	'MODULE'                   => 'Module',
+	'MODULE_ADDED'             => 'Le module a été ajouté.',
+	'MODULE_DELETED'           => 'Le module a été supprimé.',
+	'MODULE_DISPLAYED'         => 'Module affiché',
+	'MODULE_DISPLAYED_EXPLAIN' => 'Pour utiliser ce module sans l’afficher, désactivez cette option.',
+	'MODULE_EDITED'            => 'Le module a été modifié.',
+	'MODULE_ENABLED'           => 'Module activé',
+	'MODULE_LANGNAME'          => 'Nom de langue du module',
+	'MODULE_LANGNAME_EXPLAIN'  => 'Nom affiché du module. Saisissez une variable de langue si le nom souhaité est défini dans un fichier de langue.',
+	'MODULE_TYPE'              => 'Type de module',
 
-	'NO_CATEGORY_TO_MODULE'	=> 'Impossible de convertir la catégorie en module. Supprimez ou déplacez les sous-modules avant de tenter cette action.',
-	'NO_MODULE'				=> 'Aucun module n’a été trouvé.',
-	'NO_MODULE_ID'			=> 'Aucun ID de module n’a été indiqué.',
-	'NO_MODULE_LANGNAME'	=> 'Aucun nom de module n’a été indiqué.',
-	'NO_PARENT'				=> 'Aucun module parent',
+	'NO_CATEGORY_TO_MODULE' => 'Impossible de convertir cette catégorie en module. Supprimez ou déplacez tous les sous-modules avant de poursuivre.',
+	'NO_MODULE'             => 'Aucun module n’a été trouvé.',
+	'NO_MODULE_ID'          => 'L’identifiant du module n’a pas été indiqué.',
+	'NO_MODULE_LANGNAME'    => 'Le nom de langue du module n’a pas été indiqué.',
+	'NO_PARENT'             => 'Aucun parent',
 
-	'PARENT'				=> 'Module parent',
-	'PARENT_NO_EXIST'		=> 'Le module parent n’existe pas.',
+	'PARENT'          => 'Parent',
+	'PARENT_NO_EXIST' => 'Le parent est introuvable.',
 
-	'SELECT_MODULE'			=> 'Sélectionnez un module',
-));
+	'SELECT_MODULE' => 'Sélectionner un module',
+]);

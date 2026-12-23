@@ -1,12 +1,14 @@
 <?php
 /**
- *
- * This file is part of the French language pack for the phpBB Forum Software package.
- * This file is translated by phpBB-fr.com <https://www.phpbb-fr.com>
+ * This file is part of the French language pack for the
+ * phpBB forum software.
  *
  * @copyright (c) phpBB Limited <https://www.phpbb.com>
+ * @copyright (c) Qiaeru <https://qiaeru.com>
  * @license GNU General Public License, version 2 (GPL-2.0)
  *
+ * For more information about the language pack, please visit
+ * https://www.phpbb.com/customise/db/translation/french/
  */
 
 /**
@@ -19,7 +21,7 @@ if (!defined('IN_PHPBB'))
 
 if (empty($lang) || !is_array($lang))
 {
-	$lang = array();
+	$lang = [];
 }
 
 // DEVELOPERS PLEASE NOTE
@@ -33,46 +35,42 @@ if (empty($lang) || !is_array($lang))
 // You do not need this where single placeholders are used, e.g. 'Message %d' is fine
 // equally where a string contains only two placeholders which are used to wrap text
 // in a url you again do not need to specify an order e.g., 'Click %sHERE%s' is fine
-//
-// Some characters you may want to copy&paste:
-// ’ « » “ ” …
-//
 
 // Database Backup/Restore
-$lang = array_merge($lang, array(
-	'ACP_BACKUP_EXPLAIN'	=> 'Ici, Vous pouvez sauvegarder l’intégralité des données de votre forum. L’archive de sauvegarde sera stockée dans votre répertoire <samp>store/</samp>. Selon la configuration de votre serveur, vous pouvez utiliser différents formats de compression.',
-	'ACP_RESTORE_EXPLAIN'	=> 'Vous pouvez procéder à une restauration de votre forum à partir d’un fichier de sauvegarde. Si votre serveur le permet, vous pouvez utiliser la compression gzip ou bzip2, le fichier sera automatiquement décompressé. <strong>Attention :</strong> cette opération écrase toutes les données existantes. Le processus peut prendre du temps, ne quittez pas cette page avant la fin de la restauration. Les sauvegardes sont stockées dans le répertoire <samp>store/</samp> et sont supposées être générées par la fonctionnalité de sauvegarde de phpBB. La restauration de sauvegardes non créées par phpBB peut ne pas fonctionner.',
+$lang = array_merge($lang, [
+	'ACP_BACKUP_EXPLAIN'  => 'Depuis cette page, vous pouvez sauvegarder toutes les données relatives à votre forum. L’archive de sauvegarde sera stockée dans votre répertoire « store/ ». Selon la configuration de votre serveur, vous pourrez compresser cette archive sous plusieurs formats.',
+	'ACP_RESTORE_EXPLAIN' => 'Cette opération restaurera intégralement les tables de phpBB à partir d’un fichier de sauvegarde. Si votre serveur est compatible avec cette fonctionnalité, vous pouvez utiliser un fichier texte compressé au format GZip ou BZip2 qui sera automatiquement décompressé. <strong>Attention</strong> : cette opération remplacera toutes les données existantes. La restauration peut durer un certain temps. Ne quittez pas cette page tant qu’elle n’est pas terminée. Les sauvegardes sont stockées dans le répertoire « store/ » et sont supposées être générées par l’outil de sauvegarde présent par défaut dans le logiciel phpBB. Il est possible que la restauration des bases de données qui n’ont pas été sauvegardées avec cet outil ne fonctionne pas.',
 
-	'BACKUP_DELETE'			=> 'Le fichier de sauvegarde a été effacé.',
-	'BACKUP_INVALID'		=> 'Le fichier de sauvegarde sélectionné n’est pas valide.',
-	'BACKUP_NOT_SUPPORTED'	=> 'Le fichier de sauvegarde sélectionné n’est pas valide.',
-	'BACKUP_OPTIONS'		=> 'Options de sauvegarde',
-	'BACKUP_SUCCESS'		=> 'Le fichier de sauvegarde a été créé.',
-	'BACKUP_TYPE'			=> 'Type de sauvegarde',
+	'BACKUP_DELETE'        => 'Le fichier de sauvegarde a été supprimé.',
+	'BACKUP_INVALID'       => 'Le fichier de sauvegarde sélectionné est invalide.',
+	'BACKUP_NOT_SUPPORTED' => 'Le fichier de sauvegarde sélectionné n’est pas pris en charge.',
+	'BACKUP_OPTIONS'       => 'Options de sauvegarde',
+	'BACKUP_SUCCESS'       => 'Le fichier de sauvegarde a été créé.',
+	'BACKUP_TYPE'          => 'Type de sauvegarde',
 
-	'DATABASE'			=> 'Utilitaires de base de données',
-	'DATA_ONLY'			=> 'Données seulement',
-	'DELETE_BACKUP'		=> 'Effacer la sauvegarde',
-	'DELETE_SELECTED_BACKUP'	=> 'Êtes-vous sûr de vouloir supprimer la sauvegarde sélectionnée ?',
-	'DESELECT_ALL'		=> 'Tout désélectionner',
-	'DOWNLOAD_BACKUP'	=> 'Télécharger la sauvegarde',
+	'DATABASE'               => 'Utilitaires de la base de données',
+	'DATA_ONLY'              => 'Données uniquement',
+	'DELETE_BACKUP'          => 'Supprimer la sauvegarde',
+	'DELETE_SELECTED_BACKUP' => 'Voulez-vous vraiment supprimer cette sauvegarde ?',
+	'DESELECT_ALL'           => 'Tout désélectionner',
+	'DOWNLOAD_BACKUP'        => 'Télécharger la sauvegarde',
 
-	'FILE_TYPE'			=> 'Type de fichier',
-	'FILE_WRITE_FAIL'	=> 'Impossible d’écrire le fichier dans le répertoire de stockage.',
-	'FULL_BACKUP'		=> 'Complète',
+	'FILE_TYPE'       => 'Type de fichier',
+	'FILE_WRITE_FAIL' => 'Impossible d’écrire le fichier dans le répertoire de stockage.',
+	'FULL_BACKUP'     => 'Complète',
 
-	'RESTORE_FAILURE'			=> 'Le fichier de sauvegarde est peut-être corrompu.',
-	'RESTORE_OPTIONS'			=> 'Options de restauration',
-	'RESTORE_SELECTED_BACKUP'	=> 'Êtes-vous sûr de vouloir restaurer la sauvegarde sélectionnée ?',
-	'RESTORE_SUCCESS'			=> 'La base de données a été restaurée.<br><br>Votre forum devrait être tel qu’il l’était avant la sauvegarde.',
+	'RESTORE_FAILURE'         => 'Le fichier de sauvegarde semble corrompu.',
+	'RESTORE_OPTIONS'         => 'Options de restauration',
+	'RESTORE_SELECTED_BACKUP' => 'Voulez-vous vraiment restaurer cette sauvegarde ?',
+	'RESTORE_SUCCESS'         => 'La base de données a été restaurée.<br><br>Votre forum devrait être revenu à l’état où il se trouvait au moment de la sauvegarde.',
 
-	'SELECT_ALL'			=> 'Tout sélectionner',
-	'SELECT_FILE'			=> 'Sélectionner un fichier',
-	'START_BACKUP'			=> 'Démarrer la sauvegarde',
-	'START_RESTORE'			=> 'Démarrer la restauration',
-	'STORE_AND_DOWNLOAD'	=> 'Stocker et télécharger',
-	'STORE_LOCAL'			=> 'Stocker le fichier',
+	'SELECT_ALL'         => 'Tout sélectionner',
+	'SELECT_FILE'        => 'Sélectionner un fichier',
+	'START_BACKUP'       => 'Démarrer la sauvegarde',
+	'START_RESTORE'      => 'Démarrer la restauration',
+	'STORE_AND_DOWNLOAD' => 'Stocker et télécharger',
+	'STORE_LOCAL'        => 'Stocker le fichier en local',
 
-	'TABLE_SELECT'		=> 'Sélection de la table',
-	'TABLE_SELECT_ERROR'=> 'Vous devez sélectionner au moins une table.',
-));
+	'TABLE_SELECT'       => 'Sélection de table',
+	'TABLE_SELECT_ERROR' => 'Sélectionnez au moins une table.',
+]);

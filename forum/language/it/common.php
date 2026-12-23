@@ -188,6 +188,7 @@ $lang = array_merge($lang, array(
 	'CONFIRM_CODE'			=> 'Codice di conferma',
 	'CONFIRM_CODE_EXPLAIN'	=> 'Inserisci il codice esattamente come lo vedi nell’immagine. Non c’è differenza tra maiuscole e minuscole. Lo zero non esiste.',
 	'CONFIRM_CODE_WRONG'	=> 'Il codice di conferma inserito è errato.',
+	'CONFIRM_EXPIRED'		=> 'Questa conferma è scaduta. Conferma nuovamente.<br><br>%s',
 	'CONFIRM_OPERATION'		=> 'Sei sicuro di voler effettuare questa operazione?',
 	'CONFIRM_AVATAR_DELETE' => 'Sei sicuro di voler cancellare questo avatar?',
 	'CONGRATULATIONS'		=> 'Tanti auguri a',
@@ -997,6 +998,15 @@ $lang = array_merge($lang, array(
 		'Oct'		=> 'ott',
 		'Nov'		=> 'nov',
 		'Dec'		=> 'dic',
+		// Ante meridiem e post meridiem per i caratteri di formato data "a" (minuscolo) e "A" (maiuscolo).
+		// Queste voci sono obbligatorie per tutte le lingue. Traducile se la tua lingua scrive am/pm
+		// in modo diverso dall'inglese, altrimenti mantieni invariati i valori inglesi.
+		'MERIDIEM'	=> array(
+			'am'	=> 'am',
+			'pm'	=> 'pm',
+			'AM'	=> 'AM',
+			'PM'	=> 'PM',
+		),
 	),
 
 	// Timezones can be translated. We use this for the Etc/GMT timezones here,

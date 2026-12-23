@@ -50,6 +50,8 @@ $lang = array_merge($lang, array(
 	'BOT_DELETED'		=> 'Robot borrado correctamente.',
 	'BOT_EDIT'			=> 'Editar robots',
 	'BOT_EDIT_EXPLAIN'	=> 'Aquí puedes añadir o editar un robot existente. Puedes definir un nombre y/o una o más direcciones de IP (o rango de direcciones) que coincidan. Debes hacerlo con cuidado. También puedes especificar un estilo y un idioma con los cuales el robot "verá" el sitio. Puede ayudarte a reducir ancho de banda establecer un estilo simple para robots. Recuerda establecer los permisos apropiados para el grupo Robots.',
+	'BOT_GROUP'			=> 'Grupo de bots',
+	'BOT_GROUP_EXPLAIN'	=> 'Elige el grupo al que pertenece este bot.',
 	'BOT_LANG'			=> 'Idioma para el robot',
 	'BOT_LANG_EXPLAIN'	=> 'Idioma presentado al robot mientras navega.',
 	'BOT_LAST_VISIT'	=> 'Última visita',
@@ -66,6 +68,7 @@ $lang = array_merge($lang, array(
 	'ERR_BOT_AGENT_MATCHES_UA'  => 'La palabra coincidente que has proporcionado es similar a una que ya está usando. Por favor, cámbiala.',
 	'ERR_BOT_NO_IP'				=> 'La dirección de IP que has proporcionado es inválida o no se puede resolver el nombre del host.',
 	'ERR_BOT_NO_MATCHES'		=> 'Tienes que proporcionar al menos una palabra o IP que coincidan con este robot.',
+	'ERR_BOT_NO_NAME'			=> 'Tienes que ponerle un nombre al bot.',
 
 	'NO_BOT'		=> 'No se encontró ningún robot con el ID especificado.',
 	'NO_BOT_GROUP'	=> 'No se puede encontrar el grupo Robots.',

@@ -66,6 +66,7 @@ $lang = array_merge($lang, array(
 	'GROUP_JOIN_PENDING_CONFIRM'		=> 'Sei sicuro di voler richiedere l’iscrizione al gruppo selezionato?',
 	'GROUP_JOINED'						=> 'Sei stato iscritto al gruppo selezionato.',
 	'GROUP_JOINED_PENDING'				=> 'Richiesta di iscrizione inviata. Attendi l’approvazione da parte del leader del gruppo.',
+	'GROUP_LEADER_RESTRICTED'			=> 'Alcuni gruppi di cui sei leader non sono elencati qui. I gruppi speciali e i gruppi con permessi amministrativi possono essere gestiti solo dagli amministratori della Board tramite il Pannello di Controllo Amministrazione.',
 	'GROUP_LIST'						=> 'Gestione iscritti',
 	'GROUP_MEMBERS'						=> 'Iscritti al gruppo',
 	'GROUP_NAME'						=> 'Nome gruppo',
@@ -84,6 +85,7 @@ $lang = array_merge($lang, array(
 	'LOGIN_EXPLAIN_GROUP'	=> 'Devi essere iscritto e connesso per vedere i dettagli del gruppo.',
 
 	'NO_LEADERS'					=> 'Non sei leader di alcun gruppo.',
+	'NOT_ALLOWED_MANAGE_GROUP_ACP'	=> 'I gruppi speciali e i gruppi con permessi amministrativi possono essere gestiti solo dagli amministratori della Board tramite il Pannello di Controllo Amministrazione.',
 	'NOT_LEADER_OF_GROUP'			=> 'L’operazione richiesta non può essere conclusa perché non sei il leader del gruppo selezionato.',
 	'NOT_MEMBER_OF_GROUP'			=> 'L’operazione richiesta non può essere conclusa perché non sei iscritto al gruppo selezionato, o ancora non hai avuto approvazione di adesione.',
 	'NOT_RESIGN_FROM_DEFAULT_GROUP'	=> 'Non puoi cancellarti dal gruppo predefinito.',

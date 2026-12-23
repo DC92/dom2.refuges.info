@@ -1,10 +1,10 @@
-Subject: Message approuvé - {POST_SUBJECT}
+Subject: Votre message a été approuvé : « {POST_SUBJECT} »
 
 Bonjour {USERNAME},
 
-Votre message « {POST_SUBJECT} » sur « {SITENAME} » a été approuvé par un modérateur ou un administrateur.
+Votre message « {POST_SUBJECT} » sur « {SITENAME} » a été approuvé par un modérateur ou un administrateur.
 
-Pour consulter votre message, cliquez sur le lien suivant :
+Pour consulter le message, cliquez sur le lien suivant :
 {U_VIEW_POST}
 
 Pour consulter le sujet, cliquez sur le lien suivant :

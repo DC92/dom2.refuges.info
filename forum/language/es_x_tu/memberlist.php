@@ -135,6 +135,7 @@ $lang = array_merge($lang, array(
 	'USERNAME_BEGINS_WITH'	=> 'Usuarios que comienzan con',
 	'USER_ADMIN'			=> 'Modificar Usuario',
 	'USER_BAN'				=> 'Banear',
+	'USER_BANNED'			=> 'Baneado',
 	'USER_FORUM'			=> 'Estadísticas de usuario',
 	'USER_LAST_REMINDED'	=> array(
 		0		=> 'Ningún recordatorio enviado hasta este momento',
@@ -148,6 +149,6 @@ $lang = array_merge($lang, array(
 	'VIEWING_PROFILE'	=> 'Viendo perfil - %s',
  	'VIEW_FACEBOOK_PROFILE'	=> 'Ver perfil de Facebook',
  	'VIEW_SKYPE_PROFILE'	=> 'Ver perfil de Skype',
- 	'VIEW_TWITTER_PROFILE'	=> 'Ver perfil de Twitter',
+ 	'VIEW_TWITTER_PROFILE'	=> 'Ver perfil de X',
  	'VIEW_YOUTUBE_PROFILE'  => 'Ver perfil de YouTube',
 ));

@@ -1,16 +1,16 @@
-Subject: « {SITENAME} » - Contacter un ami
+Subject: « {SITENAME} » : Envoi d’un e-mail par un ami
 
 Bonjour {TO_USERNAME},
 
-Ce courriel a été envoyé depuis « {SITENAME} » par {FROM_USERNAME} qui a pensé que vous pourriez être intéressé par le sujet suivant :
+Cet e-mail vous a été envoyé depuis « {SITENAME} » par {FROM_USERNAME}, qui a pensé que le sujet suivant pourrait vous intéresser :
 
 {TOPIC_NAME}
 
-Vous pouvez le retrouver en cliquant sur le lien ci-dessous :
+Vous pouvez retrouver ce sujet en cliquant sur ce lien :
 
 {U_TOPIC}
 
-Un message de {FROM_USERNAME} peut également être inclus ci-dessous. Notez que ce message n’a pas été vu ou approuvé par un administrateur. Si vous souhaitez vous plaindre concernant la réception de ce courriel, contactez les administrateurs du forum à {BOARD_CONTACT}. N’oubliez pas de citer l’en-tête du message lorsque vous les contacterez à cette adresse.
+Un message de la part de {FROM_USERNAME} peut également être inclus ci-dessous. Notez que ce message n’a été ni consulté ni approuvé par les administrateurs du forum. Si vous souhaitez vous plaindre d’avoir reçu cet e-mail, contactez un administrateur du forum à l’adresse {BOARD_CONTACT}. Citez les en-têtes du message lorsque vous contactez cette adresse.
 
 ----------
 

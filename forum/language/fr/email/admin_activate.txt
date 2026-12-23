@@ -1,13 +1,13 @@
-Subject: Activer un compte
+Subject: Activation du compte d’un utilisateur
 
 Bonjour,
 
-Le compte appartenant à « {USERNAME} » vient d’être désactivé ou nouvellement créé. Vous devriez vérifier les détails de ce membre (si besoin est).
+Le compte de « {USERNAME} » a été désactivé ou nouvellement créé. Vérifiez si nécessaire les informations de cet utilisateur, puis traitez le compte en conséquence.
 
-Consultez le profil de ce membre en cliquant sur le lien suivant :
+Pour consulter le profil de cet utilisateur, cliquez sur le lien suivant :
 {U_USER_DETAILS}
 
-Vous pouvez activer son compte immédiatement en cliquant sur le lien suivant :
+Pour activer ce compte, cliquez sur le lien suivant :
 {U_ACTIVATE}
 
 {EMAIL_SIG}

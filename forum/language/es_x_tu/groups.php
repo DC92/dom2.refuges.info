@@ -65,6 +65,7 @@ $lang = array_merge($lang, array(
 	'GROUP_JOIN_PENDING_CONFIRM'	=> '¿Estás seguro de querer solicitar unirte al grupo seleccionado?',
 	'GROUP_JOINED'				=> 'Has ingresado correctamente al grupo elegido',
 	'GROUP_JOINED_PENDING'		=> 'Se ha solicitado correctamente tu pertenencia al grupo. Por favor, aguarda a que un líder del grupo apruebe tu membresía.',
+	'GROUP_LEADER_RESTRICTED'	=> 'Algunos de los grupos de los que eres líder no aparecen aquí. Los grupos especiales y los que tienen permisos de administración solo los pueden gestionar los administradores del foro a través del Panel de Control de Administración.',
 	'GROUP_LIST'				=> 'Administrar usuarios',
 	'GROUP_MEMBERS'				=> 'Usuarios del grupo',
 	'GROUP_NAME'				=> 'Nombre del grupo',
@@ -83,6 +84,7 @@ $lang = array_merge($lang, array(
 	'LOGIN_EXPLAIN_GROUP'			=> 'Necesitas identificarte para ver los detalles del grupo',
 
 	'NO_LEADERS'					=> 'No es líder de ningún grupo',
+	'NOT_ALLOWED_MANAGE_GROUP_ACP'	=> 'Los grupos especiales y los grupos con permisos administrativos solo pueden ser gestionados por los administradores del foro a través del Panel de Control de Administración.',
 	'NOT_LEADER_OF_GROUP'			=> 'La operación requerida no puede llevarse a cabo porque no eres líder del grupo seleccionado.',
 	'NOT_MEMBER_OF_GROUP'			=> 'La operación requerida no puede llevarse a cabo porque no eres miembro del grupo seleccionado.',
 	'NOT_RESIGN_FROM_DEFAULT_GROUP'	=> 'No puedes renunciar a tu grupo por defecto.',

@@ -1,0 +1,14 @@
+Subject: Actualización de phpBB {NEW_VERSION} disponible para "{SITENAME}"
+
+Hola {USERNAME},
+
+Te escribimos para informarte de que hay una nueva actualización disponible para tu instalación de phpBB.
+
+Tu versión actual es {CURRENT_VERSION} y la última versión disponible es {NEW_VERSION}. Te recomendamos encarecidamente que mantengas tu foro actualizado para garantizar el máximo nivel de seguridad, estabilidad y rendimiento.
+
+Puedes consultar los detalles de la versión en el Panel de control de administración de tu instalación de phpBB.
+{U_BOARD}
+
+Si necesitas ayuda con el proceso de actualización, consulta la documentación o visita los foros de soporte de phpBB.
+
+{EMAIL_SIG}

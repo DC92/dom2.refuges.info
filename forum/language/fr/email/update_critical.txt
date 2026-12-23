@@ -1,14 +1,14 @@
-Subject: phpBB {NEW_VERSION} disponible - Mise à jour critique requise pour « {SITENAME} »
+Subject: Mise à jour critique requise : phpBB {NEW_VERSION} est disponible pour « {SITENAME} »
 
 Bonjour {USERNAME},
 
-Ceci est une notification pour vous informer qu’une mise à jour de sécurité critique a été publiée pour votre installation de phpBB et doit être installée immédiatement.
+Une mise à jour de sécurité critique a été publiée pour votre installation de phpBB et devrait être installée immédiatement.
 
-Votre version actuelle est la {CURRENT_VERSION} et une nouvelle version comportant des correctifs de sécurité critiques est disponible. Nous vous recommandons de mettre à jour immédiatement votre forum vers la dernière version disponible, la {NEW_VERSION}, afin que votre installation reste sécurisée et protégée.
+Votre forum utilise la version {CURRENT_VERSION}, et une nouvelle version qui corrige des failles de sécurité critiques est disponible. Nous vous recommandons de mettre à jour immédiatement votre forum vers la dernière version disponible, {NEW_VERSION}, pour qu’il reste sécurisé et protégé.
 
-Vous pouvez consulter les détails de cette version dans le panneau d’administration de votre installation de phpBB.
+Les détails de cette version sont consultables dans le panneau de contrôle d’administration de votre forum :
 {U_BOARD}
 
-Pour obtenir de l’aide sur la procédure de mise à jour, consultez la documentation ou rendez-vous sur les forums de support de phpBB.
+Si vous avez besoin d’aide pour la mise à jour, consultez la documentation ou rendez-vous sur nos forums d’assistance : https://www.phpbb.com/community/ (en anglais)
 
 {EMAIL_SIG}

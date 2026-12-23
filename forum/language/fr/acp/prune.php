@@ -1,12 +1,14 @@
 <?php
 /**
- *
- * This file is part of the French language pack for the phpBB Forum Software package.
- * This file is translated by phpBB-fr.com <https://www.phpbb-fr.com>
+ * This file is part of the French language pack for the
+ * phpBB forum software.
  *
  * @copyright (c) phpBB Limited <https://www.phpbb.com>
+ * @copyright (c) Qiaeru <https://qiaeru.com>
  * @license GNU General Public License, version 2 (GPL-2.0)
  *
+ * For more information about the language pack, please visit
+ * https://www.phpbb.com/customise/db/translation/french/
  */
 
 /**
@@ -19,7 +21,7 @@ if (!defined('IN_PHPBB'))
 
 if (empty($lang) || !is_array($lang))
 {
-	$lang = array();
+	$lang = [];
 }
 
 // DEVELOPERS PLEASE NOTE
@@ -33,65 +35,61 @@ if (empty($lang) || !is_array($lang))
 // You do not need this where single placeholders are used, e.g. 'Message %d' is fine
 // equally where a string contains only two placeholders which are used to wrap text
 // in a url you again do not need to specify an order e.g., 'Click %sHERE%s' is fine
-//
-// Some characters you may want to copy&paste:
-// ’ « » “ ” …
-//
 
 // User pruning
-$lang = array_merge($lang, array(
-	'ACP_PRUNE_USERS_EXPLAIN'	=> 'Cette section vous permet de supprimer ou désactiver des utilisateurs de votre forum. Les comptes peuvent être filtrés selon différents critères : par nombre de message, la plus récente activité, etc. Les critères peuvent être combinés de manière à limiter le nombre de comptes qui seront affectés. Par exemple, vous pouvez supprimer les utilisateurs ayant moins de 10 messages, et qui sont également inactifs depuis le 1er janvier 2002. Utilisez * comme joker pour les champs texte. Autrement, Vous pouvez passer complètement la sélection de critères, en entrant une liste d’utilisateurs (chaque utilisateur sur une ligne différente) dans la zone de texte. Soyez vigilant avec cette fonctionnalité ! Une fois qu’un utilisateur est supprimé il n’y a aucun moyen de revenir en arrière.',
+$lang = array_merge($lang, [
+	'ACP_PRUNE_USERS_EXPLAIN' => 'Depuis cette page, vous pouvez supprimer ou désactiver des utilisateurs de votre forum. Les comptes peuvent être filtrés de différentes manières ; par le nombre de messages, par l’activité la plus récente, etc. Des critères peuvent être combinés pour restreindre les comptes concernés. Par exemple, vous pouvez délester les utilisateurs qui ont publié moins de 10 messages et qui sont inactifs depuis le 2002-01-01, ou encore utiliser un astérisque « * » comme métacaractère dans les champs de texte. Sinon, vous pouvez ignorer complètement la sélection des critères en saisissant directement une liste d’utilisateurs dans le champ de texte, en prenant soin de placer chaque nom d’utilisateur sur une nouvelle ligne. Utilisez cette fonctionnalité avec prudence ! Une fois qu’un utilisateur a été supprimé, il ne peut pas être restauré.',
 
-	'CRITERIA'				=> 'Critères',
+	'CRITERIA' => 'Critère',
 
-	'DEACTIVATE_DELETE'			=> 'Désactiver ou supprimer',
-	'DEACTIVATE_DELETE_EXPLAIN'	=> 'Choisissez ici de désactiver des utilisateurs ou de les supprimer définitivement. Notez que la suppression d’utilisateurs est irréversible.',
-	'DELETE_USERS'				=> 'Supprimer',
-	'DELETE_USER_POSTS'			=> 'Supprimer les messages des utilisateurs délestés',
-	'DELETE_USER_POSTS_EXPLAIN'	=> 'Supprime les messages des utilisateurs délestés, n’a aucun effet sur les utilisateurs désactivés.',
+	'DEACTIVATE_DELETE'         => 'Désactiver ou supprimer',
+	'DEACTIVATE_DELETE_EXPLAIN' => 'Choisissez si vous voulez désactiver les utilisateurs ou les supprimer entièrement. Notez que les utilisateurs supprimés ne peuvent pas être restaurés !',
+	'DELETE_USERS'              => 'Supprimer',
+	'DELETE_USER_POSTS'         => 'Supprimer les messages des utilisateurs délestés',
+	'DELETE_USER_POSTS_EXPLAIN' => 'Supprime les messages des utilisateurs délestés. Cette option est sans effet si les utilisateurs sont désactivés.',
 
-	'JOINED_EXPLAIN'			=> 'Saisissez une date au format <kbd>AAAA-MM-JJ</kbd>. Vous devez renseigner au moins un des deux champs afin de définir soit une date de début, soit une date de fin. Renseignez les deux champs pour spécifier un intervalle.',
+	'JOINED_EXPLAIN' => 'Saisissez une date au format « AAAA-MM-JJ ». Vous pouvez utiliser les deux champs pour sélectionner un intervalle, ou laisser un champ vide pour garder une plage de dates ouverte.',
 
-	'LAST_ACTIVE_EXPLAIN'		=> 'Saisissez une date au format <kbd>AAAA-MM-JJ</kbd>. Indiquez <kbd>0000-00-00</kbd> pour supprimer les utilisateurs qui ne se sont jamais connectés, les conditions <em>Avant</em> et <em>Après</em> seront ignorées.',
+	'LAST_ACTIVE_EXPLAIN' => 'Saisissez une date au format « AAAA-MM-JJ ». Saisissez « 0000-00-00 » pour délester les utilisateurs qui ne se sont jamais connectés ; les conditions « Avant » et « Après » seront alors ignorées.',
 
-	'POSTS_ON_QUEUE'			=> 'Messages en attente d’approbation',
-	'PRUNE_USERS_GROUP_EXPLAIN'	=> 'Limiter aux utilisateurs du groupe sélectionné.',
-	'PRUNE_USERS_GROUP_NONE'	=> 'Tous les groupes',
-	'PRUNE_USERS_LIST'				=> 'Utilisateurs à délester',
-	'PRUNE_USERS_LIST_DELETE'		=> 'Les comptes utilisateurs répondant aux critères de délestage seront supprimés. Dans la liste ci-dessous, décochez la case se trouvant à côté du nom de l’utilisateur que vous ne souhaitez pas supprimer définitivement.',
-	'PRUNE_USERS_LIST_DEACTIVATE'	=> 'Les comptes utilisateurs répondant aux critères de délestage seront désactivés. Dans la liste ci-dessous, décochez la case se trouvant à côté du nom de l’utilisateur que vous ne souhaitez pas désactiver.',
+	'POSTS_ON_QUEUE'              => 'Messages en attente d’approbation',
+	'PRUNE_USERS_GROUP_EXPLAIN'   => 'Limite la sélection aux utilisateurs de ce groupe.',
+	'PRUNE_USERS_GROUP_NONE'      => 'Tous les groupes',
+	'PRUNE_USERS_LIST'            => 'Utilisateurs à délester',
+	'PRUNE_USERS_LIST_DELETE'     => 'Selon le critère sélectionné, les comptes suivants seront supprimés. Vous pouvez retirer individuellement des utilisateurs de la liste en décochant la case à côté de leur nom.',
+	'PRUNE_USERS_LIST_DEACTIVATE' => 'Selon le critère sélectionné, les comptes suivants seront désactivés. Vous pouvez retirer individuellement des utilisateurs de la liste en décochant la case à côté de leur nom.',
 
-	'SELECT_USERS_EXPLAIN'		=> 'Saisissez ici des noms d’utilisateurs. Ils seront utilisés sans tenir compte des critères précédents. Les fondateurs ne peuvent pas être supprimés.',
+	'SELECT_USERS_EXPLAIN' => 'Saisissez ici des noms d’utilisateurs spécifiques. Ils sont prioritaires sur le critère sélectionné. Les fondateurs ne peuvent pas être délestés.',
 
-	'USER_DEACTIVATE_SUCCESS'	=> 'Les utilisateurs sélectionnés ont été désactivés.',
-	'USER_DELETE_SUCCESS'		=> 'Les utilisateurs sélectionnés ont été supprimés.',
-	'USER_PRUNE_FAILURE'		=> 'Aucun utilisateur ne répond aux critères.',
+	'USER_DEACTIVATE_SUCCESS' => 'Les utilisateurs ont été désactivés.',
+	'USER_DELETE_SUCCESS'     => 'Les utilisateurs ont été supprimés.',
+	'USER_PRUNE_FAILURE'      => 'Aucun utilisateur ne correspond au critère sélectionné.',
 
-	'WRONG_ACTIVE_JOINED_DATE'	=> 'La date est incorrecte. Elle doit être au format <kbd>AAAA-MM-JJ</kbd>.',
-));
+	'WRONG_ACTIVE_JOINED_DATE' => 'La date est incorrecte : elle doit respecter le format « AAAA-MM-JJ ».',
+]);
 
 // Forum Pruning
-$lang = array_merge($lang, array(
-	'ACP_PRUNE_FORUMS_EXPLAIN'	=> 'Ceci supprimera les sujets n’ayant pas reçu de réponse ou n’ayant pas été consultés depuis le nombre de jours que vous avez indiqué. Si vous n’indiquez pas un nombre de jours, tous les sujets seront supprimés. Par défaut, cette action ne supprimera pas les sujets ayant des sondages actifs, ni les annonces et les sujets épinglés.',
+$lang = array_merge($lang, [
+	'ACP_PRUNE_FORUMS_EXPLAIN' => 'Le délestage supprime les sujets sans nouveau message ou non consultés depuis le nombre de jours indiqué. Si vous ne saisissez aucun nombre de jours, tous les sujets seront supprimés. Par défaut, les annonces, les notes et les sujets contenant un sondage en cours sont préservés.',
 
-	'FORUM_PRUNE'		=> 'Délestage',
+	'FORUM_PRUNE' => 'Délester le forum',
 
-	'NO_PRUNE'			=> 'Pas de forums délestés.',
+	'NO_PRUNE' => 'Aucun forum n’a été délesté.',
 
-	'SELECTED_FORUM'	=> 'Forum sélectionné',
-	'SELECTED_FORUMS'	=> 'Forums sélectionnés',
+	'SELECTED_FORUM'  => 'Forum sélectionné',
+	'SELECTED_FORUMS' => 'Forums sélectionnés',
 
-	'POSTS_PRUNED'					=> 'Messages délestés',
-	'PRUNE_ANNOUNCEMENTS'			=> 'Délester les annonces',
-	'PRUNE_FINISHED_POLLS'			=> 'Délester les sondages expirés',
-	'PRUNE_FINISHED_POLLS_EXPLAIN'	=> 'Supprimer les sujets avec un sondage expiré.',
-	'PRUNE_FORUM_CONFIRM'			=> 'Êtes-vous sûr de vouloir délester les forums sélectionnés selon les critères précédemment définis ? Une fois supprimés, il n’y a aucun moyen de récupérer les sujets et les messages.',
-	'PRUNE_NOT_POSTED'				=> 'Nombre de jours depuis le dernier message posté',
-	'PRUNE_NOT_VIEWED'				=> 'Nombre de jours depuis la dernière consultation du sujet',
-	'PRUNE_OLD_POLLS'				=> 'Délester les anciens sondages',
-	'PRUNE_OLD_POLLS_EXPLAIN'		=> 'Supprime les sujets contenant des sondages sans vote depuis le nombre de jours sélectionné.',
-	'PRUNE_STICKY'					=> 'Délester les sujets épinglés',
-	'PRUNE_SUCCESS'					=> 'Le délestage des forums a été effectué.',
+	'POSTS_PRUNED'                 => 'Messages délestés',
+	'PRUNE_ANNOUNCEMENTS'          => 'Délester les annonces',
+	'PRUNE_FINISHED_POLLS'         => 'Délester les sondages expirés',
+	'PRUNE_FINISHED_POLLS_EXPLAIN' => 'Les sujets contenant un sondage expiré seront supprimés.',
+	'PRUNE_FORUM_CONFIRM'          => 'Voulez-vous vraiment délester ces forums avec les paramètres indiqués ? Les messages et les sujets délestés ne pourront pas être restaurés.',
+	'PRUNE_NOT_POSTED'             => 'Nombre de jours depuis la dernière publication',
+	'PRUNE_NOT_VIEWED'             => 'Nombre de jours depuis la dernière consultation',
+	'PRUNE_OLD_POLLS'              => 'Délester les anciens sondages',
+	'PRUNE_OLD_POLLS_EXPLAIN'      => 'Les sujets contenant un sondage sans nouveau vote depuis le nombre de jours indiqué seront délestés.',
+	'PRUNE_STICKY'                 => 'Délester les notes',
+	'PRUNE_SUCCESS'                => 'Les forums ont été délestés.',
 
-	'TOPICS_PRUNED'		=> 'Sujets délestés',
-));
+	'TOPICS_PRUNED' => 'Sujets délestés',
+]);

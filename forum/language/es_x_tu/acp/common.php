@@ -371,9 +371,9 @@ $lang = array_merge($lang, array(
 	'ERROR_MBSTRING_ENCODING_TRANSLATION' 			=> 'Codificación de caracteres transparentes no está configurado correctamente',
 	'ERROR_MBSTRING_ENCODING_TRANSLATION_EXPLAIN' 	=> '<var>mbstring.encoding_translation</var> se debe establecer en 0. Puedes comprobar el valor actual en la página de <samp>Información de PHP</samp>.',
 	'ERROR_MBSTRING_HTTP_INPUT'						=> 'HTTP conversión de caracteres de entrada no está configurado correctamente',
-	'ERROR_MBSTRING_HTTP_INPUT_EXPLAIN' 			=> '<var>mbstring.http_input</var> debe dejarse vacío. Puedes comprobar el valor actual en la página de <samp>Información de PHP</samp>.',
+	'ERROR_MBSTRING_HTTP_INPUT_EXPLAIN' 			=> '<var>mbstring.http_input</var> debe dejarse vacío o configurarse como <samp>UTF-8</samp>. Puedes comprobar el valor actual en la página <samp>Información de PHP</samp>.',
 	'ERROR_MBSTRING_HTTP_OUTPUT'					=> 'HTTP conversión de caracteres de salida no está configurado correctamente',
-	'ERROR_MBSTRING_HTTP_OUTPUT_EXPLAIN' 			=> '<var>mbstring.http_output</var> debe dejarse vacío. Puedes comprobar el valor actual en la página de <samp>Información de PHP</samp>.',
+	'ERROR_MBSTRING_HTTP_OUTPUT_EXPLAIN' 			=> '<var>mbstring.http_output</var> debe dejarse en blanco o configurarse como <samp>UTF-8</samp>. Puedes comprobar el valor actual en la página de <samp>Información de PHP</samp>.',
 	'ERROR_DEFAULT_CHARSET'							=> 'El juego de caracteres predeterminado está configurado incorrectamente',
 	'ERROR_DEFAULT_CHARSET_EXPLAIN'					=> '<var>default_charset</var> debe establecerse en <samp>UTF-8</samp>. Puedes comprobar el valor actual en la página de <samp>Información de PHP</samp>.',
 
@@ -609,6 +609,7 @@ $lang = array_merge($lang, array(
 	'LOG_TOPIC_TYPE_CHANGED'	=> '<strong>Cambiado: tipo de tema</strong><br />» %s',
 	'LOG_UNLOCK'				=> '<strong>Abierto: tema</strong><br />» %s',
 	'LOG_UNLOCK_POST'			=> '<strong>Abierto: mensaje</strong><br />» %s',
+	'LOG_VERSION_CHECK_FAIL'	=> '<strong>Error en la comprobación de la versión</strong>',
 
 	'LOG_DISALLOW_ADD'		=> '<strong>Añadido: deshabilitar nombre de usuario</strong><br />» %s',
 	'LOG_DISALLOW_DELETE'	=> '<strong>Borrado: deshabilitar nombre de usuario</strong>',

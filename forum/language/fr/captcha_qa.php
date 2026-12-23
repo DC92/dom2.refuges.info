@@ -1,12 +1,14 @@
 <?php
 /**
- *
- * This file is part of the French language pack for the phpBB Forum Software package.
- * This file is translated by phpBB-fr.com <https://www.phpbb-fr.com>
+ * This file is part of the French language pack for the
+ * phpBB forum software.
  *
  * @copyright (c) phpBB Limited <https://www.phpbb.com>
+ * @copyright (c) Qiaeru <https://qiaeru.com>
  * @license GNU General Public License, version 2 (GPL-2.0)
  *
+ * For more information about the language pack, please visit
+ * https://www.phpbb.com/customise/db/translation/french/
  */
 
 /**
@@ -19,7 +21,7 @@ if (!defined('IN_PHPBB'))
 
 if (empty($lang) || !is_array($lang))
 {
-	$lang = array();
+	$lang = [];
 }
 
 // DEVELOPERS PLEASE NOTE
@@ -33,34 +35,30 @@ if (empty($lang) || !is_array($lang))
 // You do not need this where single placeholders are used, e.g. 'Message %d' is fine
 // equally where a string contains only two placeholders which are used to wrap text
 // in a url you again do not need to specify an order e.g., 'Click %sHERE%s' is fine
-//
-// Some characters you may want to copy&paste:
-// ’ « » “ ” …
-//
 
-$lang = array_merge($lang, array(
-	'CAPTCHA_QA'				=> 'Q&amp;A',
-	'CONFIRM_QUESTION_EXPLAIN'	=> 'Cette question est un moyen d’empêcher des soumissions automatisées de formulaires par des robots.',
-	'CONFIRM_QUESTION_WRONG'	=> 'Vous avez fourni une réponse invalide à la question.',
-	'CONFIRM_QUESTION_MISSING'	=> 'Les questions n’ont pas pu être récupérées. Veuillez contacter l’administrateur du forum.',
+$lang = array_merge($lang, [
+	'CAPTCHA_QA'               => 'Questions et réponses',
+	'CONFIRM_QUESTION_EXPLAIN' => 'Cette question protège le forum contre les envois automatiques de formulaires par des robots spammeurs.',
+	'CONFIRM_QUESTION_WRONG'   => 'Vous n’avez pas répondu correctement à la question.',
+	'CONFIRM_QUESTION_MISSING' => 'Impossible de récupérer les questions du CAPTCHA. Contactez un administrateur du forum.',
 
-	'QUESTION_ANSWERS'			=> 'Réponses',
-	'ANSWERS_EXPLAIN'			=> 'Saisissez des réponses valides à la question, une par ligne.',
-	'CONFIRM_QUESTION'			=> 'Question',
+	'QUESTION_ANSWERS' => 'Réponses',
+	'ANSWERS_EXPLAIN'  => 'Répondez correctement à la question. Saisissez chaque réponse sur une nouvelle ligne.',
+	'CONFIRM_QUESTION' => 'Question',
 
-	'ANSWER'					=> 'Réponse',
-	'EDIT_QUESTION'				=> 'Modifier la question',
-	'QUESTIONS'					=> 'Questions',
-	'QUESTIONS_EXPLAIN'			=> 'Pour chaque soumission d’un formulaire où vous avez activé le plugin Q&amp;A, les utilisateurs seront invités à répondre à une des questions indiquées ici. Pour utiliser ce plugin, au moins une question doit être définie dans la langue par défaut. Il devrait être simple pour votre public cible de répondre à ces questions, mais au-delà de la capacité d’un robot à lancer une recherche Google™. Une seule bonne question est nécessaire. Si vous commencez à constater du SPAM lors des enregistrements, modifiez la question. Activez le contrôle strict si votre question doit prendre en compte la casse des caractères, la ponctuation ou les espaces.',
-	'QUESTION_DELETED'			=> 'Question supprimée',
-	'QUESTION_LANG'				=> 'Langue',
-	'QUESTION_LANG_EXPLAIN'		=> 'La langue dans laquelle la question et sa réponse ont été écrites.',
-	'QUESTION_STRICT'			=> 'Contrôle strict',
-	'QUESTION_STRICT_EXPLAIN'	=> 'Si activé, la casse des caractères, la ponctuation et les espaces seront pris en compte.',
+	'ANSWER'                  => 'Réponse',
+	'EDIT_QUESTION'           => 'Modifier la question',
+	'QUESTIONS'               => 'Questions',
+	'QUESTIONS_EXPLAIN'       => 'Lors de chaque soumission de formulaire où l’extension Questions et réponses est active, les utilisateurs sont invités à répondre à l’une des questions définies ici. Pour utiliser cette extension, au moins une question doit être rédigée dans la langue par défaut. Adaptez les questions à votre audience : elles doivent être faciles pour elle, mais hors de portée d’un robot capable de chercher la réponse en ligne. Une seule question bien formulée suffit. Si votre forum commence à recevoir des inscriptions indésirables, remplacez la question. Activez la vérification stricte si la réponse dépend de la casse, de la ponctuation ou des espaces.',
+	'QUESTION_DELETED'        => 'Question supprimée',
+	'QUESTION_LANG'           => 'Langue',
+	'QUESTION_LANG_EXPLAIN'   => 'Langue dans laquelle cette question et ses réponses sont rédigées.',
+	'QUESTION_STRICT'         => 'Vérification stricte',
+	'QUESTION_STRICT_EXPLAIN' => 'Activez cette option pour prendre en compte la casse, la ponctuation et les espaces.',
 
-	'QUESTION_TEXT'				=> 'Question',
-	'QUESTION_TEXT_EXPLAIN'		=> 'La question présentée à l’utilisateur.',
+	'QUESTION_TEXT'         => 'Question',
+	'QUESTION_TEXT_EXPLAIN' => 'Question affichée aux utilisateurs.',
 
-	'QA_ERROR_MSG'				=> 'Complétez tous les champs et écrivez au moins une réponse.',
-	'QA_LAST_QUESTION'			=> 'Vous ne pouvez pas supprimer toutes les questions tant que le plugin est actif.',
-));
+	'QA_ERROR_MSG'     => 'Remplissez tous les champs et saisissez au moins une réponse.',
+	'QA_LAST_QUESTION' => 'Vous ne pouvez pas supprimer toutes les questions tant que l’extension est active.',
+]);

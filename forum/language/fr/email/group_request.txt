@@ -1,9 +1,9 @@
-Subject: Une demande pour rejoindre votre groupe a été formulée
+Subject: Demande d’adhésion à votre groupe
 
-Cher {USERNAME},
+Bonjour {USERNAME},
 
-Le membre « {REQUEST_USERNAME} » demande à adhérer au groupe « {GROUP_NAME} » que vous modérez sur « {SITENAME} ».
-Pour approuver/refuser cette demande d’adhésion au groupe, cliquez sur le lien suivant :
+L’utilisateur « {REQUEST_USERNAME} » a demandé à rejoindre le groupe « {GROUP_NAME} » que vous modérez sur « {SITENAME} ».
+Ouvrez le lien suivant pour approuver ou refuser cette demande d’adhésion au groupe :
 
 {U_PENDING}
 

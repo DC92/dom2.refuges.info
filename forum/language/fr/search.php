@@ -1,12 +1,14 @@
 <?php
 /**
- *
- * This file is part of the French language pack for the phpBB Forum Software package.
- * This file is translated by phpBB-fr.com <https://www.phpbb-fr.com>
+ * This file is part of the French language pack for the
+ * phpBB forum software.
  *
  * @copyright (c) phpBB Limited <https://www.phpbb.com>
+ * @copyright (c) Qiaeru <https://qiaeru.com>
  * @license GNU General Public License, version 2 (GPL-2.0)
  *
+ * For more information about the language pack, please visit
+ * https://www.phpbb.com/customise/db/translation/french/
  */
 
 /**
@@ -19,7 +21,7 @@ if (!defined('IN_PHPBB'))
 
 if (empty($lang) || !is_array($lang))
 {
-	$lang = array();
+	$lang = [];
 }
 
 // DEVELOPERS PLEASE NOTE
@@ -33,95 +35,91 @@ if (empty($lang) || !is_array($lang))
 // You do not need this where single placeholders are used, e.g. 'Message %d' is fine
 // equally where a string contains only two placeholders which are used to wrap text
 // in a url you again do not need to specify an order e.g., 'Click %sHERE%s' is fine
-//
-// Some characters you may want to copy&paste:
-// ’ « » “ ” …
-//
 
-$lang = array_merge($lang, array(
-	'ALL_AVAILABLE'			=> 'Tous disponibles',
-	'ALL_RESULTS'			=> 'Tous les résultats',
+$lang = array_merge($lang, [
+	'ALL_AVAILABLE' => 'Tous disponibles',
+	'ALL_RESULTS'   => 'Tous les résultats',
 
-	'DISPLAY_RESULTS'		=> 'Afficher les résultats sous forme de',
+	'DISPLAY_RESULTS' => 'Afficher les résultats sous forme de',
 
-	'FOUND_SEARCH_MATCHES'		=> array(
-		1	=> '%d résultat trouvé',
-		2	=> '%d résultats trouvés',
-	),
-	'FOUND_MORE_SEARCH_MATCHES'		=> array(
-		1	=> 'Plus de %d résultat a été trouvé',
-		2	=> 'Plus de %d résultats ont été trouvés',
-	),
+	'FOUND_SEARCH_MATCHES' => [
+		1 => 'La recherche a renvoyé %d résultat',
+		2 => 'La recherche a renvoyé %d résultats',
+	],
+	'FOUND_MORE_SEARCH_MATCHES' => [
+		1 => 'La recherche a renvoyé plus de %d résultat',
+		2 => 'La recherche a renvoyé plus de %d résultats',
+	],
 
-	'GLOBAL'				=> 'Annonce globale',
+	'GLOBAL' => 'Annonce générale',
 
-	'IGNORED_TERMS'			=> 'ignoré',
-	'IGNORED_TERMS_EXPLAIN'	=> 'Les mots suivants de votre recherche ont été ignorés parce qu’ils sont trop communs : <strong>%s</strong>.',
+	'IGNORED_TERMS'         => 'ignorés',
+	'IGNORED_TERMS_EXPLAIN' => 'Les mots suivants ont été ignorés car ils sont considérés comme trop courants : « %s ».',
 
-	'JUMP_TO_POST'			=> 'Aller au message',
+	'JUMP_TO_POST' => 'Aller au message',
 
-	'LOGIN_EXPLAIN_EGOSEARCH'		=> 'Vous devez être enregistré et connecté afin de voir vos propres messages.',
-	'LOGIN_EXPLAIN_UNREADSEARCH'	=> 'Vous devez être enregistré et connecté afin de voir les messages non lus.',
-	'LOGIN_EXPLAIN_NEWPOSTS'		=> 'Vous devez être enregistré et connecté afin de voir les nouveaux messages depuis votre dernière visite.',
+	'LOGIN_EXPLAIN_EGOSEARCH'    => 'Connectez-vous ou créez un compte pour consulter vos messages.',
+	'LOGIN_EXPLAIN_UNREADSEARCH' => 'Connectez-vous ou créez un compte pour consulter vos messages non lus.',
+	'LOGIN_EXPLAIN_NEWPOSTS'     => 'Connectez-vous ou créez un compte pour consulter les nouveaux messages publiés depuis votre dernière visite.',
 
-	'MAX_NUM_SEARCH_KEYWORDS_REFINE'	=> array(
-		1	=> 'Vous avez spécifié un nombre de mots trop important à rechercher. Ne saisissez pas plus de %1$d mot.',
-		2	=> 'Vous avez spécifié un nombre de mots trop important à rechercher. Ne saisissez pas plus de %1$d mots.',
-	),
+	'MAX_NUM_SEARCH_KEYWORDS_REFINE' => [
+		1 => 'Vous avez indiqué trop de mots à rechercher. Ne saisissez pas plus de %1$d mot.',
+		2 => 'Vous avez indiqué trop de mots à rechercher. Ne saisissez pas plus de %1$d mots.',
+	],
 
-	'NO_KEYWORDS'			=> 'Vous devez indiquer au moins un mot pour effectuer une recherche. Chaque mot doit être composé d’au moins %s et ne doit pas contenir plus de %s en excluant les jokers.',
-	'NO_RECENT_SEARCHES'	=> 'Aucune recherche n’a été effectuée récemment.',
-	'NO_SEARCH'				=> 'Désolé mais vous n’êtes pas autorisé à utiliser le système de recherche.',
-	'NO_SEARCH_RESULTS'		=> 'Aucun sujet ou message ne correspond à vos critères de recherche.',
-	'NO_SEARCH_LOAD'		=> 'Désolé mais la fonction de recherche ne peut pas être utilisée car le serveur est trop sollicité. Veuillez réessayer ultérieurement.',
-	'NO_SEARCH_TIME'		=> array(
-		1	=> 'Désolé mais vous ne pouvez pas utiliser la fonction recherche actuellement. Veuillez réessayer dans %d seconde.',
-		2	=> 'Désolé mais vous ne pouvez pas utiliser la fonction recherche actuellement. Veuillez réessayer dans %d secondes.',
-	),
-	'NO_SEARCH_UNREADS'		=> 'Désolé mais la recherche des messages non lus a été désactivée sur ce forum.',
-	'WORD_IN_NO_POST'		=> 'Aucun résultat trouvé pour le mot <strong>%s</strong>.',
-	'WORDS_IN_NO_POST'		=> 'Aucun résultat trouvé pour les mots <strong>%s</strong>.',
+	'NO_KEYWORDS'        => 'Vous devez saisir au moins un mot pour effectuer une recherche. Chaque mot doit comporter au moins %s et ne doit pas dépasser %s, en excluant les astérisques « * » utilisés comme métacaractères passe-partout.',
+	'NO_RECENT_SEARCHES' => 'Aucune recherche n’a été effectuée récemment.',
+	'NO_SEARCH'          => 'Vous n’avez pas l’autorisation d’effectuer une recherche.',
+	'NO_SEARCH_RESULTS'  => 'Aucun résultat ne correspond à votre recherche.',
+	'NO_SEARCH_LOAD'     => 'Recherche indisponible pour le moment : le serveur est en surcharge. Réessayez plus tard.',
+	'NO_SEARCH_TIME'     => [
+		1 => 'Recherche indisponible pour le moment. Réessayez dans %d seconde.',
+		2 => 'Recherche indisponible pour le moment. Réessayez dans %d secondes.',
+	],
+	'NO_SEARCH_UNREADS' => 'La recherche des messages non lus a été désactivée sur ce forum.',
+	'WORD_IN_NO_POST'   => 'Le mot « %s » n’est présent dans aucun message.',
+	'WORDS_IN_NO_POST'  => 'Les mots « %s » ne sont présents dans aucun message.',
 
-	'POST_CHARACTERS'		=> 'premiers caractères des messages',
-	'PHRASE_SEARCH_DISABLED'	=> 'La recherche par phrase exacte n’est pas prise en charge sur ce forum.',
+	'POST_CHARACTERS'        => 'caractères des messages',
+	'PHRASE_SEARCH_DISABLED' => 'La recherche par phrase exacte n’est pas prise en charge sur ce forum.',
 
-	'RECENT_SEARCHES'		=> 'Recherches récentes',
-	'RESULT_DAYS'			=> 'Rechercher depuis',
-	'RESULT_SORT'			=> 'Classer les résultats par',
-	'RETURN_FIRST'			=> 'Renvoyer les',
-	'RETURN_FIRST_EXPLAIN'	=> 'Définir à 0 pour afficher l’intégralité du message.',
-	'GO_TO_SEARCH_ADV'		=> 'Aller à la recherche avancée',
+	'RECENT_SEARCHES'      => 'Recherches récentes',
+	'RESULT_DAYS'          => 'Limiter les résultats selon leur ancienneté',
+	'RESULT_SORT'          => 'Trier les résultats par',
+	'RETURN_FIRST'         => 'Afficher seulement les premiers',
+	'RETURN_FIRST_EXPLAIN' => 'Saisissez « 0 » pour afficher le message dans son intégralité.',
+	'GO_TO_SEARCH_ADV'     => 'Aller à la recherche avancée',
 
-	'SEARCHED_FOR'				=> 'Rechercher les termes utilisés',
-	'SEARCHED_TOPIC'			=> 'Sujet recherché',
-	'SEARCHED_QUERY'			=> 'Requête recherchée',
-	'SEARCH_ALL_TERMS'			=> 'Rechercher tous les termes',
-	'SEARCH_ANY_TERMS'			=> 'Rechercher n’importe lequel de ces termes',
-	'SEARCH_AUTHOR'				=> 'Rechercher par auteur',
-	'SEARCH_AUTHOR_EXPLAIN'		=> 'Utilisez le caractère « * » comme joker pour des recherches partielles.',
-	'SEARCH_FIRST_POST'			=> 'Premier message des sujets uniquement',
-	'SEARCH_FORUMS'				=> 'Rechercher dans les forums',
-	'SEARCH_FORUMS_EXPLAIN'		=> 'Choisissez le forum ou les forums dans le(s)quel(s) vous souhaitez effectuer une recherche. Les sous-forums sont automatiquement inclus si vous ne désactivez pas l’option ci-dessous « Rechercher dans les sous-forums ».',
-	'SEARCH_IN_RESULTS'			=> 'Affiner la recherche…',
-	'SEARCH_KEYWORDS_EXPLAIN'	=> 'Placez un <strong>+</strong> devant un mot qui doit être trouvé et un <strong>-</strong> devant un mot qui doit être exclu. Saisissez une suite de mots séparés par des <strong>|</strong> entre crochets si uniquement un des mots doit être trouvé. Utilisez le caractère « * » comme joker pour des recherches partielles.',
-	'SEARCH_MSG_ONLY'			=> 'Messages uniquement',
-	'SEARCH_OPTIONS'			=> 'Options de recherche',
-	'SEARCH_QUERY'				=> 'Rechercher',
-	'SEARCH_SUBFORUMS'			=> 'Rechercher dans les sous-forums',
-	'SEARCH_TITLE_MSG'			=> 'Titres et messages',
-	'SEARCH_TITLE_ONLY'			=> 'Titres uniquement',
-	'SEARCH_WITHIN'				=> 'Rechercher dans',
-	'SORT_ASCENDING'			=> 'Croissant',
-	'SORT_AUTHOR'				=> 'Auteur',
-	'SORT_DESCENDING'			=> 'Décroissant',
-	'SORT_FORUM'				=> 'Forum',
-	'SORT_POST_SUBJECT'			=> 'Sujet du message',
-	'SORT_TIME'					=> 'Date',
-	'SPHINX_SEARCH_FAILED'		=> 'Échec de la recherche : %s',
-	'SPHINX_SEARCH_FAILED_LOG'	=> 'Désolé, la recherche n’a pu aboutir. Les informations relatives à cette erreur on été consignées dans le journal des erreurs.',
+	'SEARCHED_FOR'             => 'Termes recherchés',
+	'SEARCHED_TOPIC'           => 'Sujet recherché',
+	'SEARCHED_QUERY'           => 'Requête recherchée',
+	'SEARCH_ALL_TERMS'         => 'Rechercher tous les termes ou utiliser la requête telle que saisie',
+	'SEARCH_ANY_TERMS'         => 'Rechercher l’un de ces termes',
+	'SEARCH_AUTHOR'            => 'Rechercher par auteur',
+	'SEARCH_AUTHOR_EXPLAIN'    => 'Utilisez un astérisque « * » comme métacaractère passe-partout pour effectuer des recherches partielles.',
+	'SEARCH_FIRST_POST'        => 'Premier message des sujets uniquement',
+	'SEARCH_FORUMS'            => 'Rechercher dans les forums',
+	'SEARCH_FORUMS_EXPLAIN'    => 'Sélectionnez le ou les forums dans lesquels vous souhaitez effectuer une recherche. Les sous-forums seront automatiquement inclus dans la recherche si vous ne désactivez pas l’option « Rechercher dans les sous-forums » affichée ci-dessous.',
+	'SEARCH_IN_RESULTS'        => 'Rechercher dans ces résultats',
+	'SEARCH_KEYWORDS_EXPLAIN'  => 'Insérez le caractère « + » devant un mot qui doit être trouvé et « - » devant un mot qui doit être ignoré. Placez entre parenthèses une liste de mots séparés par des barres verticales « | » si un seul de ces mots doit être trouvé. Utilisez un astérisque « * » comme métacaractère passe-partout pour effectuer des recherches partielles.',
+	'SEARCH_MSG_ONLY'          => 'Contenu des messages uniquement',
+	'SEARCH_OPTIONS'           => 'Options de recherche',
+	'SEARCH_QUERY'             => 'Requête de la recherche',
+	'SEARCH_SUBFORUMS'         => 'Rechercher dans les sous-forums',
+	'SEARCH_TITLE_MSG'         => 'Titres des sujets et contenu des messages',
+	'SEARCH_TITLE_ONLY'        => 'Titres des sujets uniquement',
+	'SEARCH_WITHIN'            => 'Rechercher dans',
+	'SORT_ASCENDING'           => 'Croissant',
+	'SORT_AUTHOR'              => 'Auteur',
+	'SORT_DESCENDING'          => 'Décroissant',
+	'SORT_FORUM'               => 'Forum',
+	'SORT_POST_SUBJECT'        => 'Sujet du message',
+	'SORT_TIME'                => 'Date du message',
+	'SPHINX_SEARCH_FAILED'     => 'La recherche a échoué : %s',
+	'SPHINX_SEARCH_FAILED_LOG' => 'La recherche a échoué. Pour plus d’informations, consultez l’historique des erreurs.',
 
-	'TOO_FEW_AUTHOR_CHARS'	=> array(
-		1	=> 'Vous devez indiquer au moins %d caractère du nom de l’auteur.',
-		2	=> 'Vous devez indiquer au moins %d caractères du nom de l’auteur.',
-	),
-));
+	'TOO_FEW_AUTHOR_CHARS' => [
+		1 => 'Saisissez au moins %d caractère du nom de l’auteur.',
+		2 => 'Saisissez au moins %d caractères du nom de l’auteur.',
+	],
+]);

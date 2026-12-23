@@ -1,12 +1,14 @@
 <?php
 /**
- *
- * This file is part of the French language pack for the phpBB Forum Software package.
- * This file is translated by phpBB-fr.com <https://www.phpbb-fr.com>
+ * This file is part of the French language pack for the
+ * phpBB forum software.
  *
  * @copyright (c) phpBB Limited <https://www.phpbb.com>
+ * @copyright (c) Qiaeru <https://qiaeru.com>
  * @license GNU General Public License, version 2 (GPL-2.0)
  *
+ * For more information about the language pack, please visit
+ * https://www.phpbb.com/customise/db/translation/french/
  */
 
 /**
@@ -19,7 +21,7 @@ if (!defined('IN_PHPBB'))
 
 if (empty($lang) || !is_array($lang))
 {
-	$lang = array();
+	$lang = [];
 }
 
 // DEVELOPERS PLEASE NOTE
@@ -33,38 +35,34 @@ if (empty($lang) || !is_array($lang))
 // You do not need this where single placeholders are used, e.g. 'Message %d' is fine
 // equally where a string contains only two placeholders which are used to wrap text
 // in a url you again do not need to specify an order e.g., 'Click %sHERE%s' is fine
-//
-// Some characters you may want to copy&paste:
-// ’ « » “ ” …
-//
 
 // Email settings
-$lang = array_merge($lang, array(
-	'ACP_MASS_EMAIL_EXPLAIN'		=> 'Vous pouvez envoyer un courriel à tous vos membres ayant activé l’option « Recevoir les courriels des administrateurs », individuellement ou aux membres d’un groupe en particulier. Pour cela, un courriel sera envoyé depuis l’adresse administrative et tous les destinataires seront en copie cachée. Par défaut, un courriel est limité à 20 destinataires ; au-delà de ce nombre et pour chaque tranche de 20 destinataires un nouveau courriel sera émis. Si vous envoyez le message à un grand groupe de personnes, veuillez patienter après avoir validé et de ne pas arrêter la page lors du traitement. Il est normal qu’un envoi de masse prenne du temps, vous serez informé lorsque le script sera terminé',
-	'ALL_USERS'						=> 'Tous les membres',
+$lang = array_merge($lang, [
+	'ACP_MASS_EMAIL_EXPLAIN' => 'Depuis cette page, vous pouvez envoyer un e-mail à tous les utilisateurs ou à ceux d’un groupe spécifique qui acceptent les e-mails de masse. Un e-mail est envoyé à l’adresse e-mail d’administration indiquée, et chaque destinataire en reçoit une copie carbone invisible (Cci). La configuration par défaut limite à 20 destinataires par e-mail ; au-delà, plusieurs e-mails sont envoyés. Plus il y a de destinataires, plus l’opération est longue. L’envoi en masse peut prendre un certain temps : ne quittez pas la page avant la fin de l’opération, qu’un message vous signalera.',
+	'ALL_USERS'              => 'Tous les utilisateurs',
 
-	'COMPOSE'				=> 'Écrire',
+	'COMPOSE' => 'Rédiger',
 
-	'EMAIL_SEND_ERROR'		=> 'Il y a eu une erreur lors de l’envoi du courriel. Merci de consulter le %sJournal des erreurs%s pour un message plus détaillé.',
-	'EMAIL_SENT'			=> 'Votre message a été envoyé.',
-	'EMAIL_SENT_QUEUE'		=> 'Votre message a été mis en attente pour l’envoi.',
+	'EMAIL_SEND_ERROR' => 'L’envoi de l’e-mail a rencontré une ou plusieurs erreurs. Pour plus d’informations, consultez l’%shistorique des erreurs%s.',
+	'EMAIL_SENT'       => 'Le message a été envoyé.',
+	'EMAIL_SENT_QUEUE' => 'Le message a été placé en file d’attente et sera envoyé plus tard.',
 
-	'LOG_SESSION'			=> 'Enregistre la session mail() dans le journal des erreurs critiques', // clé non utilisée par phpBB
+	'LOG_SESSION' => 'Enregistrer la session d’envoi d’e-mail dans l’historique des erreurs',
 
-	'SEND_IMMEDIATELY'		=> 'Envoyer immédiatement',
-	'SEND_TO_GROUP'			=> 'Envoyer au groupe',
-	'SEND_TO_USERS'			=> 'Envoyer aux membres',
-	'SEND_TO_USERS_EXPLAIN'	=> 'Saisir des noms ici écrasera tout groupe sélectionné ci-dessus. Saisissez chaque nom d’utilisateur sur une ligne différente.',
+	'SEND_IMMEDIATELY'      => 'Envoyer immédiatement',
+	'SEND_TO_GROUP'         => 'Envoyer à un groupe d’utilisateurs',
+	'SEND_TO_USERS'         => 'Envoyer à des utilisateurs',
+	'SEND_TO_USERS_EXPLAIN' => 'Les noms d’utilisateurs indiqués ici remplacent le groupe sélectionné dans le menu ci-dessus. Saisissez chaque nom d’utilisateur sur une nouvelle ligne.',
 
-	'MAIL_BANNED'			=> 'Envoyer aux membres bannis',
-	'MAIL_BANNED_EXPLAIN'	=> 'Si vous cochez cette case, les membres bannis recevront aussi ce courriel de masse.',
-	'MAIL_HIGH_PRIORITY'	=> 'Haute',
-	'MAIL_LOW_PRIORITY'		=> 'Basse',
-	'MAIL_NORMAL_PRIORITY'	=> 'Normale',
-	'MAIL_PRIORITY'			=> 'Priorité du courriel',
-	'MASS_MESSAGE'			=> 'Votre message',
-	'MASS_MESSAGE_EXPLAIN'	=> 'Notez que vous ne pouvez mettre que du texte brut. Toutes les balises seront supprimées avant l’envoi.',
+	'MAIL_BANNED'          => 'Envoyer l’e-mail aux utilisateurs bannis',
+	'MAIL_BANNED_EXPLAIN'  => 'Si cette option est activée, les utilisateurs bannis recevront également l’e-mail de masse envoyé à un groupe.',
+	'MAIL_HIGH_PRIORITY'   => 'Élevée',
+	'MAIL_LOW_PRIORITY'    => 'Faible',
+	'MAIL_NORMAL_PRIORITY' => 'Normale',
+	'MAIL_PRIORITY'        => 'Priorité de l’e-mail',
+	'MASS_MESSAGE'         => 'Message',
+	'MASS_MESSAGE_EXPLAIN' => 'Le message ne doit contenir que du texte brut ; toutes les balises sont automatiquement supprimées.',
 
-	'NO_EMAIL_MESSAGE'		=> 'Vous devez saisir un message.',
-	'NO_EMAIL_SUBJECT'		=> 'Vous devez indiquer un sujet pour votre message.',
-));
+	'NO_EMAIL_MESSAGE' => 'Saisissez un message.',
+	'NO_EMAIL_SUBJECT' => 'Saisissez l’objet de votre message.',
+]);

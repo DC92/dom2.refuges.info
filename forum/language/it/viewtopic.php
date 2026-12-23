@@ -123,6 +123,7 @@ $lang = array_merge($lang, array(
 		2	=> '%d messaggi',
 	),
 	'VIEW_UNREAD_POST'		=> 'Primo messaggio non letto',
+	'VOTE_ALREADY_CAST'		=> 'Hai già votato in questo sondaggio.',
 	'VOTE_SUBMITTED'		=> 'Il tuo voto è stato registrato.',
 	'VOTE_CONVERTED'		=> 'Non è supportato il cambio voto per sondaggi convertiti.',
 ));

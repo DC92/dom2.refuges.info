@@ -1,12 +1,14 @@
 <?php
 /**
- *
- * This file is part of the French language pack for the phpBB Forum Software package.
- * This file is translated by phpBB-fr.com <https://www.phpbb-fr.com>
+ * This file is part of the French language pack for the
+ * phpBB forum software.
  *
  * @copyright (c) phpBB Limited <https://www.phpbb.com>
+ * @copyright (c) Qiaeru <https://qiaeru.com>
  * @license GNU General Public License, version 2 (GPL-2.0)
  *
+ * For more information about the language pack, please visit
+ * https://www.phpbb.com/customise/db/translation/french/
  */
 
 /**
@@ -33,61 +35,57 @@ if (empty($lang) || !is_array($lang))
 // You do not need this where single placeholders are used, e.g. 'Message %d' is fine
 // equally where a string contains only two placeholders which are used to wrap text
 // in a url you again do not need to specify an order e.g., 'Click %sHERE%s' is fine
-//
-// Some characters you may want to copy&paste:
-// ’ « » “ ” …
-//
 
 $lang = array_merge($lang, [
-	'ACP_STYLES_EXPLAIN'						=> 'Depuis cette page, vous pouvez gérer les styles disponibles sur votre forum.<br>Veuillez noter que vous ne pouvez pas désinstaller le style « <strong>prosilver</strong> », car il s’agit du style parent par défaut et principal de phpBB.',
+	'ACP_STYLES_EXPLAIN' => 'Depuis cette page, vous pouvez gérer les styles disponibles sur votre forum.<br>Notez que vous ne pouvez pas désinstaller le style « prosilver », qui est le style par défaut et le style parent principal de phpBB.',
 
-	'CANNOT_BE_INSTALLED'						=> 'Ne peut pas être installé',
-	'CONFIRM_UNINSTALL_STYLES'					=> 'Êtes-vous sûr de vouloir désinstaller les styles sélectionnés ?',
-	'COPYRIGHT'									=> 'Copyright',
+	'CANNOT_BE_INSTALLED'      => 'Ne peut pas être installé',
+	'CONFIRM_UNINSTALL_STYLES' => 'Voulez-vous vraiment désinstaller ces styles ?',
+	'COPYRIGHT'                => 'Copyright',
 
-	'DEACTIVATE_DEFAULT'						=> 'Vous ne pouvez pas désactiver le style par défaut.',
-	'DELETE_FROM_FS'							=> 'Supprimer définitivement les fichiers. Attention ! Cette action est irréversible.',
-	'DELETE_STYLE_FILES_FAILED'					=> 'Erreur de suppression de fichiers pour le style « %s ».',
-	'DELETE_STYLE_FILES_SUCCESS'				=> 'Les fichiers pour le style « %s » ont été supprimés.',
-	'DETAILS'									=> 'Détails',
+	'DEACTIVATE_DEFAULT'         => 'Vous ne pouvez pas désactiver le style par défaut.',
+	'DELETE_FROM_FS'             => 'Supprimer du système de fichiers',
+	'DELETE_STYLE_FILES_FAILED'  => 'La suppression des fichiers du style « %s » a échoué.',
+	'DELETE_STYLE_FILES_SUCCESS' => 'Les fichiers du style « %s » ont été supprimés.',
+	'DETAILS'                    => 'Informations',
 
-	'INHERITING_FROM'							=> 'Hérité de',
-	'INSTALL_STYLE'								=> 'Installer le style',
-	'INSTALL_STYLES'							=> 'Installation de styles',
-	'INSTALL_STYLES_EXPLAIN'					=> 'Depuis cette page, vous pouvez installer de nouveaux styles.<br>Si vous ne trouvez pas un style dans la liste ci-dessous, assurez-vous qu’il ne soit pas déjà installé. Si ce n’est pas le cas, vérifiez qu’il a bien été transféré sur le serveur.',
-	'INVALID_STYLE_ID'							=> 'ID de style non valide.',
+	'INHERITING_FROM'        => 'Hérite de',
+	'INSTALL_STYLE'          => 'Installer un style',
+	'INSTALL_STYLES'         => 'Installer des styles',
+	'INSTALL_STYLES_EXPLAIN' => 'Depuis cette page, vous pouvez installer de nouveaux styles.<br>Si un style n’apparaît pas dans la liste, vérifiez qu’il n’est pas déjà installé. S’il ne l’est pas, vérifiez qu’il a été correctement transféré sur le serveur.',
+	'INVALID_STYLE_ID'       => 'L’identifiant du style est invalide.',
 
-	'NO_MATCHING_STYLES_FOUND'					=> 'Aucun style ne correspond à votre demande.',
-	'NO_UNINSTALLED_STYLE'						=> 'Aucun style à installer',
+	'NO_MATCHING_STYLES_FOUND' => 'Aucun style ne correspond à votre requête.',
+	'NO_UNINSTALLED_STYLE'     => 'Aucun style n’est en attente d’installation.',
 
-	'PURGED_CACHE'								=> 'Le cache a été purgé.',
+	'PURGED_CACHE' => 'Le cache a été vidé.',
 
-	'REQUIRES_STYLE'							=> 'Ce style nécessite que le style « %s » soit installé.',
+	'REQUIRES_STYLE' => 'Ce style ne fonctionne que si le style « %s » est également installé.',
 
-	'STYLE_ACTIVATE'							=> 'Activer le style',
-	'STYLE_ACTIVE'								=> 'Style actif',
-	'STYLE_DEACTIVATE'							=> 'Désactiver le style',
-	'STYLE_DEFAULT'								=> 'Définir comme style par défaut',
-	'STYLE_DEFAULT_CHANGE_INACTIVE'				=> 'Vous devez activer le style avant de le définir comme style par défaut.',
-	'STYLE_ERR_INVALID_PARENT'					=> 'Le style parent n’est pas valide.',
-	'STYLE_ERR_NAME_EXIST'						=> 'Un style porte déjà ce nom.',
-	'STYLE_ERR_STYLE_NAME'						=> 'Vous devez donner un nom à ce style.',
-	'STYLE_INSTALLED'							=> 'Le style « %s » a été installé.',
-	'STYLE_INSTALLED_RETURN_INSTALLED_STYLES'	=> 'Aller à la liste des styles installés',
-	'STYLE_INSTALLED_RETURN_UNINSTALLED_STYLES'	=> 'Installer davantage de styles',
-	'STYLE_NAME'								=> 'Nom du style',
-	'STYLE_NAME_RESERVED'						=> 'Le style « %s » ne peut pas être installé car ce nom est réservé.',
-	'STYLE_NOT_INSTALLED'						=> 'Le style « %s » n’a pas été installé.',
-	'STYLE_PATH'								=> 'Chemin du style',
-	'STYLE_UNINSTALL'							=> 'Désinstaller',
-	'STYLE_UNINSTALL_DEPENDENT'					=> 'Le style « %s » ne peut pas être désinstallé car un ou plusieurs en dépendent.',
-	'STYLE_UNINSTALLED'							=> 'Le style « %s » a été désinstallé.',
-	'STYLE_PHPBB_VERSION'						=> 'Version de phpBB',
-	'STYLE_USED_BY'								=> 'Utilisé par (robots inclus)',
-	'STYLE_VERSION'								=> 'Version du style',
+	'STYLE_ACTIVATE'                            => 'Activer',
+	'STYLE_ACTIVE'                              => 'Actif',
+	'STYLE_DEACTIVATE'                          => 'Désactiver',
+	'STYLE_DEFAULT'                             => 'En faire le style par défaut',
+	'STYLE_DEFAULT_CHANGE_INACTIVE'             => 'Activez le style avant d’en faire le style par défaut.',
+	'STYLE_ERR_INVALID_PARENT'                  => 'Le style parent est invalide.',
+	'STYLE_ERR_NAME_EXIST'                      => 'Un style portant ce nom existe déjà.',
+	'STYLE_ERR_STYLE_NAME'                      => 'Saisissez le nom du style.',
+	'STYLE_INSTALLED'                           => 'Le style « %s » a été installé.',
+	'STYLE_INSTALLED_RETURN_INSTALLED_STYLES'   => 'Revenir à la liste des styles installés',
+	'STYLE_INSTALLED_RETURN_UNINSTALLED_STYLES' => 'Installer de nouveaux styles',
+	'STYLE_NAME'                                => 'Nom du style',
+	'STYLE_NAME_RESERVED'                       => 'Le style « %s » ne peut pas être installé car le nom est réservé.',
+	'STYLE_NOT_INSTALLED'                       => 'Le style « %s » n’a pas été installé.',
+	'STYLE_PATH'                                => 'Chemin du style',
+	'STYLE_UNINSTALL'                           => 'Désinstaller',
+	'STYLE_UNINSTALL_DEPENDENT'                 => 'Le style « %s » ne peut pas être désinstallé car un ou plusieurs styles en héritent.',
+	'STYLE_UNINSTALLED'                         => 'Le style « %s » a été désinstallé.',
+	'STYLE_PHPBB_VERSION'                       => 'Version de phpBB',
+	'STYLE_USED_BY'                             => 'Utilisé par (robots compris)',
+	'STYLE_VERSION'                             => 'Version du style',
 
-	'UNINSTALL_PROSILVER'						=> 'Vous ne pouvez pas désinstaller le style « prosilver ».',
-	'UNINSTALL_DEFAULT'							=> 'Vous ne pouvez pas désinstaller le style par défaut.',
+	'UNINSTALL_PROSILVER' => 'Vous ne pouvez pas désinstaller le style « prosilver ».',
+	'UNINSTALL_DEFAULT'   => 'Le style par défaut ne peut pas être désinstallé.',
 
-	'BROWSE_STYLES_DATABASE'					=> 'Parcourir la base de données des styles',
+	'BROWSE_STYLES_DATABASE' => 'Parcourir la base de données des styles',
 ]);
