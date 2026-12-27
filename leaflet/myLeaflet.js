@@ -8,29 +8,8 @@
 /***********
  * Helpers *
  ***********/
-// Swap lon/lat between Leaflet to geoJson & GPX
-function flipLonLatRecursive(arrayOfLonLat) {
-  if (Array.isArray(arrayOfLonLat) && typeof arrayOfLonLat[0] === 'number')
-    return [arrayOfLonLat[1], arrayOfLonLat[0]];
-
-  return arrayOfLonLat.map(item => flipLonLatRecursive(item));
-}
-
-// Remove empty attributes from obejct
-// Source - https://stackoverflow.com/a/38340730
-function removeEmpty(obj) {
-  return Object.keys(obj)
-    .filter((k) => obj[k]) // Filter empty properties
-    .reduce((acc, k) => {
-        acc[k] = obj[k]; // Add property
-        return acc;
-      }, {} // Start with empty object
-    );
-}
-
 function roundBounds(bounds, decimals) {
-  const factor = 10 ** decimals,
-    round = (num) => Math.round(num * factor) / factor,
+  const round = (num) => Number(num.toFixed(decimals)),
     sw = bounds.getSouthWest(),
     ne = bounds.getNorthEast();
 
@@ -40,12 +19,26 @@ function roundBounds(bounds, decimals) {
   );
 }
 
+/**
+ * Follows the link of a clicked feature:
+ * Ctrl (or Cmd) + click opens a new tab, Shift + click a new window
+ */
+function openLink(url, evt) {
+  if (evt.originalEvent.ctrlKey || evt.originalEvent.metaKey)
+    window.open(url);
+  else if (evt.originalEvent.shiftKey)
+    window.open(url, '_blank', 'popup');
+  else
+    location.href = url;
+}
+
 /*************************************************
  * GeoJson layer from url with bbox & cluster    *
  * Cluster points, not polygons                  *
  * params : {name:'value', ...}                  *
  * options :                                     *
  *   hide: don't get the data & hide the layer   *
+ *   filter: (feature) => boolean, see redraw()  *
  *   ...L.geoJson options                        *
  *************************************************/
 class GeoJsonAjaxBboxLayer extends L.MarkerClusterGroup {
@@ -66,31 +59,60 @@ class GeoJsonAjaxBboxLayer extends L.MarkerClusterGroup {
   fetchData(url, params = {}, options = {}) {
     // Update arguments
     this._url = url || this._url;
-    this._par = removeEmpty({
+    this._par = {
       ...this._par,
       ...params,
       bbox: roundBounds(this._map.getBounds(), 5).toBBoxString(),
-    });
+    };
     this._opt = {
       ...this._opt,
       ...options,
     };
-    const uri = this._url + '?' + new URLSearchParams(this._par).toString();
 
-    if (this._opt.hide)
-      this.clearLayers(); // Clear existing content
-    else
-      fetch(uri)
+    // Prepare uri
+    const cleanParams = Object.fromEntries(Object.entries(this._par)
+        .filter(([_, v]) => v != null && v !== '') // Remove empty params
+      ),
+      viewParams = this._viewParams?.(this._map.getZoom()) || {}, // Not kept for the next call
+      uri = this._url + '?' + new URLSearchParams({
+        ...cleanParams,
+        ...viewParams,
+      }).toString();
+
+    this._abort?.abort(); // A pending request is obsolete
+    this._abort = new AbortController();
+
+    if (this._opt.hide) {
+      this._json = null;
+      this.redraw();
+    } else
+      fetch(uri, {
+        signal: this._abort.signal,
+      })
       .then((response) => response.json())
       .then((json) => {
-        this.clearLayers(); // Clear existing content
-
-        // Add new vector layer with new geoJson features
-        const vectorLayer = new L.GeoJSON(null, this._opt);
-
-        vectorLayer.addData(json);
-        this.addLayer(vectorLayer);
+        this._json = json;
+        this.redraw();
+      })
+      .catch((error) => {
+        if (error.name !== 'AbortError')
+          console.error(error);
       });
+  }
+
+  // Display the last received data, according to the filter option
+  redraw() {
+    this.clearLayers(); // Clear existing content
+
+    if (this._json) {
+      // Add new vector layer with new geoJson features
+      const vectorLayer = new L.GeoJSON(null, this._opt);
+
+      vectorLayer.addData(this._json);
+      this._arrange?.(vectorLayer.getLayers()); // Before adding: moving them is then free
+      this.addLayer(vectorLayer);
+    }
+    this.fire('redraw');
   }
 
   // Overrides MarkerClusterGroup.onAdd to get the map
@@ -100,7 +122,7 @@ class GeoJsonAjaxBboxLayer extends L.MarkerClusterGroup {
     this._map = map;
     this.fetchData(); // Do it once at init
 
-    map.on('dragend zoomend', () => this.fetchData()); // Refresh the layer for each map movement
+    map.on('moveend', () => this.fetchData()); // Refresh the layer for each map movement, including setView
   }
 }
 
@@ -112,9 +134,10 @@ class GeoJsonAjaxBboxLayer extends L.MarkerClusterGroup {
  *   Layer options:                                     *
  *     labels (boolean): displays the point name        *
  *     clic (boolean): redirects to the point's page    *
+ *     overview (boolean): server side clusters at low  *
+ *       zooms, overlapping icons moved apart at high   *
  *   ...options for GeoJsonAjaxBboxLayer                *
  ********************************************************/
-/* eslint-disable-next-line no-unused-vars */
 class ClusterPointsWri extends GeoJsonAjaxBboxLayer {
   constructor(host, params = {}, options = {}) {
     super(host + (params.massif ? '/api/massif' : '/api/bbox'), {
@@ -122,9 +145,22 @@ class ClusterPointsWri extends GeoJsonAjaxBboxLayer {
       'type_points': params.typePoints,
       massif: params.massif,
       version: params.version,
+      cache: params.cache,
       langue: document.documentElement.lang === 'fr' ? '' : document.documentElement.lang,
     }, {
+      ...(options.overview ? {
+        disableClusteringAtZoom: ClusterPointsWri.zoomIcons,
+        // A marker may already stand for many points (server cluster): add them up
+        iconCreateFunction: (cluster) => ClusterPointsWri.bubble(
+          cluster.getAllChildMarkers().reduce((total, marker) => total + (marker.options.pointsCount || 1), 0)),
+      } : {}),
+
       onEachFeature: (feature, layer) => {
+        if (feature.properties.cluster) {
+          layer.on('click', (evt) => layer._map.setView(evt.latlng, layer._map.getZoom() + 2));
+          return;
+        }
+
         // Labels
         if (options.labels)
           layer.bindTooltip(
@@ -135,9 +171,7 @@ class ClusterPointsWri extends GeoJsonAjaxBboxLayer {
 
         // Clicks and cursor
         if (options.clic)
-          layer.on('click', () => {
-            location.href = feature.properties.lien || '/point/' + feature.id;
-          });
+          layer.on('click', (evt) => openLink(feature.properties.lien || '/point/' + feature.id, evt));
         else
           // Removes the mouse pointer on hover
           layer.on('mouseover', (evt) => {
@@ -147,6 +181,11 @@ class ClusterPointsWri extends GeoJsonAjaxBboxLayer {
 
       // Icons
       pointToLayer: (feature, latlng) =>
+        feature.properties.cluster ?
+        L.marker(latlng, {
+          icon: ClusterPointsWri.bubble(Number(feature.properties.cluster)),
+          pointsCount: Number(feature.properties.cluster),
+        }) :
         L.marker(latlng, {
           icon: L.icon({
             iconUrl: host + '/images/icones/' + feature.properties.type.icone + '.svg',
@@ -158,7 +197,85 @@ class ClusterPointsWri extends GeoJsonAjaxBboxLayer {
       ...options,
     });
   }
+
+  // Same look as the clusters made by the browser
+  static bubble(count) {
+    return L.divIcon({
+      html: '<div><span>' + count + '</span></div>',
+      className: 'marker-cluster marker-cluster-' + (count < 10 ? 'small' : count < 100 ? 'medium' : 'large'),
+      iconSize: [40, 40],
+    });
+  }
+
+  // Server side clusters, in 40 pixel squares
+  _viewParams(zoom) {
+    if (this._opt.overview && zoom <= ClusterPointsWri.zoomServerClusters)
+      return {
+        cluster: (360 / 2 ** Math.round(zoom) * 40 / 256).toFixed(3),
+      };
+  }
+
+  // Overlapping icons push each other by a few pixels, without going too far from their real position
+  _arrange(markers) {
+    const zoom = this._map.getZoom(),
+      spacing = 20, // pixels: closer icons are moved apart
+      maxShift = 40; // pixels, from the real position
+
+    if (!this._opt.overview || zoom < ClusterPointsWri.zoomIcons)
+      return;
+
+    const icons = markers.map((marker) => ({
+      marker,
+      origin: this._map.project(marker.getLatLng(), zoom),
+    }));
+    icons.sort((a, b) => a.origin.y - b.origin.y || a.origin.x - b.origin.x);
+    icons.forEach((icon) => icon.position = icon.origin.clone());
+
+    for (let pass = 0, moved = true; pass < 30 && moved; pass++) {
+      const grid = new Map(); // To only compare the icons of neighbouring cells
+      moved = false;
+
+      icons.forEach((icon, rank) => {
+        const column = Math.floor(icon.position.x / spacing),
+          row = Math.floor(icon.position.y / spacing);
+
+        for (let x = column - 1; x <= column + 1; x++)
+          for (let y = row - 1; y <= row + 1; y++)
+            for (const neighbour of grid.get(x + ':' + y) || []) {
+              let gap = icon.position.subtract(neighbour.position),
+                distance = Math.hypot(gap.x, gap.y);
+
+              if (distance >= spacing - 0.5)
+                continue;
+
+              if (distance < 0.01) { // Same place: arbitrary but reproducible direction
+                gap = L.point(Math.cos(rank * 2.4), Math.sin(rank * 2.4));
+                distance = 1;
+              }
+              const push = gap.multiplyBy((spacing - Math.min(distance, spacing)) / 2 / distance);
+              icon.position = icon.position.add(push);
+              neighbour.position = neighbour.position.subtract(push);
+              moved = true;
+            }
+
+        const key = column + ':' + row;
+        grid.has(key) ? grid.get(key).push(icon) : grid.set(key, [icon]);
+      });
+
+      for (const icon of icons) {
+        const shift = icon.position.subtract(icon.origin),
+          distance = Math.hypot(shift.x, shift.y);
+
+        if (distance > maxShift)
+          icon.position = icon.origin.add(shift.multiplyBy(maxShift / distance));
+      }
+    }
+
+    icons.forEach(({marker, position}) => marker.setLatLng(this._map.unproject(position, zoom)));
+  }
 }
+ClusterPointsWri.zoomServerClusters = 8; // Up to this zoom, the API sends clusters instead of points
+ClusterPointsWri.zoomIcons = 13; // From this zoom, every point has its own icon
 
 /*************************************************************
  * refuges.info polygon vector layer (mountain ranges, areas) *
@@ -173,7 +290,6 @@ class ClusterPointsWri extends GeoJsonAjaxBboxLayer {
  *   featureStyle: {polygon display style options}            *
  *   layer: {GeoJsonAjaxBboxLayer options}                    *
  *************************************************************/
-/* eslint-disable-next-line no-unused-vars */
 class CouchePolygonesWri extends GeoJsonAjaxBboxLayer {
   constructor(host, params = {}, options = {}) {
     super(host + '/api/polygones', params, {
@@ -198,9 +314,7 @@ class CouchePolygonesWri extends GeoJsonAjaxBboxLayer {
             });
           });
 
-          layer.on('click', (evt) => {
-            location.href = '/nav/' + evt.sourceTarget.feature.id;
-          });
+          layer.on('click', (evt) => openLink('/nav/' + evt.sourceTarget.feature.id, evt));
         } else
           // Remove cursor pointer on hover
           layer.on('mouseover', (evt) => {
@@ -222,30 +336,198 @@ class CouchePolygonesWri extends GeoJsonAjaxBboxLayer {
 /**************************
  * Couches OSM - OverPass *
  **************************/
-/* eslint-disable-next-line no-unused-vars */
-function overPassLayer(definition, options = {}) {
-  const query = definition.split(':');
+/**
+ * One layer per OSM service, all of them filled by a single Overpass request,
+ * as the server only accepts one request at a time.
+ * definitions: {label: {icon, selectors: [Overpass tag filters], tags}}
+ * tags: the only OSM tags to download
+ * options.labels: texts of the popups {drinkable, fee, free}
+ * Returns {label: layer}
+ */
+function overPassLayers(definitions, options = {}) {
+  const services = Object.entries(definitions).map(([label, definition]) => ({
+    ...definition,
+    label,
+    layer: L.layerGroup([], {minZoom: overPassLayers.minZoom}),
+    areas: [], // Already loaded
+    ids: new Set(),
+  }));
+  let map = null,
+    timer = null,
+    busy = false,
+    failures = 0;
 
-  return new L.OverPassLayer({
-    endPoint: options.overpassApi || 'https://overpass-api.de/api/',
-    query: '(nwr' + query[1] + '({{bbox}}););out center;',
-    markerIcon: L.icon({
-      iconUrl: options.iconApi + query[0]
-        .replaceAll('ô', 'o')
-        .replaceAll(/[^a-z]/gu, '') + '.svg',
-      iconSize: [24, 24],
-      iconAnchor: [12, 12],
-    }),
-    minZoom: 12,
-    minZoomIndicatorEnabled: false,
+  // Output statement of a service
+  function output(service) {
+    // Some tags have a "contact:" variant in OSM
+    const values = service.tags.map((key) => ['website', 'phone'].includes(key) ?
+      `${key}=t["${key}"]?t["${key}"]:t["contact:${key}"]` :
+      `${key}=t["${key}"]`);
+
+    // "convert" builds reduced elements. osm_type keeps the ids unique
+    return `convert item ::id=id(),osm_type=type(),${values},::geom=center(geom());out geom;`;
+  }
+
+  // Waits for the end of the clicks and moves before asking the server
+  function schedule(delay = 1000) {
+    clearTimeout(timer);
+    timer = setTimeout(update, delay);
+  }
+
+  function userAction() {
+    failures = 0;
+    schedule();
+  }
+
+  async function update() {
+    if (busy || map.getZoom() < overPassLayers.minZoom)
+      return; // The end of the current request will call us again
+
+    const view = map.getBounds(),
+      // Checked services which don't have this view yet
+      wanted = services.filter((service) => map.hasLayer(service.layer) &&
+        !service.areas.some((area) => area.contains(view)));
+
+    if (!wanted.length)
+      return;
+
+    const area = view.pad(0.2), // A bit larger to allow small moves
+      bbox = [area.getSouth(), area.getWest(), area.getNorth(), area.getEast()]
+      .map((value) => value.toFixed(5)).join(),
+      // One output by service, each one followed by a count which marks its end
+      query = '[out:json][timeout:25];' + wanted.map((service) =>
+        '(' + service.selectors.map((selector) => 'nwr' + selector + '(' + bbox + ');').join('') + ');' +
+        output(service) + 'out count;').join('');
+
+    busy = true;
+
+    try {
+      const response = await fetch(
+        (options.overpassApi || 'https://overpass-api.de/api/') + 'interpreter?data=' + encodeURIComponent(query), {
+          signal: AbortSignal.timeout(40000),
+        });
+
+      if (!response.ok)
+        throw new Error('Overpass: HTTP ' + response.status);
+
+      const data = await response.json();
+
+      if (data.remark) // Server error or timeout: the result is incomplete
+        throw new Error('Overpass: ' + data.remark);
+
+      let rank = 0;
+
+      for (const element of data.elements)
+        if (element.type === 'count')
+          rank++;
+        else
+          addMarker(wanted[rank], element);
+
+      wanted.forEach((service) => service.areas.push(area));
+      failures = 0;
+      busy = false;
+      schedule(); // The view or the selection may have changed meanwhile
+    } catch (error) {
+      console.warn(error);
+      busy = false;
+
+      // The server may be busy with another visitor: try again, but not endlessly
+      if (++failures <= 3)
+        schedule(5000);
+    }
+  }
+
+  // Title (the name), then website, phone, details and elevation
+  function popupContent(tags, title) {
+    const popup = document.createElement('div');
+
+    // A link must be in its own line: a CSS rule hides the direct child links
+    function addLine(text, href) {
+      const line = document.createElement('div');
+
+      if (href) {
+        const link = document.createElement('a');
+
+        link.href = href;
+        link.textContent = text;
+        if (href.startsWith('http')) {
+          link.target = '_blank';
+          link.rel = 'noopener';
+        }
+        line.append(link);
+      } else
+        line.textContent = text;
+
+      popup.append(line);
+      return line;
+    }
+
+    // Several values are separated by ";" in OSM
+    const values = (key) => (tags[key] || '').split(';').map((value) => value.trim()).filter(Boolean),
+      labels = options.labels || {},
+      elevation = parseFloat(tags.ele);
+
+    Object.assign(addLine(tags.name || title).style, {
+      fontWeight: 'bold',
+      paddingRight: '20px', // Room for the close button of the popup
+    });
+
+    for (const url of values('website')) {
+      // OSM data is free text: only build http(s) links
+      const href = /^https?:\/\//iu.test(url) ? url : 'https://' + url;
+
+      addLine(href.replace(/^https?:\/\/(www\.)?/iu, '').split('/')[0], href);
+    }
+    for (const phone of values('phone'))
+      addLine(phone, 'tel:' + phone.replace(/[^+\d]/gu, ''));
+
+    if (tags.drinking_water === 'yes')
+      addLine(labels.drinkable);
+    if (tags.fee === 'yes')
+      addLine(labels.fee);
+    if (tags.fee === 'no')
+      addLine(labels.free);
+    if (Number.isFinite(elevation))
+      addLine(Math.round(elevation) + 'm');
+
+    return popup;
+  }
+
+  function addMarker(service, element) {
+    const id = element.tags.osm_type + element.id,
+      [lon, lat] = element.geometry.coordinates;
+
+    if (service.ids.has(id))
+      return;
+    service.ids.add(id);
+
+    L.marker({lat, lon}, {
+        icon: L.icon({
+          iconUrl: options.iconApi + service.icon + '.svg',
+          iconSize: [24, 24],
+          iconAnchor: [12, 12],
+        }),
+      })
+      .bindPopup(popupContent(element.tags, service.label))
+      .addTo(service.layer);
     //TODO label on hover
-  });
+  }
+
+  for (const service of services)
+    service.layer.on('add', () => {
+      map = service.layer._map;
+      map.off('moveend', userAction).on('moveend', userAction);
+      userAction();
+    });
+
+  return Object.fromEntries(Object.keys(definitions).map((label, rank) => [label, services[rank].layer]));
 }
+
+overPassLayers.minZoom = 12;
 
 /**********************
  * File upload button *
  **********************/
-/* eslint-disable-next-line no-unused-vars */
 const ControlPolygonsUpload = L.Control.extend({
   options: {
     position: 'topleft',
@@ -253,17 +535,19 @@ const ControlPolygonsUpload = L.Control.extend({
   },
 
   onAdd(map) {
-    const buttonDiv = L.DomUtil.create('div', 'button-wrapper leaflet-control-upload');
+    const buttonDiv = L.DomUtil.create('div', 'button-wrapper leaflet-control-upload'),
+      validExtensions = '.geojson,.json,.gpx,.gml';
 
-    buttonDiv.innerHTML = '<button title="' + this.options.title + ' .geojson, .gml, .gpx, .json, .kml, .xml">' +
+    buttonDiv.innerHTML = '<button title="' + this.options.title + validExtensions + '">' +
       '<span>📁</span>' +
-      '<input type="file" accept=".geojson,.gml,.gpx,.json,.kml,.xml" />' +
+      '<input type="file" accept="' + validExtensions + '" />' +
       '</button>';
-    // Display the input
+
+    // The first click displays the <input>
     buttonDiv.addEventListener('click', () => buttonDiv.classList.add('buttonSelected'));
 
     // A file has been selected
-    buttonDiv.lastChild.addEventListener('change', (evt) => {
+    buttonDiv.querySelector('input').addEventListener('change', (evt) => {
       const reader = new FileReader();
 
       reader.readAsText(evt.target.files[0]);
@@ -272,31 +556,49 @@ const ControlPolygonsUpload = L.Control.extend({
         const fileText = reader.result
           .replaceAll(/[\n\r\t]/gu, ' ') // Remove CR LF & tabs
           .replaceAll(/ +/gu, ' '), // Remove multiple spaces
-          polygonsCoords = [];
+          polygonsLatLngs = [];
 
         // Json, GeoJson
         for (const match of fileText.matchAll(/"coordinates":([^}]*)/gu)) {
-          const coords = flipLonLatRecursive(JSON.parse(match[1]));
-          if (typeof coords[0] === 'object') // Avoid points
-            polygonsCoords.push(coords);
+          const coords = JSON.parse(match[1]);
+
+          switch (typeof coords[0][0][0]) {
+            case 'number': // Polygon or polyLine
+              // Add this polygon to the list
+              polygonsLatLngs.push(L.GeoJSON.coordsToLatLngs(coords, 1));
+              break;
+
+            case 'object': // MultiPolygon or MultipolyLine
+              // Add each polygon to the list
+              polygonsLatLngs.push(...L.GeoJSON.coordsToLatLngs(coords, 2));
+              break;
+
+              // Avoid points
+          }
         }
 
         // XML, KML, GML
         for (const match of fileText.matchAll(/coordinates>([0-9,. ]+)/gu))
-          polygonsCoords.push(flipLonLatRecursive(JSON.parse(
-            '[[' + match[1].trim().replaceAll(' ', '],[') + ']]'
-          )));
+          if (match[1].trim()) // Avoid </gml:coordinates>
+            polygonsLatLngs.push(L.GeoJSON.coordsToLatLngs(
+              JSON.parse('[[' + match[1].trim().replaceAll(' ', '],[') + ']]'), 0
+            ));
 
         // GPX
-        for (const match of fileText.replaceAll('" /> <trkpt lat="', ' ').replaceAll('" lon="', ',').matchAll(/lat="([0-9,. ]+)/gu))
-          polygonsCoords.push((JSON.parse(
-            '[[' + match[1].trim().replaceAll(' ', '],[') + ']]'
-          )));
+        // Will join the end of the line to make a polygon
+        const vertices = [...fileText
+          .matchAll(/trkpt[ lat="']+([0-9.]+)[ lon="']+([0-9.]+)/gu)
+          .map((match) => [match[1], match[2]])
+        ];
+        if (vertices.length)
+          polygonsLatLngs.push([vertices]);
 
-        if (polygonsCoords.length) {
-          const polygons = L.polygon(polygonsCoords).addTo(map);
+
+        if (polygonsLatLngs.length) {
+          const polygons = L.polygon(polygonsLatLngs).addTo(map);
           map.fitBounds(polygons.getBounds());
           map.pm.enableGlobalEditMode();
+          //TODO BUG imported polygons cannot be deleted
         } else
           alert('Type de fichier non géré ou ne comportant pas de polygones ni de trace');
 
@@ -312,7 +614,6 @@ const ControlPolygonsUpload = L.Control.extend({
  * Rotating marker to be used in L.Control.Gps           *
  * which indicates the direction in which we are looking *
  *********************************************************/
-/* eslint-disable-next-line no-unused-vars */
 class MarkerCompass extends L.Marker {
   constructor(options) {
     // Fix icon
@@ -376,7 +677,6 @@ class MarkerCompass extends L.Marker {
  *****************************/
 let positionStorageArray = []; // For use during the page lifetime.
 
-/* eslint-disable-next-line no-unused-vars */
 function positionStorageControl(map) {
   //TODO pourquoi doit elle être placée avant map.setView ?
   ['baselayerchange', 'zoom', 'moveend'].forEach((eventName) =>
@@ -412,7 +712,6 @@ function positionStorageControl(map) {
  * IGN LAYERS                     *
  * Replace the 663 KB IGN library *
  **********************************/
-/* eslint-disable-next-line no-unused-vars */
 class IGNTileLayer extends L.tileLayer {
   constructor(url, ignQueries, options) {
     const queries = {
@@ -433,8 +732,6 @@ class IGNTileLayer extends L.tileLayer {
         [-75, -180],
         [81, 180],
       ],
-      attribution: '<a href="https://www.geoportail.gouv.fr/">IGN Geoportail</a>',
-
       ...options,
     });
   }
@@ -443,7 +740,6 @@ class IGNTileLayer extends L.tileLayer {
 /************************************************
  * Control.Layers with diplayed overlays saving *
  ************************************************/
-/* eslint-disable-next-line no-unused-vars */
 const ControlLayersPermanent = L.Control.Layers.extend({
   initialize: function(baseLayers = {}, overlays = {}, options = {}) {
     L.Control.Layers.prototype.initialize.call(this, baseLayers, overlays, options);
@@ -456,11 +752,10 @@ const ControlLayersPermanent = L.Control.Layers.extend({
 
     this.savedcategories = {}; // Prepare the list of the categories to be saved
 
-    /* eslint-disable-next-line no-unused-vars */
     for (const [name, layer] of Object.entries(this._overlays))
       if (layer.options.storage) {
         // Display the saved layers at the map init
-        if (sessionStorage[layer.options.storage[0]].split(',')
+        if ((this.options.selection || sessionStorage)[layer.options.storage[0]]?.split(',')
           .includes(layer.options.storage[1].toString()))
           layer.addTo(map);
 
@@ -472,7 +767,6 @@ const ControlLayersPermanent = L.Control.Layers.extend({
     .forEach((eventName) => map.on(eventName, () => {
       const res = this.savedcategories;
 
-      /* eslint-disable-next-line no-unused-vars */
       for (const [name, layer] of Object.entries(this._overlays))
         if (layer.options.storage)
           res[layer.options.storage[0]] = []; // Init the category

@@ -1,5 +1,4 @@
 // Utilitaire de saisie des boutons du formulaire
-/* eslint-disable-next-line no-unused-vars */
 function afficheEtSet(el, affiche, valeur) {
   document.getElementById(el).style.visibility = affiche;
   document.getElementById(el).value = valeur;
@@ -35,7 +34,13 @@ controlesComuns(map).forEach((control) => control.addTo(map));
 L.control.layers(tileLayers).addTo(map);
 
 // Initialisation de la position de la carte
-<?php if(empty($vue->point->id_point)) { ?>
+<?php
+  // Création avec position choisie sur la carte (bouton « Ajout sur carte par clic »)
+  $position_choisie = isset($_GET['lon'], $_GET['lat']) && is_numeric($_GET['lon']) && is_numeric($_GET['lat'])
+    && abs((float)$_GET['lat']) <= 90 && abs((float)$_GET['lon']) <= 180;
+if(empty($vue->point->id_point) && $position_choisie) { ?>
+  map.setView([<?=(float)$_GET['lat']?>, <?=(float)$_GET['lon']?>], 14);
+<?php } elseif(empty($vue->point->id_point)) { ?>
   map.setView(
     [positionStorageArray[1], positionStorageArray[2]],
     positionStorageArray[0]
@@ -93,7 +98,6 @@ function deplacerMarqueur(ll) {
 }
 
 // Réponse aux changement de champs input
-/* eslint-disable-next-line no-unused-vars */
 function champPositionChange() {
   deplacerMarqueur(L.latLng(champsPositionEls[2].value, champsPositionEls[1].value));
   map.panTo(marqueur.getLatLng());

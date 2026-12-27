@@ -11,6 +11,16 @@ require_once ("bdd.php");
 require_once ('mise_en_forme_texte.php');
 require_once ("historique.php");
 
+/********************************************
+Expression SQL du nom d'un polygone dans la langue de la page, nom_polygone à défaut.
+$table : nom ou alias de la table polygones dans la requête
+*********************************************/
+function sql_nom_polygone_affiche($table)
+{
+  global $config_wri,$pdo;
+  return "COALESCE($table.noms->>".$pdo->quote($config_wri['langue_courante']).",$table.nom_polygone)";
+}
+
 /***********************************************************************************
 Cette fonction permet d'aller chercher un ou plusieurs polygones
 $conditions->ids_polygones = 5 ou 4,7,8 -> récupère le/les polygones dont l'id est cette liste
@@ -73,10 +83,12 @@ function infos_polygones($conditions)
   if (!empty($conditions->limite) and is_numeric($conditions->limite))
     $limite="LIMIT $conditions->limite";
 
+  $champs_en_plus.=",".sql_nom_polygone_affiche("polygones")." AS nom_affiche";
+
   if (!empty($conditions->ordre))
     $ordre_champ="$conditions->ordre";
   else
-    $ordre_champ="nom_polygone ASC";
+    $ordre_champ="nom_affiche ASC";
 
   $ordre="ORDER BY $ordre_champ";
 
@@ -108,7 +120,7 @@ function infos_polygones($conditions)
   // sly: 2020 quand un massif est dans une zone, mais en touche une autre (en bordure) ça sort au pif une zone, parfois celle juste touchée. Le AND NOT ST_TOUCHES gère ce cas
   if (!empty($conditions->avec_zone_parente))
   {
-    $champs_en_plus.=",zones.nom_polygone as nom_zone,zones.id_polygone as id_zone";
+    $champs_en_plus.=",".sql_nom_polygone_affiche("zones")." as nom_zone,zones.id_polygone as id_zone";
     $table_en_plus.=" LEFT JOIN polygones zones on ST_INTERSECTS(polygones.geom, zones.geom) AND NOT ST_TOUCHES(polygones.geom, zones.geom) AND zones.id_polygone_type=".$config_wri['id_zone'];
   }
   if (!empty($conditions->avec_enveloppe)) // FIXME: y'aurait plus simple en demandant st_envelope à postgis ?
@@ -191,6 +203,49 @@ function infos_polygone($id_polygone,$avec_geometrie=False,$avec_enveloppe=False
     $poly[0]->extent = [$poly[0]->ouest, $poly[0]->sud, $poly[0]->est, $poly[0]->nord];
 
   return $poly[0];
+}
+
+/***********************************************************************************
+Prépare les données du sélecteur de polygones multiples (recherche au fil de la frappe), commun à tous les formulaires.
+Dans le contrôleur : $vue->selecteur_polygones=preparer_selecteur_polygones($options);
+Dans la vue : $selecteur_polygones=$vue->selecteur_polygones; include(fichier_vue('_selecteur_polygones.html'));
+Le formulaire reçoit alors les ids choisis dans le tableau <nom_champ>[]
+
+$options->ids_polygone_type = 1 ou 1,10,11 : les types de polygones proposés
+$options->nom_champ = 'id_massif' : nom du champ envoyé par le formulaire (sans les [])
+$options->invite = texte affiché dans le champ de saisie vide
+$options->ids_selectionnes = [2,5] : polygones déjà choisis à l'affichage (optionnel)
+************************************************************************************/
+function preparer_selecteur_polygones($options)
+{
+  add_lib('selecteur_polygones.css');
+  add_lib('selecteur_polygones.js');
+
+  $conditions = new stdClass;
+  $conditions->ids_polygone_type=$options->ids_polygone_type;
+
+  $polygones = [];
+  foreach (infos_polygones($conditions) as $polygone)
+    $polygones[] = [
+      (int) $polygone->id_polygone,
+      $polygone->nom_affiche,
+      // Le type n'est utile à afficher que si on en propose plusieurs (le massif et le département "Vosges")
+      str_contains((string) $options->ids_polygone_type, ',') ? _($polygone->type_polygone) : '',
+      // Le nom d'origine reste cherchable quand le nom affiché est traduit
+      $polygone->nom_polygone != $polygone->nom_affiche ? $polygone->nom_polygone : '',
+    ];
+
+  $selecteur = new stdClass;
+  $selecteur->nom_champ = $options->nom_champ;
+  $selecteur->invite = $options->invite;
+  $selecteur->polygones = $polygones;
+  $selecteur->ids_selectionnes = array_map('intval', $options->ids_selectionnes ?? []);
+  $selecteur->textes = [
+    'retirer' => _("Retirer"),
+    'aucun' => _("Aucun résultat"),
+    'affiner' => _("… et %s autres, précisez votre recherche"),
+  ];
+  return $selecteur;
 }
 
 /************************************************************************************/
@@ -303,6 +358,8 @@ function edit_info_polygone()
     $query_update = "UPDATE polygones SET "
         ."article_partitif = '$article_partitif', "
         ."nom_polygone = '$nom_polygone', "
+        // Un nom qui change rend les traductions fausses (dans un UPDATE, nom_polygone désigne encore l'ancien nom)
+        ."noms = CASE WHEN nom_polygone = '$nom_polygone' THEN noms END, "
         ."id_polygone_type = '{$_POST['id_polygone_type']}', "
         ."geom = st_makevalid(ST_SetSRID(ST_GeomFromGeoJSON('{$_POST['json_polygones']}'), 4326)) "
       ."WHERE id_polygone = {$_POST['id_polygone']}";
@@ -394,7 +451,7 @@ function chaine_de_localisation($polygones,$categorie_polygone_type='montagnarde
         $i++;
         if ($i>1)
           $localisation.=' > ';
-        $localisation.=$polygone->nom_polygone;
+        $localisation.=$polygone->nom_affiche;
       }
   }
   return $localisation;

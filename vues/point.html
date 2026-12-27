@@ -53,15 +53,13 @@
       <strong>(<?=_($vue->annonce_fermeture)?>)</strong>
       <?php } ?>
     </h1>
-    <?php if ($vue->traduction_disponible) { ?>
-      <p class="noprint"><em><?=_("Une partie de cette page a été traduite automatiquement : chaque texte concerné indique sa langue d'origine et permet d'en voir l'original.")?></em></p>
-    <?php } ?>
   </div>
 <!--============================================ CARTE ============================================-->
     <?php // Veut-on une carte point ? (oui sauf cas des coordonnées inconnues
     if (!empty($vue->carte)) { ?>
       <div id="container-carte-point">
         <div id="carte-point"></div>
+        <?php include(fichier_vue('_volet_carte.html')); ?>
         <div class="noprint texte-tout-petit"><?=_("Cliquer sur un cluster pour dissocier les points proches.")?></div>
       </div>
     <?php } ?>
@@ -75,9 +73,9 @@
                 if ($key !== key($polygones))
                   $virgule=","; else $virgule="";
                 if ($polygone->site_web) { ?>
-                  <a href="<?=$polygone->site_web?>"><?=$polygone->nom_polygone?></a>
+                  <a href="<?=$polygone->site_web?>"><?=$polygone->nom_affiche?></a>
                 <?php } else { ?>
-                  <?=$polygone->nom_polygone?>
+                  <?=$polygone->nom_affiche?>
                 <?php } ?>
                 <sup>
                   <a href="<?=lien_polygone($polygone)?>"><?=_("carte")?></a>
@@ -140,7 +138,7 @@
         <?php if (isset($vue->polygone_avec_information->site_web)) { ?>
           <a href="<?=$vue->polygone_avec_information->site_web?>">
         <?php } ?>
-        <?=$vue->polygone_avec_information->nom_polygone?>
+        <?=$vue->polygone_avec_information->nom_affiche?>
         <?php if (isset($vue->polygone_avec_information->site_web)) { ?>
           </a>.<br/>
         <?php } ?>

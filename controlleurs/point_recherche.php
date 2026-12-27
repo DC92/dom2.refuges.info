@@ -17,8 +17,10 @@ $conditions->avec_liste_polygones=True;
 // Le formulaire nous envoi les données en GET, mais j'accepte aussi en POST en provenance possible d'un tiers ($_REQUEST combinant GET et POST)
 if (!empty($_REQUEST))
 {
-  $conditions->ids_polygones = $_REQUEST['id_polygone'] ?? '';
-  $conditions->ids_types_point = $_REQUEST['id_point_type'] ?? '';
+  // id_polygone[]=2&id_polygone[]=5 depuis le sélecteur de polygones, id_polygone=2 ou 2,5 reste accepté (liens existants)
+  $conditions->ids_polygones = implode(',', (array) ($_REQUEST['id_polygone'] ?? []));
+  // id_point_type[]=7&id_point_type[]=10 depuis le formulaire, id_point_type=7 ou 7,10 reste accepté (liens existants)
+  $conditions->ids_types_point = implode(',', (array) ($_REQUEST['id_point_type'] ?? []));
   $conditions->nom = $_REQUEST['nom'] ?? '';
   $conditions->description = $_REQUEST['description'] ?? '';
   $conditions->places_minimum = $_REQUEST['places_minimum'] ?? '';
@@ -30,6 +32,7 @@ if (!empty($_REQUEST))
   $conditions->precision_gps = $_REQUEST['precision_gps'] ?? '';
   $conditions->id_moderateur = $_REQUEST['id_moderateur'] ?? '';
   $conditions->ouvert = $_REQUEST['ouvert'] ?? '';
+  $conditions->conditions_utilisation = $_REQUEST['conditions_utilisation'] ?? '';
   $conditions->limite = $_REQUEST['limite'] ?? $config_wri['points_maximum_recherche']; // Par défaut, on compte sur le formulaire pour être raisonnable et passer le paramètre du nombre max, mais si jamais il n'y est pas, voici la limite haute de sécurité
   $conditions->uniquement_points_caches = $_REQUEST['uniquement_points_caches'] ?? False;
 

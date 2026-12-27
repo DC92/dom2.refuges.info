@@ -3,14 +3,17 @@
 /* Initialement dans style.css.php                                  */
 /*==================================================================*/
 
-/* Rend le bandeau fixe en haut de toutes les pages */
-body {
-  display: grid;
-  grid-template-rows: auto auto 1fr;
-}
-
-#scrolable {
-  overflow-y: auto;
+/* Rend le bandeau fixe en haut de toutes les pages.
+   sticky (et non une grille) : la page défile avec la fenêtre et le bandeau reste collé en haut.
+   Les pages plein écran (accueil, /nav : index.css) repassent le body en grille. */
+.menu-haut {
+  position: sticky;
+  top: 0;
+  /* Les controles de cartes leaflet sont z-index 1000, les blocs déroulants 2000 */
+  z-index: 2100;
+  background-color: var(--couleur_fond);
+  /* Sépare le bandeau du contenu qui défile dessous */
+  border-bottom: solid 1px var(--couleur_fond_amplifiee);
 }
 
 /* Styles modifiés par le forum */
@@ -46,6 +49,9 @@ body {
   opacity: 0;
   /* Les controles de cartes leaflet sont z-index 1000 */
   z-index: -2000;
+  /* Le bandeau ayant son propre z-index, le z-index négatif ne passe plus sous la page :
+     sans ça, les blocs fermés (invisibles) capteraient la souris par-dessus le contenu */
+  pointer-events: none;
 }
 
 .menu-bouton button {
@@ -73,6 +79,7 @@ body {
 .menu-hover:not(.menu-liste)>a {
   opacity: 1;
   z-index: 2000;
+  pointer-events: auto;
 }
 
 /* Boutons */

@@ -1,0 +1,134 @@
+/* Sélecteur de polygones multiples, voir vues/_selecteur_polygones.html */
+.selecteur_polygones {
+  position: relative;
+  clear: both;
+  width: 100%;
+  max-width: 40em;
+  margin: 0.4em 0;
+  text-align: left;
+  font-weight: normal;
+}
+
+.selecteur_polygones_boite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.3em;
+  background: var(--couleur_titre);
+  border: 1.5px solid var(--couleur_decoration_titres);
+  border-radius: 7px;
+  cursor: text;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.selecteur_polygones_boite:focus-within {
+  border-color: var(--couleur_lien);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--couleur_lien) 22%, transparent);
+}
+
+.selecteur_polygones_choix {
+  display: contents;
+}
+
+.selecteur_polygones_pilule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.1em 0.3em 0.1em 0.7em;
+  background: var(--couleur_lien);
+  border: 1.5px solid var(--couleur_lien);
+  border-radius: 999px;
+  color: white;
+}
+
+.selecteur_polygones_pilule button {
+  margin: 0;
+  padding: 0 0.35em;
+  min-width: 0;
+  background: none;
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+  color: inherit;
+  font-size: 1.2em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.selecteur_polygones_pilule button:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.selecteur_polygones_boite input[type="text"] {
+  flex: 1 1 12em;
+  width: auto;
+  min-width: 8em;
+  margin: 0;
+  padding: 0.35em;
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  color: inherit;
+}
+
+.selecteur_polygones_liste {
+  position: absolute;
+  z-index: 99;
+  left: 0;
+  right: 0;
+  max-height: 22em; /* 10 lignes */
+  overflow-y: auto;
+  background: var(--couleur_titre);
+  border: 1.5px solid var(--couleur_decoration_titres);
+  border-radius: 7px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* #scrolable s'arrête à la hauteur du contenu et couperait la liste sur une page courte : on lui fait de la place */
+#scrolable:has(.selecteur_polygones_liste:not([hidden])) {
+  padding-bottom: 23em;
+}
+
+.selecteur_polygones_liste[hidden] {
+  display: none;
+}
+
+.selecteur_polygones_option {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding: 0.5em 0.6em;
+  border-bottom: 1px solid color-mix(in srgb, var(--couleur_decoration_titres) 25%, transparent);
+  cursor: pointer;
+}
+
+.selecteur_polygones_option::before {
+  content: "";
+  flex: 0 0 1em;
+  color: var(--couleur_lien);
+  font-weight: bold;
+}
+
+.selecteur_polygones_option[aria-selected="true"]::before {
+  content: "✓";
+}
+
+.selecteur_polygones_option.active {
+  background: color-mix(in srgb, var(--couleur_lien) 18%, transparent);
+}
+
+.selecteur_polygones_option small {
+  margin-left: auto;
+  padding-left: 1em;
+  font-weight: normal;
+  opacity: 0.7;
+  text-align: right;
+}
+
+.selecteur_polygones_message {
+  padding: 0.5em 0.6em;
+  font-style: italic;
+  opacity: 0.7;
+}

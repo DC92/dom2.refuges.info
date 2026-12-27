@@ -146,7 +146,16 @@ function infos_points($conditions)
       return erreur(sprintf(_("Le paramètre donné pour les ids des polygones n'est pas valide, reçu : %s"), $conditions->ids_polygones));
     else
     {
-      $tables_en_plus.=" INNER JOIN polygones ON ( ST_Within(points.geom,polygones.geom) AND polygones.id_polygone IN ($conditions->ids_polygones)   ) ";
+      // Plusieurs polygones = un OU. Ils peuvent se chevaucher (France et Isère) : on ne joint alors que le premier qui contient
+      // le point, sinon le point sortirait une fois par polygone et compterait plusieurs fois dans $conditions->limite
+      if (str_contains((string) $conditions->ids_polygones, ','))
+        $tables_en_plus.=" INNER JOIN LATERAL (
+          SELECT ".$config_wri['champs_table_polygones']." FROM polygones
+          WHERE ST_Within(points.geom,polygones.geom) AND polygones.id_polygone IN ($conditions->ids_polygones)
+          LIMIT 1
+        ) polygones ON true ";
+      else
+        $tables_en_plus.=" INNER JOIN polygones ON ( ST_Within(points.geom,polygones.geom) AND polygones.id_polygone IN ($conditions->ids_polygones)   ) ";
       // 2026-09 sly : si avec_liste_polygones est aussi demandé, la 2ème requête (voir plus bas) remplace de toute
       // façon $tables_en_plus par une jointure sur polygones2 et se sert de $champs_polygones à ce moment-là ;
       // l'alias "polygones" (singulier) n'existe alors plus, ces colonnes ne seraient plus valides en SQL.
@@ -170,6 +179,7 @@ function infos_points($conditions)
   {
     foreach ($proprietes_interessantes_polygones as $propriete)
       $champs_polygones.=",polygones2.$propriete";
+    $champs_polygones.=",".sql_nom_polygone_affiche("polygones2")." AS nom_affiche";
     foreach ($proprietes_interessantes_type_polygones as $propriete)
       $champs_polygones.=",polygone_type.$propriete";
 
@@ -321,7 +331,7 @@ function infos_points($conditions)
     if (in_array($conditions->conditions_utilisation, array('ouverture', 'fermeture', 'cle_a_recuperer', 'detruit')))
       $conditions_sql.="\n\tAND points.conditions_utilisation = '$conditions->conditions_utilisation'";
     else
-      return erreur(sprintf(_("On nous a demandé les points avec '%s' ce qui est inexistant ou signe d'un bug"), $conditions->conditions_utilisation));
+      return erreur(sprintf(_("On nous a demandé les points avec '%s' ce qui est inexistant ou signe d'un bug"), htmlspecialchars($conditions->conditions_utilisation)));
 
   if (!empty($conditions->depuis))
     $conditions_sql.="\n\tAND points.date_modification_fiche > to_timestamp($conditions->depuis)";
@@ -456,7 +466,7 @@ function infos_points($conditions)
       // On enlève les propriétés du polygone (si elle existe), car on les veut dans un sous array
       if (!empty($conditions->avec_liste_polygones))
       {
-        foreach (array_merge($proprietes_interessantes_polygones,$proprietes_interessantes_type_polygones) as $propriete)
+        foreach (array_merge($proprietes_interessantes_polygones,$proprietes_interessantes_type_polygones,['nom_affiche']) as $propriete)
         {
           $polygone->$propriete = $point->$propriete;
           unset($point_final->$propriete);
@@ -588,7 +598,7 @@ function infos_points($conditions)
     {
       // si c'est toujours le même id_point, alors c'est toujours le même point, on ne fait qu'ajouter le polygone à l'array
       $polygone = new stdClass;
-      foreach (array_merge($proprietes_interessantes_polygones,$proprietes_interessantes_type_polygones) as $propriete)
+      foreach (array_merge($proprietes_interessantes_polygones,$proprietes_interessantes_type_polygones,['nom_affiche']) as $propriete)
         $polygone->$propriete = $point->$propriete;
       $point_final->polygones[]=$polygone;
     }
@@ -738,17 +748,20 @@ function infos_point_forum ($point)
 
   if (!est_entier_positif($point->topic_id))
     return erreur(sprintf(_("Le point passé n'a pas d'id valide ou existant sur le forum, reçu : %s"), $point->topic_id ?? ''));
-  $q="SELECT *
-    FROM phpbb3_posts
-    WHERE topic_id = $point->topic_id
-      AND post_visibility = 1
-    ORDER BY post_time DESC";
+  // Multi-langue : traduction du message dans la langue de la page, seulement si elle correspond au texte actuel
+  $q="SELECT p.*,t.texte AS texte_traduit
+    FROM phpbb3_posts p
+    LEFT JOIN traductions t ON t.type_objet='post_forum' AND t.id_objet=p.post_id AND t.cle_objet='' AND t.champ='texte'
+      AND t.langue=".$pdo->quote($config_wri['langue_courante'])." AND t.hash_source=md5(p.post_text)
+    WHERE p.topic_id = $point->topic_id
+      AND p.post_visibility = 1
+    ORDER BY p.post_time DESC";
   $r = $pdo->query($q);
   if (!$r) return erreur(_("Erreur sur la requête SQL"),"$q en erreur");
 
   while ( $res = $r->fetch() )
   {
-    $res->post_text = purge_phpbb_post_text($res->post_text);
+    $res->post_text = purge_phpbb_post_text($res->texte_traduit ?? $res->post_text);
 
     // Limite la longueur du texte
     if (strlen ($res->post_text) > $config_wri['point_posts_lon_max_text'])
@@ -758,7 +771,7 @@ function infos_point_forum ($point)
 
     if (strlen($res->post_text)) { // Elimine le premier post généré automatiquement lors de la création du point
       if (count($result) == $config_wri['point_posts_nb_max_post']) {
-        $res->date_humaine = '. . . voir les autres.';
+        $res->date_humaine = _('. . . voir les autres.');
         $res->post_text = '';
       }
       if (count($result) <= $config_wri['point_posts_nb_max_post']) // Elimine le premier post généré automatiquement lors de la création du point
@@ -1022,7 +1035,7 @@ function choix_icone($point)
     $nom_icone="cabane_white_black";
   
   /* options qui s'ajoutent */
-  if ( $point->id_point_type==$config_wri['id_cabane_non_gardee'] and $point->places==0 )
+  if ( $point->id_point_type==$config_wri['id_cabane_non_gardee'] and isset($point->places) and $point->places==0 ) // places NULL = inconnu, pas zéro
     $nom_icone.="_a48";
 
   if ( ($point->cheminee or $point->poele) and $point->id_point_type==$config_wri['id_cabane_non_gardee'] )

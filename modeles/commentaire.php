@@ -31,6 +31,7 @@ $conditions->avec_commentaires_modele=True -> Très spécifique, pour avoir auss
 $conditions->avec_points_caches=True : Par défaut, False : les commentaires des points cachés ne sont pas retournés
 
 $conditions->ids_polygones -> commentaires ayant eu lieu sur un point appartenant aux polygones d'id fournis
+$conditions->ids_types_point -> commentaires ayant eu lieu sur un point d'un des types d'id fournis
 
 
 Renvoi un tableau contenant des objets commentaires sous cette forme :
@@ -86,6 +87,12 @@ function infos_commentaires ($conditions)
     else
       $conditions_sql.=" AND id_commentaire IN ($conditions->ids_commentaires)";
 
+  if (!empty($conditions->ids_types_point))
+    if (!verif_multiples_entiers($conditions->ids_types_point))
+      return erreur(sprintf(_("Le paramètre donné pour les ids des types de points n'est pas valide, reçu : %s"), $conditions->ids_types_point));
+    else
+      $conditions_sql.=" AND EXISTS (SELECT 1 FROM points points_filtre WHERE points_filtre.id_point=commentaires.id_point AND points_filtre.id_point_type IN ($conditions->ids_types_point))";
+
   if (!empty($conditions->avec_photo))
     $conditions_sql.=" AND photo_existe=1";
 
@@ -114,13 +121,31 @@ function infos_commentaires ($conditions)
   // ca rajoute une fonction, mais ca reduit ici, et ca reduit la bas.
   // Faut reduire la taille des briques. Cette fonctions donne des infos sur les commentaires, pas sur les massifs.
   // FIXME 2024 sly: Ce code est en double dans infos_points() je commence vraiment à me dire que je vais laisser tomber et boucler sur infos_points (en plus, ça ne sert que pour les news et pour la page d'accueil) qui en contiennent en nombre limité. Là ou la recherche ou l'export de point ont vraiment besoin de vitesse car on peut en sortir des tas
-  // FIXME 2025 sly: Mais ouais, mais en ajoutant en 2025 aux nouvelles une conditions sur le polygone auxquel le point dont le commentaire se rapporte, avoir ici cette particularité du massif fait qu'il n'est pas possible de filtrer sur autre chose qu'un massif : exemple, un filtre sur les commentaires de points dans les Alpes (une zone) par ids_polygones=352 ou un département ou un pays ne fonctionne pas !
-  // Pour avoir vu Laravel avec Eloquent, et bien en fait si, il ne faut pas avoir peur des LEFT JOIN à l'infini, SQL c'est fait pour, c'est juste que si on utilisait un moteur de génération de SQL, ça serait plus facile à coder qu'avec des ifs à n'en plus finir.
-  // Bref, en attendant le grand soir, il faut faire sauter cette condition id_polygone_type=".$config_wri['id_massif']; et comme pour les points, remplir un array proprement avec un sous-ensemble des polygones auxquels le points de tel commentaire se rapporte
-
+  // Le massif joint ici ne sert qu'à l'affichage de la localisation. Le filtre par ids_polygones, lui, accepte
+  // n'importe quel type de polygone (massif, pays, département...), voir la condition EXISTS plus bas.
   if (!empty($conditions->avec_infos_point) OR !empty($conditions->avec_commentaires_modele) OR !empty(($conditions->ids_polygones)))
   {
-    $table_en_plus=",point_type,points LEFT JOIN polygones on ST_Within(points.geom,polygones.geom) AND polygones.id_polygone_type=".$config_wri['id_massif'];
+    $jointure_massif="LEFT JOIN polygones on ST_Within(points.geom,polygones.geom) AND polygones.id_polygone_type=".$config_wri['id_massif'];
+    if (!empty($conditions->ids_polygones))
+    {
+      if (!verif_multiples_entiers($conditions->ids_polygones))
+        return erreur(sprintf(_("Le paramètre donné pour les ids de polygones auxquels les points appartiennent dont on veut les commentaires n'est pas valide. Reçu : %s"), $conditions->ids_polygones));
+      // Un seul massif joint (celui demandé en priorité), pour ne pas sortir deux fois le commentaire d'un point à cheval sur deux massifs
+      $jointure_massif="LEFT JOIN LATERAL (
+          SELECT ".$config_wri['champs_table_polygones']." FROM polygones
+          WHERE ST_Within(points.geom,polygones.geom) AND polygones.id_polygone_type=".$config_wri['id_massif']."
+          ORDER BY polygones.id_polygone IN ($conditions->ids_polygones) DESC
+          LIMIT 1
+        ) polygones ON true";
+      $condition_en_plus.="
+            AND points.modele!=1
+            AND EXISTS (
+              SELECT 1 FROM polygones polygones_filtre
+              WHERE polygones_filtre.id_polygone IN ($conditions->ids_polygones)
+              AND ST_Within(points.geom,polygones_filtre.geom)
+            )";
+    }
+    $table_en_plus=",point_type,points $jointure_massif";
 
     $condition_en_plus.="
             AND points.id_point=commentaires.id_point
@@ -137,12 +162,6 @@ function infos_commentaires ($conditions)
     // par défaut, les points cachés ne sont pas retournés, sauf si on précise avec_points_caches=True (par exemple quand un modérateur est authentifié)
     if (empty($conditions->avec_points_caches) or $conditions->avec_points_caches==False )
       $condition_en_plus.=" AND ( points.cache= 'f' ) ";
-
-    if (!empty($conditions->ids_polygones))
-      if (!verif_multiples_entiers($conditions->ids_polygones))
-        return erreur(sprintf(_("Le paramètre donné pour les ids de polygones auxquels les points appartiennent dont on veut les commentaires n'est pas valide. Reçu : %s"), $conditions->ids_polygones));
-      else
-        $condition_en_plus.=" AND polygones.id_polygone IN ($conditions->ids_polygones) ";
   }
 
   $query="SELECT

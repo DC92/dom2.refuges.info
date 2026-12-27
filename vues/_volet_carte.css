@@ -1,0 +1,378 @@
+/* Volet de filtres des cartes (accueil, /nav, fiches des points) */
+
+/* Caché tant que le script ne l'a pas placé dans la carte */
+#volet-carte {
+  display: none;
+}
+
+.leaflet-container #volet-carte {
+  display: block;
+}
+
+/* Volet collé au bord gauche de la carte */
+#volet-carte {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 270px;
+  max-width: calc(100% - 28px);
+  z-index: 1100; /* au-dessus des contrôles Leaflet (1000), qu'il peut recouvrir sur petit écran */
+  cursor: auto;
+  transition: transform 0.25s ease;
+}
+
+#volet-carte.rabattu {
+  transform: translateX(-100%);
+}
+
+#volet-carte.rabattu #contenu-volet {
+  box-shadow: none;
+}
+
+/* La languette reste visible quand le volet est rabattu */
+#rabat-volet {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 24px;
+  height: 64px;
+  margin-top: -32px;
+  padding: 0;
+  border: 2px solid var(--couleur_decoration_titres);
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
+  background-color: var(--couleur_fond);
+  color: var(--couleur_lien);
+  box-shadow: 3px 0 6px rgba(0, 0, 0, 0.3);
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#rabat-volet::before {
+  content: "«";
+}
+
+#volet-carte.rabattu #rabat-volet::before {
+  content: "»";
+}
+
+/* Présentation : un chevron en haut à gauche, le titre n'apparaît qu'une fois réduite */
+#panneau-presentation {
+  position: relative;
+  border-bottom: 1px solid var(--couleur_decoration_titres);
+}
+
+#panneau-presentation>summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 2px 0;
+  font-weight: bold;
+}
+
+#panneau-presentation>summary::-webkit-details-marker {
+  display: none;
+}
+
+#panneau-presentation>summary::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 8px 1px 2px;
+  border: solid var(--couleur_decoration_titres);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg); /* vers la droite : à déplier */
+}
+
+#panneau-presentation[open]>summary {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#panneau-presentation[open]>summary::before {
+  transform: rotate(45deg); /* vers le bas : à réduire */
+}
+
+#panneau-presentation[open]>summary span {
+  display: none;
+}
+
+.corps-presentation {
+  padding: 0 0 4px 16px;
+}
+
+/* Petit écran, volet rabattu : la présentation est posée sur la carte, à côté des contrôles de droite */
+#presentation-flottante {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 999; /* sous les contrôles Leaflet : la liste des fonds de carte la recouvre */
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 68px);
+  max-height: 45%;
+  overflow-y: auto;
+  padding: 6px 8px;
+  border: 2px solid var(--couleur_decoration_titres);
+  border-radius: 10px;
+  background-color: var(--couleur_fond);
+  color: var(--couleur_texte);
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: auto;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+#presentation-flottante:empty {
+  display: none;
+}
+
+#presentation-flottante #panneau-presentation {
+  border-bottom: 0;
+}
+
+#contenu-volet {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  overflow-y: auto;
+  padding: 6px;
+  border-right: 2px solid var(--couleur_decoration_titres);
+  background-color: var(--couleur_fond);
+  color: var(--couleur_texte);
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+#contenu-volet h3 {
+  margin: 0 0 4px;
+}
+
+#contenu-volet select {
+  max-width: 100%;
+}
+
+/* Les cases du sélecteur de couches en pilules, au style de celles du formulaire d'ajout de point */
+.groupe-couches .leaflet-control-layers-overlays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px 0;
+}
+
+.bloc-filtres,
+.titre-groupe,
+#calques:not(:empty) {
+  border-top: 1px solid var(--couleur_decoration_titres);
+  padding-bottom: 4px;
+}
+
+.groupe-couches label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  margin: 0;
+  padding: 0 8px;
+  border: 1.5px solid var(--couleur_decoration_titres);
+  border-radius: 999px;
+  background: var(--couleur_titre);
+  cursor: pointer;
+  user-select: none;
+}
+
+.groupe-couches label:hover {
+  border-color: var(--couleur_lien);
+}
+
+/* L'aspect d'une pilule à case est dessiné derrière l'élément qui suit la case, pour suivre son état
+   sans :has(), que Firefox < 121 (dont l'ESR 115, Windows 7/8) ne connaît pas */
+.groupe-couches label,
+label.pilule {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background: transparent;
+}
+
+.groupe-couches label:hover,
+label.pilule:hover {
+  border-color: transparent;
+}
+
+.groupe-couches input+span::before,
+label.pilule input+span::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1.5px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--couleur_decoration_titres);
+  border-radius: 999px;
+  background: var(--couleur_titre);
+}
+
+.groupe-couches label:hover input+span::before,
+label.pilule:hover input+span::before {
+  border-color: var(--couleur_lien);
+}
+
+.groupe-couches input:checked+span,
+label.pilule input:checked+span {
+  color: white;
+}
+
+.groupe-couches input:checked+span::before,
+label.pilule input:checked+span::before {
+  border-color: var(--couleur_lien);
+  background: var(--couleur_lien);
+}
+
+.groupe-couches input:focus-visible+span::before,
+label.pilule input:focus-visible+span::before {
+  outline: 2px solid var(--couleur_lien);
+  outline-offset: 1px;
+}
+
+/* Services OSM indisponibles en vue large */
+.groupe-couches input:disabled+span {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* La case native est masquée mais reste utilisable au clavier */
+.groupe-couches input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.groupe-couches label>span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.groupe-couches img {
+  width: 18px;
+  height: 18px;
+  margin-left: -5px;
+  padding: 1px;
+  border-radius: 5px; /* un cercle rognerait les icônes */
+  background: transparent; /* suit le fond de la pilule (mode sombre compris) */
+}
+
+/* Les icônes à contour noir (abri naturel, bâtiment à investiguer) disparaîtraient sur une pilule sombre */
+@media (prefers-color-scheme: dark) {
+  .groupe-couches img[src*="_black_"] {
+    background: white;
+  }
+}
+
+.groupe-couches label>span>span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.barre-compteur {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.groupe-pilules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.pilule {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  margin: 0;
+  padding: 0 8px;
+  border: 1.5px solid var(--couleur_decoration_titres);
+  border-radius: 999px;
+  background: var(--couleur_titre);
+  color: var(--couleur_texte);
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pilule:hover {
+  border-color: var(--couleur_lien);
+}
+
+.pilule input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Menus dépliants en bas du volet */
+#liens-export a {
+  margin-left: 6px;
+  font-weight: bold;
+}
+
+#contenu-volet>* {
+  flex-shrink: 0;
+}
+
+#panneau-export {
+  border-top: 1px solid var(--couleur_decoration_titres);
+  padding: 6px 0;
+}
+
+#panneau-export>summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Petit titre au dessus des services tirés d'OpenStreetMap */
+#contenu-volet .titre-groupe {
+  margin: 0;
+  padding: 6px 0 0;
+  font-size: 13px;
+  text-align: left;
+  background: none;
+  border-width: 1px 0 0;
+}
+
+/* Ajout d'un point par clic sur la carte : séparé des services OSM, collé en bas au-dessus de l'export */
+#bloc-ajout-par-clic {
+  margin-top: auto;
+  padding: 8px 0 6px;
+  border-top: 1px solid var(--couleur_decoration_titres);
+}
+
+#ajout-par-clic.actif {
+  font-weight: bold;
+  outline: 2px solid currentColor;
+}
+
+#ajout-par-clic-aide {
+  margin: 0.3em 0;
+  font-size: 0.9em;
+}
+
+.leaflet-container.mode-ajout-clic,
+.leaflet-container.mode-ajout-clic .leaflet-interactive {
+  cursor: crosshair;
+}

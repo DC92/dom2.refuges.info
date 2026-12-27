@@ -1,174 +1,51 @@
-/**********************
- * CARTE ET CONTROLES *
- **********************/
-const map = L.map('carte-accueil');
+<?php include(fichier_vue('_volet_carte.js')); ?>
 
-controlesComuns(map).forEach((control) => control.addTo(map)); // Autres controles
-
-/*******************
- * COUCHES DE FOND *
- *******************/
-const tileLayers = couchesDeFond(<?=json_encode($config_wri['mapKeys'])?>),
-  fondDecarteActif = tileLayers[decodeURI(positionStorageArray[3])] || // Dernière couche affichée
-  Object.values(tileLayers)[0]; // Par défaut, première couche déclarée
-
-fondDecarteActif.addTo(map);
-
-// Sélecteur de couches de fond
-new ControlLayersPermanent(
-  tileLayers, {
-    '<?=_("Itinéraires")?>': coucheItineraires,
-  },
-).addTo(map);
-
-// Enregistre la position et la couche de base courantes
-positionStorageControl(map);
-
-/********************************************
- * POSITION DE LA CARTE ET POLYGONE AFFICHÉ *
- ********************************************/
 const polygoneAAfficher = <?=json_encode($vue->polygone ?? null)?>;
 
-if (polygoneAAfficher) {
-  // Dessine le contour du polygone et centre la carte dessus
-  const polygonLayer = JSON.parse(polygoneAAfficher.geometrie_geojson),
-    massifLayer = L.polygon(
-      flipLonLatRecursive(polygonLayer.coordinates), {
-        fill: false,
-      });
+carte_avec_volet('carte-accueil', {
+  polygone: polygoneAAfficher,
+  placer_vue: (map) => {
+    /* Lien permanent : l'adresse de la page suit la carte (#map=zoom/longitude/latitude) */
+    function position_de_l_adresse() {
+      const trouve = location.hash.match(/map=([0-9.]+)\/(-?[0-9.]+)\/(-?[0-9.]+)/u);
 
-  massifLayer.addTo(map);
-  map.fitBounds(massifLayer.getBounds());
-} else
-  // Place la carte au dernier emplacement visualisé
-  map.setView(
-    [positionStorageArray[1], positionStorageArray[2]],
-    positionStorageArray[0],
-  );
+      return trouve && {zoom: Number(trouve[1]), centre: [Number(trouve[3]), Number(trouve[2])]};
+    }
 
-/************************
- * COUCHES VECTORIELLES *
- ************************/
-// CAS DE LA CARTE D'UNE REGION (/nav/id_zone)
-if (polygoneAAfficher && polygoneAAfficher.id_polygone_type === 11) {
-  new CouchePolygonesWri(
-    'https://<?=$_SERVER["SERVER_NAME"]?>', {
-      'type_polygon': 1, // Les polygones de massifs
-      intersection: polygoneAAfficher.id_polygone, // Les massifs concernés
-      version: <?=$vue->version_features?>,
-    }, { // On affiche les massifs
-      labels: true,
-      clic: true,
-      featureStyle: {
-        fillOpacity: 0.5, // Un peu plus visibles que sur les autres cartes car il n'y a que ça
-      },
-    }).addTo(map);
-}
+    map.on('moveend', () => {
+      const centre = map.getCenter().wrap();
 
-// CARTE NORMALE (/) OU PAGE D'UN MASSIF (/nav/id_de_massif)
-else {
-  // Restaure l'affichage minimum des points du massif
-  if (polygoneAAfficher && polygoneAAfficher.id_polygone_type === 1)
-    sessionStorage.points = defautSelection.points;
-
-  const typesPoints = <?=json_encode($types_points)?>,
-    overlays = {};
-
-  typesPoints.forEach((definitionPoint) => {
-    const titre =
-      '<img src="/images/icones/' + definitionPoint.icone + '.svg"> ' +
-      definitionPoint.nom_traduit;
-
-    // Couche invisible sélectionnable permettant de récupérer l'état de la sélection
-    overlays[titre] = L.circle([0, 0], {
-      stroke: false,
-      storage: ['points', definitionPoint.id], // Mémorisation de la sélection
+      // replaceState : chaque déplacement n'ajoute pas une page à l'historique du navigateur
+      history.replaceState(history.state, '', location.pathname + location.search +
+        '#map=' + Math.round(map.getZoom()) + '/' + centre.lng.toFixed(5) + '/' + centre.lat.toFixed(5));
     });
-  });
+    // Un lien collé dans le même onglet ne recharge pas la page
+    window.addEventListener('hashchange', () => {
+      const position = position_de_l_adresse();
 
-  if (!polygoneAAfficher) {
-    // Couches polygones
-    const definitionCouchesPolygones = {
-      '<?=_("Massifs")?>': 1,
-      '<?=_("Régions")?>': 11,
-    };
+      if (position)
+        map.setView(position.centre, position.zoom);
+    });
 
-    for (const [name, id] of Object.entries(definitionCouchesPolygones))
-      overlays[name] = new CouchePolygonesWri(
-        'https://<?=$_SERVER["SERVER_NAME"]?>', {
-          'type_polygon': id,
-          version: <?=$vue->version_features?>,
-        }, {
-          labels: true,
-          clic: true,
-          storage: ['polygones', id],
-        });
+    const position_initiale = position_de_l_adresse();
 
-    // Couches OSM OverPass
-    const definitionCouchesOverpass = {
-      'OSM <?=_("hôtel")?>': 'hotel:["tourism"~"hotel|guest_house|chalet|hostel|apartment"]',
-      'OSM <?=_("camping")?>': 'camping:["tourism"="camp_site"]',
-      'OSM <?=_("point d\'eau")?>': 'point d\'eau:["natural"="spring"]({{bbox}});nwr["amenity"="drinking_water"]',
-      'OSM <?=_("ravitaillement")?>': 'ravitaillement:["shop"~"supermarket|convenience"]',
-      'OSM <?=_("parking")?>': 'parking:["amenity"="parking"]["access"!="private"]',
-      'OSM <?=_("bus")?>': 'bus:["highway"="bus_stop"]',
-    };
+    if (polygoneAAfficher) {
+      // Dessine le contour du polygone et centre la carte dessus
+      const polygonLayer = JSON.parse(polygoneAAfficher.geometrie_geojson),
+        massifLayer = L.polygon(
+          L.GeoJSON.coordsToLatLngs(polygonLayer.coordinates, 2), {
+            fill: false,
+          });
 
-    for (const [name, definition] of Object.entries(definitionCouchesOverpass))
-      overlays[name] = overPassLayer(definition, {
-        overpassApi: '<?=$config_wri["mapKeys"]["overpass"]??""?>',
-        iconApi: 'https://<?=$_SERVER["SERVER_NAME"]?>/images/icones/',
-        // L'état des couches OverPass n'est pas mémorisé
-      });
-  }
-
-  // Sélecteur de couches overlays
-  addControlOverlays(map, overlays, {
-    serveurAPI: 'https://<?=$_SERVER["SERVER_NAME"]?>',
-    version: <?=$vue->version_features?>,
-    labels: true,
-    clic: true,
-    idPolygoneFiltre: polygoneAAfficher ? polygoneAAfficher.id_polygone : 0,
-
-    // Externalise le sélecteur
-    externalContainer: {
-      containerElId: 'conteneur-selecteur-points',
-      minWindowWidth: 800,
-    },
-  }, );
-}
-
-/*****************
- * LIEN D'EXPORT *
- *****************/
-const exportCarteEl = document.getElementById('export-carte');
-
-// Mise à jour du bouton "exporter" quand la sélection change
-map.on('layeradd moveend', (evt) => {
-  const map = evt.target,
-    bne = map.getBounds()._northEast,
-    bsw = map.getBounds()._southWest,
-    fc = (coord) => Math.floor(coord * 10000) / 10000,
-    cc = (coord) => Math.ceil(coord * 10000) / 10000;
-
-  if (exportCarteEl) {
-    exportCarteEl.children[1].href = '/api/bbox' +
-      '?type_points=' + sessionStorage.points +
-      '&nb_points=all' +
-      (polygoneAAfficher ? '&massif=' + polygoneAAfficher.id_polygone : '') +
-      '&bbox=' + fc(bsw.lng) + ',' + fc(bsw.lat) + ',' + cc(bne.lng) + ',' + cc(bne.lat) +
-      '&format=' + exportCarteEl.firstElementChild.value;
-
-    // Affiche seulement quand il y a quelque chose à exporter
-    exportCarteEl.style.display = sessionStorage.points ? 'block' : 'none';
-  }
+      massifLayer.addTo(map);
+      if (position_initiale)
+        map.setView(position_initiale.centre, position_initiale.zoom);
+      else
+        map.fitBounds(massifLayer.getBounds());
+    } else if (position_initiale)
+      map.setView(position_initiale.centre, position_initiale.zoom);
+    else
+      // Sans position dans l'adresse, vue large de l'Europe (un cran de moins sur petit écran)
+      map.setView([48, 8], window.innerWidth < 800 ? 4 : 5);
+  },
 });
-
-// Réponse au bouton "exporter"
-/* eslint-disable-next-line no-unused-vars */
-function copyExportLink() {
-  if (exportCarteEl)
-    navigator.clipboard.writeText(exportCarteEl.lastChild.href)
-    .then(() => alert('<?=json_encode(_("Lien copié dans le presse-papier"))?> :\n\n' +
-      exportCarteEl.lastChild.href));
-}

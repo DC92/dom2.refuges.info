@@ -15,7 +15,9 @@ function menuAction(evt) {
   if (evt.type == 'mouseover')
     this.classList.add('menu-hover');
   else if (evt.type == 'mouseout' &&
-    evt.relatedTarget) // Pour éviter de sortir quand on survolle le gestionnaire de mot de passe
+    // Pas de relatedTarget = pointeur hors de la page. On ne ferme pas s'il est sur le gestionnaire de mot de passe
+    // (sous le champ), mais si on sort par le haut de la fenêtre (clientY <= 0), ce n'est pas le cas : on ferme
+    (evt.relatedTarget || evt.clientY <= 0))
     this.classList.remove('menu-hover');
 
   // Click de la souris ou touch sur un élement
@@ -95,6 +97,19 @@ function masqueBandeauInfo() {
     a.addEventListener('click', function () { memoriser(a.hreflang); });
   });
 
+  // Le lien « Trad. auto XX » sous un texte traduit mène à la page dans la langue d'origine : on ne mémorise pas ce choix,
+  // mais on évite la bascule vers la langue mémorisée à l'arrivée sur cette page (une seule fois)
+  document.querySelectorAll('.traduction_auto a[hreflang]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { sessionStorage.setItem('langue_origine', '1'); } catch (e) { }
+    });
+  });
+  let sansBascule = false;
+  try {
+    sansBascule = sessionStorage.getItem('langue_origine') === '1';
+    sessionStorage.removeItem('langue_origine');
+  } catch (e) { }
+
   // Page sans <link rel=alternate> (erreur, forum) : rien à proposer, la langue se choisit avec le sélecteur
   if (langues.length < 2)
     return;
@@ -102,7 +117,7 @@ function masqueBandeauInfo() {
   const choix = lireChoix();
 
   // 2. Choix déjà fait pour une langue autre que le français, page en français : on bascule
-  if (choix && choix != 'fr' && choix != languePage && alternates[choix]) {
+  if (!sansBascule && choix && choix != 'fr' && choix != languePage && alternates[choix]) {
     try { sessionStorage.setItem('langue_bascule', languePage); } catch (e) { }
     location.replace(alternates[choix]);
     return;

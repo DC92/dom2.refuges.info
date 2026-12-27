@@ -219,12 +219,6 @@ form#form_point .booleen label {
   padding-left: 5px;
 }
 
-form#form_export label {
-  clear: none;
-  float: left;
-  width: 16em;
-}
-
 #form_export fieldset fieldset:hover {
   /* deco sur le fieldset actif, pour bien le differencier des autres */
   border: thin dotted var(--couleur_texte);
@@ -246,23 +240,6 @@ fieldset fieldset {
   /* moins de déco pour les fieldset imbriques */
   float: left;
   border: thin solid transparent;
-}
-
-form .champs_null_masque>input {
-  /* couleur de la case "champ null" et masquee par defo */
-  outline: red solid 2px;
-  float: left;
-  display: none;
-}
-
-form .champs_null_masque>input:checked+* input {
-  /* desactive les input qui suivent */
-  visibility: hidden;
-}
-
-form .champs_null_masque>label {
-  /* permet a la case de s'intercaler au bon endroit */
-  clear: none;
 }
 
 .input_en_ligne {
@@ -337,18 +314,6 @@ a:hover {
   }
 }
 
-#export-carte {
-  /* Par défaut */
-  display: none;
-}
-
-#export-carte a {
-  border: solid var(--couleur_lien);
-  padding: 0 3px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
 /* Overpass popups */
 .leaflet-popup-content {
   margin: 3px;
@@ -418,21 +383,10 @@ a.lien_bouton:active {
 }
 
 .traduction_auto {
-  /* mention « traduit automatiquement » + original masqué, sous un texte traduit */
+  /* mention « traduit automatiquement » sous un texte traduit */
   font-size: 0.7em;
   text-align: right;
   margin: 0.2em 0.5em 0.3em 0.5em;
-}
-
-.traduction_auto summary {
-  cursor: pointer;
-}
-
-.traduction_auto_original {
-  text-align: left;
-  border-top: thin dashed var(--couleur_texte);
-  margin-top: 0.3em;
-  padding-top: 0.3em;
 }
 
 .commentaire_metainfo {
@@ -525,52 +479,8 @@ a img {
   color: black;
 }
 
-/* Carte de l'accueil */
-#carte-accueil {
-  margin-top: 5px;
-  max-height: 90vh;
-  /* Evite d'avoir une carte recouvrant l'écran et empêchant de récupérer le scrool */
-  aspect-ratio: 4/3;
-  /* La carte prendra le meilleur des précédents */
-}
-
 .texte-tout-petit {
   text-align: center;
-}
-
-/* Mobile vertical */
-@media (max-aspect-ratio: 2/3) {
-  .carte {
-    width: 100%;
-  }
-}
-
-/* Mobile horizontal */
-@media (min-aspect-ratio: 3/2) {
-  .carte {
-    height: 100%;
-  }
-}
-
-/* Sélecteur externe au delà d'une certaine largeur de fenêtre */
-#conteneur-selecteur-points {
-  /* Réservation de l'espace pendant le chargment de la page */
-  min-width: 188px;
-}
-
-@media screen and (max-width: 799.99px) {
-  #conteneur-selecteur-points {
-    display: none;
-  }
-}
-
-#conteneur-selecteur-points {
-  float: left;
-  margin: 5px;
-}
-
-#conteneur-selecteur-points label {
-  display: block;
 }
 
 /* Carte NAV présentation mobile verticale */
@@ -791,50 +701,3 @@ a img {
   border-bottom: 1px dotted;
 }
 
-.autocomplete {
-  /* the container must be positioned relative */
-  position: relative;
-  display: inline-block;
-}
-
-.autocomplete-items {
-  position: absolute;
-  border: 1px solid #d4d4d4;
-  border-bottom: none;
-  border-top: none;
-  z-index: 99;
-  /* position the autocomplete items to be the same width as the container */
-  top: 100%;
-  left: 0;
-  right: 0;
-}
-
-.autocomplete-items div {
-  padding: 10px;
-  cursor: pointer;
-  background-color: #fff;
-  border-bottom: 1px solid #d4d4d4;
-}
-
-@media (prefers-color-scheme: dark) {
-  .autocomplete-items div {
-    background-color: #333;
-  }
-}
-
-.autocomplete-items div:hover {
-  /* when hovering an item */
-  background-color: #e9e9e9;
-}
-
-@media (prefers-color-scheme: dark) {
-  .autocomplete-items div:hover {
-    background-color: #194459;
-  }
-}
-
-.autocomplete-active {
-  /* when navigating through the items using the arrow keys */
-  background-color: DodgerBlue !important;
-  color: #ffffff;
-}
