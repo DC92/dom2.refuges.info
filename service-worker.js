@@ -6,8 +6,10 @@
  * - hors réseau, la dernière version en cache est servie.
  *
  * Sont mises en cache :
- * - les pages publiques du site (dont la page d'accueil /) et leurs ressources
- *   (CSS, JS, images, réponses de l'API de lecture) ;
+ * - les ressources statiques (CSS, JS, images) et la page d'accueil, préchargées
+ *   à l'installation, puis les ressources /vues, /leaflet, /images ;
+ * - les pages publiques consultées (dont l'accueil dans toutes les langues)
+ *   et les réponses de l'API de lecture, avec un nombre limité d'entrées ;
  * - les tuiles des fonds de carte déjà consultées, pour retrouver la carte
  *   hors réseau dans les zones où l'on est déjà allé.
  *
@@ -17,14 +19,17 @@
  * https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps/Guides/Caching
  *************************************************/
 
-const VERSION = 'v2';
-const CACHE_APPLI = 'refuges.info-app-' + VERSION;
+const VERSION = 'v3';
+const CACHE_APPLI = 'refuges.info-appli-' + VERSION;
+const CACHE_PAGES = 'refuges.info-pages-' + VERSION;
 const CACHE_TUILES = 'refuges.info-tuiles-' + VERSION;
-const MAX_TUILES = 400; // nombre de tuiles conservées (les plus anciennes sont évincées)
+const MAX_APPLI = 150;  // ressources statiques
+const MAX_PAGES = 60;   // pages et réponses API
+const MAX_TUILES = 400; // tuiles et images tierces
 
 // Précharge la page d'accueil et les ressources (CSS, JS, images) qu'elle utilise
 async function precherAccueil(cache) {
-  const aMettre = ['/manifest.json', '/images/icones/favicon.svg'];
+  const aMettre = ['/manifest.json', '/images/icones/icone-pwa-192.png', '/images/icones/favicon.svg'];
 
   try {
     const reponse = await fetch('/', { cache: 'no-cache' });
@@ -70,38 +75,42 @@ self.addEventListener('activate', (evt) => {
     caches.keys()
     .then((noms) => Promise.all(
       noms
-      .filter((nom) => nom.startsWith('refuges.info') && nom !== CACHE_APPLI && nom !== CACHE_TUILES)
+      .filter((nom) => nom.startsWith('refuges.info') &&
+        nom !== CACHE_APPLI && nom !== CACHE_PAGES && nom !== CACHE_TUILES)
       .map((nom) => caches.delete(nom))
     ))
     .then(() => self.clients.claim())
   );
 });
 
-// Est-ce une URL du site dont la consultation hors réseau est utile ?
-function archivable(url) {
-  const chemin = new URL(url).pathname;
+// Retourne le cache dans lequel stocker une URL du site, ou null si non archivable
+function nomCacheDu(chemin) {
   const langues = '(?:(?:en|it|es|de)/)?';
 
   if (chemin === '/manifest.json' || chemin === '/service-worker.js')
-    return true;
+    return CACHE_APPLI;
 
-  // Ressources statiques et API de lecture
-  if (/^\/(?:vues|leaflet|images)\//.test(chemin) || /^\/api\//.test(chemin))
-    return true;
+  // Ressources statiques
+  if (/^\/(?:vues|leaflet|images)\//.test(chemin))
+    return CACHE_APPLI;
+
+  // API de lecture
+  if (/^\/api\//.test(chemin))
+    return CACHE_PAGES;
 
   // Accueil, dans toutes les langues
   if (new RegExp('^/' + langues + '$').test(chemin))
-    return true;
+    return CACHE_PAGES;
 
   // Pages publiques
   if (new RegExp('^/' + langues + '(?:nouvelles|nav|wiki|point/|point_recherche|point_formulaire_recherche|formulaire_exportations|formulaire_rss_et_nouvelles)/?').test(chemin))
-    return true;
+    return CACHE_PAGES;
 
   // Forum en lecture seule
   if (/^\/forum\/(?:$|index\.php|viewforum\.php|viewtopic\.php)/.test(chemin))
-    return true;
+    return CACHE_PAGES;
 
-  return false;
+  return null;
 }
 
 // Réponse hors réseau toute simple pour une page non mise en cache
@@ -118,73 +127,68 @@ function pageHorsReseau() {
   );
 }
 
-// Mise en cache d'une réponse au fil de l'eau (sans attendre pour répondre à la page)
-function mettreEnCache(request, reponse, nomCache) {
+// Mise en cache d'une réponse au fil de l'eau, avec éviction des entrées les plus anciennes
+async function mettreEnCache(request, reponse, nomCache, maximum) {
   const clone = reponse.clone();
 
-  return caches.open(nomCache)
-    .then((cache) => cache.put(request, clone))
-    .catch((erreur) => console.error('Mise en cache de ' + request.url + ' : ' + erreur));
+  try {
+    const cache = await caches.open(nomCache);
+    // Supprimer puis réinsérer pour que l'entrée devienne la plus récente
+    await cache.delete(request);
+    await cache.put(request, clone);
+
+    const cles = await cache.keys();
+    for (let i = 0; i < cles.length - maximum; i++)
+      await cache.delete(cles[i]);
+  } catch (erreur) {
+    console.error('Mise en cache de ' + request.url + ' : ' + erreur);
+  }
 }
 
-// Réseau puis cache pour les pages, ressources et API du site
-async function reseauPuisCache(evt) {
-  const request = evt.request;
-
-  try {
-    const reponse = await fetch(request);
-
-    if (reponse && reponse.ok && request.method === 'GET')
-      evt.waitUntil(mettreEnCache(request, reponse, CACHE_APPLI));
-
-    if (reponse && reponse.status < 500)
-      return reponse;
-  } catch (erreur) {
-    // Pas de réseau : on passe au cache ci-dessous
-  }
-
+// Recherche d'une réponse en cache, avec un repli pour la page d'accueil
+async function reponseCachee(request) {
   let cachee = await caches.match(request);
   if (cachee)
     return cachee;
 
-  // Une page avec des paramètres ou un fragment peut correspondre au cache sans ces paramètres
-  if (request.mode === 'navigate') {
-    cachee = await caches.match(request, { ignoreSearch: true });
-    if (cachee)
-      return cachee;
+  const chemin = new URL(request.url).pathname;
 
-    // Même chemin sans tenir compte de la requête ni du fragment (ex. /#map=... ou /?langue=en)
-    const chemin = new URL(request.url).pathname;
-    const cacheAppli = await caches.open(CACHE_APPLI);
-    const cles = await cacheAppli.keys();
-    const cle = cles.find((r) => new URL(r.url).pathname === chemin);
-    if (cle) {
-      cachee = await cacheAppli.match(cle);
+  if (request.mode === 'navigate') {
+    // L'accueil peut être appelé avec des paramètres (ex. /?langue=en)
+    if (/^\/(?:(?:en|it|es|de)\/?)?$/.test(chemin)) {
+      cachee = await caches.match(request, { ignoreSearch: true });
       if (cachee)
         return cachee;
     }
-
-    // Dernier recours : la page d'accueil mise en cache
-    if (chemin === '/') {
-      const cleAccueil = cles.find((r) => new URL(r.url).pathname === '/');
-      if (cleAccueil) {
-        cachee = await cacheAppli.match(cleAccueil);
-        if (cachee)
-          return cachee;
-      }
-    }
-
     return pageHorsReseau();
   }
 
   // Requête API sans réponse en cache
-  if (new URL(request.url).pathname.startsWith('/api/'))
+  if (chemin.startsWith('/api/'))
     return new Response(JSON.stringify({ erreur: 'hors connexion' }), {
       status: 503,
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
     });
 
   return Response.error();
+}
+
+// Réseau puis cache pour les pages, ressources et API du site
+function reseauPuisCache(evt) {
+  const request = evt.request;
+  const nomCache = nomCacheDu(new URL(request.url).pathname);
+
+  evt.respondWith(
+    fetch(request)
+    .then((reponse) => {
+      if (reponse && reponse.ok && nomCache) {
+        const maximum = nomCache === CACHE_APPLI ? MAX_APPLI : MAX_PAGES;
+        evt.waitUntil(mettreEnCache(request, reponse, nomCache, maximum));
+      }
+      return reponse && reponse.status < 500 ? reponse : reponseCachee(request);
+    })
+    .catch(() => reponseCachee(request))
+  );
 }
 
 // Réseau puis cache pour les tuiles des fonds de carte (requêtes tierces en mode opaque)
@@ -197,18 +201,7 @@ async function tuileReseauPuisCache(evt) {
     if (reponse && (reponse.ok || reponse.type === 'opaque')) {
       // La copie doit être faite avant que la réponse ne soit renvoyée à la page
       const copie = reponse.clone();
-      const travail = caches.open(CACHE_TUILES)
-        .then(async (cache) => {
-          await cache.put(request, copie);
-
-          // Évince les tuiles les plus anciennes au-delà de MAX_TUILES
-          const cles = await cache.keys();
-          for (let i = 0; i < cles.length - MAX_TUILES; i++)
-            await cache.delete(cles[i]);
-        })
-        .catch((erreur) => console.error('Mise en cache de la tuile ' + request.url + ' : ' + erreur));
-
-      evt.waitUntil(travail);
+      evt.waitUntil(mettreEnCache(request, copie, CACHE_TUILES, MAX_TUILES));
     }
 
     return reponse;
@@ -230,9 +223,13 @@ self.addEventListener('fetch', (evt) => {
     return;
 
   if (url.origin === self.location.origin) {
-    if (!archivable(request.url))
+    if (!nomCacheDu(url.pathname)) {
+      // Pages non archivables : on tente le réseau, avec un repli hors réseau pour les navigations
+      if (request.mode === 'navigate')
+        evt.respondWith(fetch(request).catch(() => pageHorsReseau()));
       return;
-    evt.respondWith(reseauPuisCache(evt));
+    }
+    reseauPuisCache(evt);
     return;
   }
 

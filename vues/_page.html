@@ -46,14 +46,18 @@ add_lib('bandeau.css');
     <?php } ?>
     <meta http-equiv="Content-Type" content="text/html;charset=<?=$config_wri['encodage_des_contenu_web']?>">
 
-    <?php if(file_exists($config_wri['racine_projet']."/manifest.json")) {  ?>
+    <?php if (file_exists($config_wri['racine_projet']."/manifest.json")) { ?>
       <link rel="manifest" href="/manifest.json">
+      <link rel="apple-touch-icon" href="/images/icones/icone-pwa-192.png">
+      <meta name="theme-color" content="brown">
       <script>
         // Application web progressive : permet de consulter les pages déjà visitées hors réseau
         if ('serviceWorker' in navigator)
-          navigator.serviceWorker.register('/service-worker.js')
-            .then(() => console.info('Service worker enregistré'))
-            .catch((erreur) => console.error('Enregistrement du service worker : ' + erreur));
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/service-worker.js')
+              .then(() => console.info('Service worker enregistré'))
+              .catch((erreur) => console.error('Enregistrement du service worker : ' + erreur));
+          });
       </script>
     <?php } ?>
 
