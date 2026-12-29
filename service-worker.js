@@ -14,12 +14,15 @@
  *   hors réseau dans les zones où l'on est déjà allé.
  *
  * Ne sont jamais mises en cache les requêtes POST, les pages d'administration,
- * d'identification ou de modification du site.
+ * d'identification ou de modification du site, ni les pages de recherche,
+ * formulaires et exports (/point_recherche, /point_formulaire_recherche,
+ * /formulaire_exportations, /formulaire_rss_et_nouvelles) : hors réseau, elles
+ * renvoient la page « hors réseau ».
  *
  * https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps/Guides/Caching
  *************************************************/
 
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE_APPLI = 'refuges.info-appli-' + VERSION;
 const CACHE_PAGES = 'refuges.info-pages-' + VERSION;
 const CACHE_TUILES = 'refuges.info-tuiles-' + VERSION;
@@ -102,8 +105,8 @@ function nomCacheDu(chemin) {
   if (new RegExp('^/' + langues + '$').test(chemin))
     return CACHE_PAGES;
 
-  // Pages publiques
-  if (new RegExp('^/' + langues + '(?:nouvelles|nav|wiki|point/|point_recherche|point_formulaire_recherche|formulaire_exportations|formulaire_rss_et_nouvelles)/?').test(chemin))
+  // Pages publiques (recherches, formulaires et exports exclus : résultats trop variables)
+  if (new RegExp('^/' + langues + '(?:nouvelles|nav|wiki|point/)/?').test(chemin))
     return CACHE_PAGES;
 
   // Forum en lecture seule
