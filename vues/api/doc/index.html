@@ -50,6 +50,7 @@
                 <li><a href="#/api/commentaires"><span class="methode">GET</span> <span class="url">/api/commentaires</span></a> &mdash; <span class="description">Export des commentaires d'un point</span></li>
                 <li><a href="#/api/contributions"><span class="methode">GET</span> <span class="url">/api/contributions</span></a> &mdash; <span class="description">Export de la liste des dernières contributions</span></li>
                 <li><a href="#/api/polygones"><span class="methode">GET</span> <span class="url">/api/polygones</span></a> &mdash; <span class="description">Export des polygones de la base (massifs, parcs...)</span></li>
+                <li><a href="#/api/tiles"><span class="methode">GET</span> <span class="url">/api/tiles/tilejson.json</span> <span class="url">/api/tiles/{z}/{x}/{y}.pbf</span></a> &mdash; <span class="description">Tuiles vectorielles des points (TMS, MVT)</span></li>
             </ul>
         </section>
 
@@ -350,6 +351,43 @@
             <p>
                 Voici un exemple de requête :
                 <a class="url" href="../polygones?format=gml">api/polygones?format=gml</a>
+            </p>
+        </section>
+
+        <section>
+            <h1 id="/api/tiles">Tuiles vectorielles des points (MVT / .pbf)</h1>
+            <p>
+                Le flux <a href="#/api/tiles"><span class="methode">GET</span>
+                <span class="url">/api/tiles/{z}/{x}/{y}.pbf</span></a>
+                retourne les points de la base sous forme de <b>tuiles vectorielles</b> (Mapbox Vector Tile, extension <span class="url">.pbf</span>),
+                directement exploitables par MapLibre GL JS ou Leaflet (avec le plugin Leaflet.VectorGrid).
+                Le schéma est <b>TMS</b> : <span class="url">y</span> est compté depuis le sud, de <span class="url">0</span> à <span class="url">2^z - 1</span>.
+                Les niveaux de zoom vont de <span class="url">0</span> à <span class="url">18</span>, l'emprise est la planète entière en Web Mercator
+                et l'extent des géométries est de <span class="url">4096</span>.
+            </p>
+            <p>
+                Le descripteur <a class="url" href="../tiles/tilejson.json">/api/tiles/tilejson.json</a>
+                fournit les métadonnées TileJSON (schéma, zoom, attribution, couche et champs).
+            </p>
+            <p>
+                Une seule couche <span class="url">points</span> contient des géométries <b>Point</b> avec les propriétés suivantes
+                (jeu « icone », identiques aux calculs de <span class="url">/api/bbox?format=geojson&amp;detail=icone</span>) :
+            </p>
+            <table>
+                <tr><th>Propriété</th><th>Description</th></tr>
+                <tr><td>id</td><td>Identifiant du point (également l'identifiant de l'entité MVT)</td></tr>
+                <tr><td>nom</td><td>Nom du point</td></tr>
+                <tr><td>icone</td><td>Nom de l'icône calculée par <span class="url">choix_icone()</span> (état, équipements, etc.)</td></tr>
+                <tr><td>type</td><td>Nom du type de point</td></tr>
+                <tr><td>type_id</td><td>Identifiant numérique du type de point</td></tr>
+                <tr><td>alt</td><td>Altitude en mètres (absent si inconnue)</td></tr>
+            </table>
+            <p>
+                Les points cachés et aux coordonnées volontairement fausses sont exclus, comme pour les autres exports publics.
+                Le paramètre <span class="url">cache</span> permet de régler la durée du cache HTTP (3600 secondes par défaut).
+            </p>
+            <p>
+                Exemple : <a class="url" href="../tiles/10/525/375.pbf">/api/tiles/10/525/375.pbf</a>
             </p>
         </section>
 
