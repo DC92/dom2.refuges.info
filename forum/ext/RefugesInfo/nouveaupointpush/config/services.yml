@@ -4,6 +4,7 @@ services:
         arguments:
             - '@dbal.conn'
             - '@notification_manager'
+            - '@request'
         tags:
             - { name: event.listener }
 
@@ -13,5 +14,16 @@ services:
         parent: notification.type.base
         calls:
             - [set_push_subscriptions_table, ['%tables.phpbb.wpn.push_subscriptions%']]
+            - [set_request, ['@request']]
+        tags:
+            - { name: notification.type }
+
+    refugesinfo.notification.type.nouveau_commentaire:
+        class: RefugesInfo\nouveaupointpush\notification\nouveau_commentaire
+        shared: false
+        parent: notification.type.base
+        calls:
+            - [set_push_subscriptions_table, ['%tables.phpbb.wpn.push_subscriptions%']]
+            - [set_request, ['@request']]
         tags:
             - { name: notification.type }

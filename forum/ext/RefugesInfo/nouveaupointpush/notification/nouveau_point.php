@@ -19,9 +19,17 @@ class nouveau_point extends base
     /** @var string|null Table des abonnements push de WPN */
     protected $push_subscriptions_table;
 
+    /** @var \phpbb\request\request_interface|null */
+    protected $request;
+
     public function set_push_subscriptions_table($table)
     {
         $this->push_subscriptions_table = $table;
+    }
+
+    public function set_request(\phpbb\request\request_interface $request = null)
+    {
+        $this->request = $request;
     }
 
     public function get_type()
@@ -184,7 +192,12 @@ class nouveau_point extends base
             return $m[1];
         }
 
-        $host = isset($_SERVER['HTTP_HOST']) ? (string) $_SERVER['HTTP_HOST'] : '';
+        global $config_wri;
+        $host = (string) ($config_wri['nom_hote'] ?? '');
+        if ($host === '' && $this->request !== null)
+        {
+            $host = (string) $this->request->server('HTTP_HOST', '');
+        }
         $host = preg_replace('/[^a-zA-Z0-9.:-]/', '', $host);
         if ($host === '')
         {
