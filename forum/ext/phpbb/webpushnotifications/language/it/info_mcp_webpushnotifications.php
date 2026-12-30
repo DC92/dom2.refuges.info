@@ -6,6 +6,8 @@
  * @copyright (c) 2026, phpBB Limited <https://www.phpbb.com>
  * @license GNU General Public License, version 2 (GPL-2.0)
  *
+ * Italian translation by Etabeta 05/12/2026
+ *
  */
 
 if (!defined('IN_PHPBB'))
@@ -19,5 +21,5 @@ if (empty($lang) || !is_array($lang))
 }
 
 $lang = array_merge($lang, [
-	'LOG_WEBPUSH_SUBSCRIPTION_REMOVED' => '<strong>Удалена подписка на браузерные push—уведомления:</strong><br>» %s',
+	'LOG_WEBPUSH_SUBSCRIPTION_REMOVED' => '<strong>Iscrizione Web Push rimossa:</strong><br>» %s',
 ]);

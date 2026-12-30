@@ -3,8 +3,10 @@
  *
  * phpBB Browser Push Notifications. An extension for the phpBB Forum Software package.
  *
- * @copyright (c) 2023, phpBB Limited <https://www.phpbb.com>
+ * @copyright (c) 2026, phpBB Limited <https://www.phpbb.com>
  * @license GNU General Public License, version 2 (GPL-2.0)
+ *
+ * Italian translation by Etabeta 05/12/2026
  *
  */
 
@@ -38,8 +40,9 @@ if (empty($lang) || !is_array($lang))
 //
 
 $lang = array_merge($lang, [
-	'PHPBB_VERSION_MAX_ERROR'	=> 'Данное расширение не может быть установлено на конференции. Вы используете версию phpBB 4, которая уже содержит соответствующие функции.',
-	'PHPBB_VERSION_MIN_ERROR'	=> 'Необходима версия phpBB ' . \phpbb\webpushnotifications\ext::PHPBB_MIN_VERSION . ' или выше.',
-	'PHP_VERSION_ERROR'			=> 'Необходима версия PHP ' . \phpbb\webpushnotifications\ext::PHP_MIN_VERSION . ' или выше.',
-	'PHP_EXT_MISSING'			=> 'На этом сервере должно быть установлено расширение «%s» для PHP.',
+	'PWA_INSTALL_BUTTON'		=> 'Installa l\'app',
+	'PWA_INSTALL_DISMISS'		=> 'Chiudi',
+	'PWA_INSTALL_SUBTITLE'		=> 'Aggiungi alla schermata Home',
+	'PWA_INSTALL_SUBTITLE_IOS'	=> 'Tocca Condividi e poi “Aggiungi alla schermata Home” per installare questa app.',
+	'WEBPUSH_INVALID_ENDPOINT'	=> 'L\'endpoint per le notifiche push non proviene da un servizio di notifica push riconosciuto.',
 ]);

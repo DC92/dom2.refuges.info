@@ -3,8 +3,10 @@
  *
  * phpBB Browser Push Notifications. An extension for the phpBB Forum Software package.
  *
- * @copyright (c) 2026, phpBB Limited <https://www.phpbb.com>
+ * @copyright (c) 2023, phpBB Limited <https://www.phpbb.com>
  * @license GNU General Public License, version 2 (GPL-2.0)
+ *
+ * Italian translation by Etabeta 05/12/2026
  *
  */
 
@@ -38,9 +40,8 @@ if (empty($lang) || !is_array($lang))
 //
 
 $lang = array_merge($lang, [
-	'PWA_INSTALL_BUTTON'		=> 'Установить приложение',
-	'PWA_INSTALL_DISMISS'		=> 'Закрыть',
-	'PWA_INSTALL_SUBTITLE'		=> 'Добавить на главный экран',
-	'PWA_INSTALL_SUBTITLE_IOS'	=> 'Нажмите «Поделиться», а затем «На экран „Домой“», чтобы установить это приложение.',
-	'WEBPUSH_INVALID_ENDPOINT'	=> 'Конечная точка push-уведомления не принадлежит известному сервису push-уведомлений.',
+	'PHPBB_VERSION_MAX_ERROR'	=> 'Questa estensione non può essere installata sulla tua board. Stai utilizzando phpBB 4, che contiene già le funzionalità di questa estensione.',
+	'PHPBB_VERSION_MIN_ERROR'	=> 'phpBB ' . \phpbb\webpushnotifications\ext::PHPBB_MIN_VERSION . ' o più recente è richiesto.',
+	'PHP_VERSION_ERROR'			=> 'PHP ' . \phpbb\webpushnotifications\ext::PHP_MIN_VERSION . ' o più recente è richiesto.',
+	'PHP_EXT_MISSING'			=> 'L\'estensione “%s” per PHP deve essere installata su questo server.',
 ]);
