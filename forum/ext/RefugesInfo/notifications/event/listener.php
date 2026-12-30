@@ -6,10 +6,10 @@
  * - à la création d'un commentaire sur un point public ('refugesinfo.ajout_commentaire').
  */
 
-namespace RefugesInfo\nouveaupointpush\event;
+namespace RefugesInfo\notifications\event;
 
-use RefugesInfo\nouveaupointpush\notification\nouveau_point;
-use RefugesInfo\nouveaupointpush\notification\nouveau_commentaire;
+use RefugesInfo\notifications\notification\nouveau_point;
+use RefugesInfo\notifications\notification\nouveau_commentaire;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class listener implements EventSubscriberInterface
@@ -89,7 +89,7 @@ class listener implements EventSubscriberInterface
         catch (\Throwable $e)
         {
             // Une erreur d'envoi push ne doit JAMAIS faire échouer la création d'un point
-            error_log('[RefugesInfo/nouveaupointpush] ' . $e->getMessage());
+            error_log('[RefugesInfo/notifications] ' . $e->getMessage());
         }
     }
 
@@ -155,7 +155,7 @@ class listener implements EventSubscriberInterface
         catch (\Throwable $e)
         {
             // Une erreur d'envoi push ne doit JAMAIS faire échouer l'ajout d'un commentaire
-            error_log('[RefugesInfo/nouveaupointpush] ' . $e->getMessage());
+            error_log('[RefugesInfo/notifications] ' . $e->getMessage());
         }
     }
 

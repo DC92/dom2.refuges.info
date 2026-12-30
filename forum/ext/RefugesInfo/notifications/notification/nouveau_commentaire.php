@@ -4,7 +4,7 @@
  * Envoyé exclusivement par la méthode Web Push de phpBB Browser Push Notifications.
  */
 
-namespace RefugesInfo\nouveaupointpush\notification;
+namespace RefugesInfo\notifications\notification;
 
 class nouveau_commentaire extends nouveau_point
 {
@@ -57,7 +57,7 @@ class nouveau_commentaire extends nouveau_point
         $this->load_lang();
         if (!$this->language->is_set('REFUGESINFO_NOUVEAU_COMMENTAIRE_REFERENCE'))
         {
-            $this->language->add_lang('nouveau_point', 'RefugesInfo/nouveaupointpush');
+            $this->language->add_lang('nouveau_point', 'RefugesInfo/notifications');
         }
 
         $extrait = trim((string) ($this->get_data('extrait') ?? ''));
