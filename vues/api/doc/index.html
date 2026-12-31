@@ -395,8 +395,55 @@
                 et l'extent des géométries est de <span class="url">4096</span>.
             </p>
             <p>
+                Paramètres de <span class="url">/api/tms/{z}/{x}/{y}.pbf</span> :
+            </p>
+            <table>
+                <tr><th>Paramètre</th><th>Description</th><th>Valeur par défaut</th><th>Exemples</th></tr>
+                <tr>
+                    <td>z</td>
+                    <td><span class="req">Requis</span> Niveau de zoom, de <span class="url">0</span> à <span class="url">18</span> (dans le chemin de la tuile).</td>
+                    <td>Aucune</td>
+                    <td><span class="url">5</span>, <span class="url">10</span></td>
+                </tr>
+                <tr>
+                    <td>x</td>
+                    <td><span class="req">Requis</span> Colonne de la tuile, de <span class="url">0</span> à <span class="url">2^z - 1</span> (dans le chemin).</td>
+                    <td>Aucune</td>
+                    <td><span class="url">529</span></td>
+                </tr>
+                <tr>
+                    <td>y</td>
+                    <td><span class="req">Requis</span> Ligne de la tuile en schéma <b>TMS</b> (depuis le sud), de <span class="url">0</span> à <span class="url">2^z - 1</span>, suivie de l'extension <span class="url">.pbf</span> (dans le chemin).</td>
+                    <td>Aucune</td>
+                    <td><span class="url">657.pbf</span></td>
+                </tr>
+                <tr>
+                    <td>cluster_rayon</td>
+                    <td><span class="opt">Optionnel</span> Rayon de regroupement en clusters, en unités de la tuile (extent <span class="url">4096</span>), de <span class="url">0</span> à <span class="url">256</span> ; <span class="url">0</span> désactive la clusterisation. Taille constante à l'écran, distance terrain réduite en zoomant.</td>
+                    <td><span class="url">240</span></td>
+                    <td><span class="url">0</span>, <span class="url">48</span>, <span class="url">96</span></td>
+                </tr>
+                <tr>
+                    <td>cluster_min</td>
+                    <td><span class="opt">Optionnel</span> Nombre minimal de points dans un périmètre pour former un cluster, de <span class="url">2</span> à <span class="url">50</span>.</td>
+                    <td><span class="url">2</span></td>
+                    <td><span class="url">3</span>, <span class="url">10</span></td>
+                </tr>
+                <tr>
+                    <td>cache</td>
+                    <td><span class="opt">Optionnel</span> Durée du cache HTTP en secondes ; accepté aussi sur <span class="url">/api/tms/tilejson.json</span>.</td>
+                    <td><span class="url">3600</span></td>
+                    <td><span class="url">0</span>, <span class="url">86400</span></td>
+                </tr>
+            </table>
+            <p>
                 Le descripteur <a class="url" href="../tms/tilejson.json">/api/tms/tilejson.json</a>
-                fournit les métadonnées TileJSON (schéma, zoom, attribution, couche et champs).
+                fournit les métadonnées TileJSON (schéma, zoom, attribution, couche et champs) ainsi que
+                le bloc <span class="url">style</span> : <span class="url">glyphs</span>,
+                <span class="url">icones</span> (modèle <span class="url">/images/icones/{icone}.svg</span>, taille 24 px)
+                et les couches MapLibre GL (<span class="url">points</span>, <span class="url">points-nom</span>,
+                <span class="url">clusters</span>, <span class="url">clusters-nombre</span>) utilisant le
+                source <span class="url">refuges</span> et la source-layer <span class="url">points</span>.
             </p>
             <p>
                 Une seule couche <span class="url">points</span> contient des géométries <b>Point</b> avec les propriétés suivantes
@@ -420,20 +467,17 @@
                 <span class="url">icone="cluster_nN"</span>, <span class="url">type="cluster"</span> et
                 <span class="url">type_id=0</span>. Le périmètre est un rayon exprimé en unités de la tuile
                 (extent 4096), donc constants en taille d'écran : sa taille en mètres diminue avec le zoom,
-                si bien que les clusters se dissolvent naturellement en zoomant. Deux paramètres optionnels
-                permettent de le régler : <span class="url">cluster_rayon</span> (rayon, défaut 240, maximum 256,
-                0 pour désactiver la clusterisation) et <span class="url">cluster_min</span> (nombre minimal de points
-                dans le périmètre pour former un cluster, défaut 2). Les requêtes sont faites avec une marge égale
+                si bien que les clusters se dissolvent naturellement en zoomant. Les requêtes sont faites avec une marge égale
                 au rayon afin que les groupes à cheval sur une couture de tuile restent cohérents.
             </p>
             <p>
                 Les points cachés et aux coordonnées volontairement fausses sont exclus, comme pour les autres exports publics.
-                Le paramètre <span class="url">cache</span> permet de régler la durée du cache HTTP (3600 secondes par défaut).
             </p>
             <p>
                 Exemples : <a class="url" href="../tms/4/8/11.pbf">/api/tms/4/8/11.pbf</a>,
                 <a class="url" href="../tms/10/529/657.pbf">/api/tms/10/529/657.pbf</a>,
-                <a class="url" href="../tms/10/529/657.pbf?cluster_rayon=0">/api/tms/10/529/657.pbf?cluster_rayon=0</a> (sans clusters).
+                <a class="url" href="../tms/10/529/657.pbf?cluster_rayon=0">/api/tms/10/529/657.pbf?cluster_rayon=0</a> (sans clusters),
+                <a class="url" href="../tms/10/529/657.pbf?cluster_rayon=96&amp;cluster_min=3">/api/tms/10/529/657.pbf?cluster_rayon=96&amp;cluster_min=3</a>.
             </p>
         </section>
 

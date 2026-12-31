@@ -2,7 +2,7 @@
 /********************************************
  * Flux de tuiles vectorielles (MVT / .pbf) des points de la base
  *
- *   /api/tms/tilejson.json       descripteur TileJSON
+ *   /api/tms/tilejson.json       descripteur TileJSON (métadonnées + style des points et clusters)
  *   /api/tms/{z}/{x}/{y}.pbf     tuile vectorielle, schéma TMS (y depuis le sud)
  *
  * Géométries : points (type MVT POINT), extent 4096, projection Web Mercator.
@@ -16,7 +16,7 @@
  * soit l'échelle ; il se traduit en distance terrain d'autant plus petite que le zoom
  * est élevé, si bien que les clusters se dissolvent naturellement en zoomant.
  * Paramètres optionnels :
- *   cluster_rayon  rayon en unités MVT (défaut 48, 0 pour désactiver, max 256)
+ *   cluster_rayon  rayon en unités MVT (défaut 240, 0 pour désactiver, max 256)
  *   cluster_min    nombre minimal de points dans le périmètre pour former un cluster (défaut 2)
  ********************************************/
 
@@ -26,6 +26,8 @@ include_once("entetes_http.php");
 const TUILLES_EXTENT = 4096;
 const TUILLES_ZOOM_MAX = 18;
 const TUILLES_COUCHE = 'points';
+const TUILLES_SOURCE = 'refuges';
+const TUILLES_ICONE_TAILLE = 24;
 const TUILLES_LAT_MAX = 85.0511287798066;
 const TUILLES_CLUSTER_RAYON = 240;
 const TUILLES_CLUSTER_MIN = 2;
@@ -177,12 +179,18 @@ if (($segments[2] ?? '') === 'tilejson.json' && ($segments[3] ?? '') === '')
   header('Content-Type: application/json; charset=UTF-8');
   headers_cors_par_default();
   headers_cache_api(3600);
+  $est_cluster = ['==', ['get', 'cluster'], true];
+  $est_point = ['!=', ['get', 'cluster'], true];
+  $source = TUILLES_SOURCE;
+  $couche = TUILLES_COUCHE;
+
   echo json_encode([
     'tilejson' => '2.2.0',
     'name' => 'Refuges.info — points',
     'description' => 'Refuges, cabanes, abris et points d\'eau de Refuges.info sous forme de tuiles vectorielles, avec regroupement en clusters aux faibles zooms.',
-    'version' => '1.1.0',
+    'version' => '1.2.0',
     'scheme' => 'tms',
+    'tiles' => [$schema.'://'.$config_wri['nom_hote'].'/api/tms/{z}/{x}/{y}.pbf'],
     'tms' => [$schema.'://'.$config_wri['nom_hote'].'/api/tms/{z}/{x}/{y}.pbf'],
     'minzoom' => 0,
     'maxzoom' => TUILLES_ZOOM_MAX,
@@ -204,6 +212,65 @@ if (($segments[2] ?? '') === 'tilejson.json' && ($segments[3] ?? '') === '')
         'point_count' => 'Nombre de points regroupés dans le cluster',
       ],
     ]],
+    // Style MapLibre GL : icônes des points et rendu des clusters
+    // (les couches utilisent le source id « refuges » et la source-layer « points »)
+    'style' => [
+      'glyphs' => 'https://fonts.openmaptiles.org/{fontstack}/{range}.pbf',
+      'icones' => [
+        'url' => $schema.'://'.$config_wri['nom_hote'].'/images/icones/{icone}.svg',
+        'taille' => TUILLES_ICONE_TAILLE,
+      ],
+      'layers' => [
+        [
+          'id' => 'points', 'type' => 'symbol', 'source' => $source, 'source-layer' => $couche,
+          'filter' => $est_point,
+          'layout' => [
+            'icon-image' => ['get', 'icone'],
+            'icon-size' => 1,
+            'icon-allow-overlap' => true,
+          ],
+        ],
+        [
+          'id' => 'points-nom', 'type' => 'symbol', 'source' => $source, 'source-layer' => $couche,
+          'filter' => $est_point, 'minzoom' => 12,
+          'layout' => [
+            'text-field' => ['get', 'nom'],
+            'text-font' => ['Open Sans Regular'],
+            'text-size' => 11,
+            'text-offset' => [0, 1.2],
+            'text-anchor' => 'top',
+            'text-allow-overlap' => false,
+          ],
+          'paint' => [
+            'text-color' => '#222',
+            'text-halo-color' => '#fff',
+            'text-halo-width' => 1.5,
+          ],
+        ],
+        [
+          'id' => 'clusters', 'type' => 'circle', 'source' => $source, 'source-layer' => $couche,
+          'filter' => $est_cluster,
+          'paint' => [
+            'circle-radius' => ['interpolate', ['linear'], ['get', 'point_count'], 2, 11, 10, 16, 50, 22, 150, 30],
+            'circle-color' => '#1e40af',
+            'circle-opacity' => 0.9,
+            'circle-stroke-color' => '#fff',
+            'circle-stroke-width' => 2,
+          ],
+        ],
+        [
+          'id' => 'clusters-nombre', 'type' => 'symbol', 'source' => $source, 'source-layer' => $couche,
+          'filter' => $est_cluster,
+          'layout' => [
+            'text-field' => ['get', 'point_count'],
+            'text-font' => ['Open Sans Regular'],
+            'text-size' => ['interpolate', ['linear'], ['get', 'point_count'], 2, 11, 50, 14],
+            'text-allow-overlap' => true,
+          ],
+          'paint' => ['text-color' => '#fff'],
+        ],
+      ],
+    ],
   ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
   exit(0);
 }
@@ -226,7 +293,7 @@ $nb = 1 << $z;
 if ($z > TUILLES_ZOOM_MAX || $x >= $nb || $y >= $nb)
   tuiles_erreur(404, 'Tuile inexistante');
 
-// Paramètres de clusterisation (défauts : rayon 48 unités MVT, minimum 2 points)
+// Paramètres de clusterisation (défauts : rayon 240 unités MVT, minimum 2 points)
 $rayon = isset($_GET['cluster_rayon']) && is_numeric($_GET['cluster_rayon'])
   ? max(0, min(TUILLES_CLUSTER_RAYON_MAX, (int)$_GET['cluster_rayon']))
   : TUILLES_CLUSTER_RAYON;
