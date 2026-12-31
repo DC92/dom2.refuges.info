@@ -38,19 +38,48 @@
         <section id="sommaire">
             <h1>Sommaire de l'API</h1>
             <ul>
-                <li>
-                  <a href="#/api/point">
-                    <span class="methode">GET</span>
-                    <span class="url">/api/bbox</span>
-                    <span class="url">/api/massif</span>
-                    <span class="url">/api/point</span>
-                  </a>
-                  &mdash; <span class="description">Export de points</span>
-                </li>
-                <li><a href="#/api/commentaires"><span class="methode">GET</span> <span class="url">/api/commentaires</span></a> &mdash; <span class="description">Export des commentaires d'un point</span></li>
-                <li><a href="#/api/contributions"><span class="methode">GET</span> <span class="url">/api/contributions</span></a> &mdash; <span class="description">Export de la liste des dernières contributions</span></li>
-                <li><a href="#/api/polygones"><span class="methode">GET</span> <span class="url">/api/polygones</span></a> &mdash; <span class="description">Export des polygones de la base (massifs, parcs...)</span></li>
-                <li><a href="#/api/tiles"><span class="methode">GET</span> <span class="url">/api/tiles/tilejson.json</span> <span class="url">/api/tiles/{z}/{x}/{y}.pbf</span></a> &mdash; <span class="description">Tuiles vectorielles des points (TMS, MVT)</span></li>
+              <li>
+                <a href="#/api/point">
+                  <span class="methode">GET</span>
+                  <span class="url">/api/bbox</span>
+                  <span class="url">/api/massif</span>
+                  <span class="url">/api/point</span>
+                </a>
+                &mdash; <span class="description">Export de points</span>
+              </li>
+              <li>
+                <a href="#/api/commentaires">
+                  <span class="methode">GET</span> <span class="url">/api/commentaires</span>
+                </a> &mdash;
+                <span class="description">Export des commentaires d'un point</span>
+              </li>
+              <li>
+                <a href="#/api/contributions">
+                  <span class="methode">GET</span>
+                  <span class="url">/api/contributions</span>
+                </a> &mdash;
+                <span class="description">
+                  Export de la liste des dernières contributions
+                </span>
+              </li>
+              <li>
+                <a href="#/api/polygones">
+                  <span class="methode">GET</span>
+                  <span class="url">/api/polygones</span>
+                </a> &mdash;
+                <span class="description">
+                  Export des polygones de la base (massifs, parcs...)
+                </span>
+              </li>
+              <li>
+                <a href="#/api/tiles">
+                  <span class="methode">GET</span>
+                  <span class="url">/api/tiles</span>
+                </a> &mdash;
+                <span class="description">
+                  Tuiles vectorielles des points (TMS, MVT)
+                </span>
+              </li>
             </ul>
         </section>
 
@@ -387,7 +416,7 @@
                 Le paramètre <span class="url">cache</span> permet de régler la durée du cache HTTP (3600 secondes par défaut).
             </p>
             <p>
-                Exemple : <a class="url" href="../tiles/10/525/375.pbf">/api/tiles/10/525/375.pbf</a>
+                Exemple : <a class="url" href="../tiles/4/8/11.pbf">/api/tiles/4/8/11.pbf</a>
             </p>
         </section>
 
