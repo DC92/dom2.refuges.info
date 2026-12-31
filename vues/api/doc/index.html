@@ -72,9 +72,9 @@
                 </span>
               </li>
               <li>
-                <a href="#/api/tiles">
+                <a href="#/api/tms">
                   <span class="methode">GET</span>
-                  <span class="url">/api/tiles</span>
+                  <span class="url">/api/tms</span>
                 </a> &mdash;
                 <span class="description">
                   Tuiles vectorielles des points (TMS, MVT)
@@ -384,10 +384,10 @@
         </section>
 
         <section>
-            <h1 id="/api/tiles">Tuiles vectorielles des points (MVT / .pbf)</h1>
+            <h1 id="/api/tms">Tuiles vectorielles des points (MVT / .pbf)</h1>
             <p>
-                Le flux <a href="#/api/tiles"><span class="methode">GET</span>
-                <span class="url">/api/tiles/{z}/{x}/{y}.pbf</span></a>
+                Le flux <a href="#/api/tms"><span class="methode">GET</span>
+                <span class="url">/api/tms/{z}/{x}/{y}.pbf</span></a>
                 retourne les points de la base sous forme de <b>tuiles vectorielles</b> (Mapbox Vector Tile, extension <span class="url">.pbf</span>),
                 directement exploitables par MapLibre GL JS ou Leaflet (avec le plugin Leaflet.VectorGrid).
                 Le schéma est <b>TMS</b> : <span class="url">y</span> est compté depuis le sud, de <span class="url">0</span> à <span class="url">2^z - 1</span>.
@@ -395,7 +395,7 @@
                 et l'extent des géométries est de <span class="url">4096</span>.
             </p>
             <p>
-                Le descripteur <a class="url" href="../tiles/tilejson.json">/api/tiles/tilejson.json</a>
+                Le descripteur <a class="url" href="../tms/tilejson.json">/api/tms/tilejson.json</a>
                 fournit les métadonnées TileJSON (schéma, zoom, attribution, couche et champs).
             </p>
             <p>
@@ -416,7 +416,7 @@
                 Le paramètre <span class="url">cache</span> permet de régler la durée du cache HTTP (3600 secondes par défaut).
             </p>
             <p>
-                Exemple : <a class="url" href="../tiles/4/8/11.pbf">/api/tiles/4/8/11.pbf</a>
+                Exemple : <a class="url" href="../tms/4/8/11.pbf">/api/tms/4/8/11.pbf</a>
             </p>
         </section>
 

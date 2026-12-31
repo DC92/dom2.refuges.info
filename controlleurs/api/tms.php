@@ -2,8 +2,8 @@
 /********************************************
  * Flux de tuiles vectorielles (MVT / .pbf) des points de la base
  *
- *   /api/tiles/tilejson.json       descripteur TileJSON
- *   /api/tiles/{z}/{x}/{y}.pbf     tuile vectorielle, schéma TMS (y depuis le sud)
+ *   /api/tms/tilejson.json       descripteur TileJSON
+ *   /api/tms/{z}/{x}/{y}.pbf     tuile vectorielle, schéma TMS (y depuis le sud)
  *
  * Géométries : points (type MVT POINT), extent 4096, projection Web Mercator.
  * Propriétés : jeu « icone » (id, nom, icone, type, type_id, alt), calculées
@@ -110,7 +110,7 @@ if (($segments[2] ?? '') === 'tilejson.json' && ($segments[3] ?? '') === '')
     'description' => 'Refuges, cabanes, abris et points d\'eau de Refuges.info sous forme de tuiles vectorielles.',
     'version' => '1.0.0',
     'scheme' => 'tms',
-    'tiles' => [$schema.'://'.$config_wri['nom_hote'].'/api/tiles/{z}/{x}/{y}.pbf'],
+    'tms' => [$schema.'://'.$config_wri['nom_hote'].'/api/tms/{z}/{x}/{y}.pbf'],
     'minzoom' => 0,
     'maxzoom' => TUILLES_ZOOM_MAX,
     'bounds' => [-180, -TUILLES_LAT_MAX, 180, TUILLES_LAT_MAX],
@@ -139,7 +139,7 @@ $z = $segments[2] ?? '';
 $x = $segments[3] ?? '';
 $y = $segments[4] ?? '';
 if (!ctype_digit($z) || !ctype_digit($x) || !preg_match('/^(\d+)\.pbf$/', $y, $m) || ($segments[5] ?? '') !== '')
-  tuiles_erreur(400, 'URL de tuile invalide : /api/tiles/{z}/{x}/{y}.pbf');
+  tuiles_erreur(400, 'URL de tuile invalide : /api/tms/{z}/{x}/{y}.pbf');
 
 $z = (int)$z;
 $x = (int)$x;

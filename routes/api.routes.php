@@ -41,8 +41,8 @@ switch ($cible) {
   case 'polygones':
     include($config_wri['chemin_controlleurs'].'api/polygones.php');
     break;
-  case 'tiles':
-    include($config_wri['chemin_controlleurs'].'api/tiles.php');
+  case 'tms':
+    include($config_wri['chemin_controlleurs'].'api/tms.php');
     break;
   case 'doc':
     // Des fichiers html ou css simples, pas besoin d'un controler pour faire "include"
