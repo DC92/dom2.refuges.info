@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Test couche MVT — Refuges.info</title>
+  <title>Test couche MVT clusterisée — Refuges.info</title>
   <link rel="icon" href="data:,">
   <link href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" rel="stylesheet">
   <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
@@ -11,7 +11,7 @@
     html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
     #map { position: absolute; inset: 0; }
     #panneau {
-      position: absolute; top: 10px; left: 10px; z-index: 10; width: 320px; max-width: calc(100vw - 20px);
+      position: absolute; top: 10px; left: 10px; z-index: 10; width: 340px; max-width: calc(100vw - 20px);
       background: #fff; border: 1px solid #888; border-radius: 8px; padding: 12px;
       box-shadow: 0 2px 8px #0003; font-size: 13px; line-height: 1.4;
     }
@@ -19,7 +19,6 @@
     #panneau code { background: #f2f2f2; padding: 1px 3px; border-radius: 3px; word-break: break-all; }
     #panneau button { margin: 6px 6px 0 0; padding: 4px 8px; cursor: pointer; }
     #panneau p { margin: 6px 0; }
-    #statut { font-weight: bold; }
     .legende { display: grid; grid-template-columns: 14px 1fr; gap: 3px 6px; align-items: center; margin-top: 8px; }
     .pastille { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #fff; box-shadow: 0 0 2px #0008; }
     .maplibregl-popup-content { font-size: 13px; }
@@ -30,14 +29,13 @@
 <div id="map"></div>
 
 <div id="panneau">
-  <h1>Test tuiles vectorielles Refuges.info</h1>
-  <p>Tuile demandée :<br><code>https://dom2.refuges.info/api/tiles/5/16/20.pbf</code></p>
+  <h1>Test tuiles vectorielles clusterisées Refuges.info</h1>
+  <p>Tuile de départ : <code>5/16/20</code></p>
   <p id="coords"></p>
-  <p id="statut">Chargement…</p>
   <p>
     <button type="button" id="btn-tuile">Centrer sur 5/16/20</button>
-    <button type="button" id="btn-alpes">Voir les Alpes (avec points)</button>
-    <button type="button" id="btn-fetch">Tester l'URL exacte</button>
+    <button type="button" id="btn-alpes">Voir les Alpes</button>
+    <button type="button" id="btn-cluster">Clusters : activés</button>
   </p>
   <p id="compteurs"></p>
   <div class="legende" id="legende"></div>
@@ -45,8 +43,7 @@
 
 <script>
 const TUILE = { z: 5, x: 16, y: 20 };
-const URL_TUILE = 'https://dom2.refuges.info/api/tiles/5/16/20.pbf';
-const URL_MODELE = 'https://dom2.refuges.info/api/tiles/{z}/{x}/{y}.pbf';
+const URL_MODELE = 'https://dom2.refuges.info/api/tms/{z}/{x}/{y}.pbf';
 
 // Limites géographiques d'une tuile TMS
 function limitesTuileTms(z, x, y) {
@@ -65,37 +62,20 @@ const emprise = [
   [anneau[0][0], anneau[0][1]],
   [anneau[2][0], anneau[2][1]]
 ];
-const contourTuile = {
-  type: 'Feature',
-  properties: { label: URL_TUILE },
-  geometry: { type: 'Polygon', coordinates: [[...anneau, anneau[0]]] }
-};
 
-const couleursTypes = {
-  7:  ['#2e7d32', 'Cabane non gardée'],
-  9:  ['#1565c0', "Gîte d'étape"],
-  10: ['#c62828', 'Refuge gardé'],
-  23: ['#00838f', "Point d'eau"],
-  29: ['#6d4c41', 'Abri naturel'],
-  3:  ['#ef6c00', 'Passage délicat'],
-  28: ['#8e24aa', 'Bâtiment à investiguer']
-};
-const couleur = ['match', ['get', 'type_id'],
-  7, couleursTypes[7][0], 9, couleursTypes[9][0], 10, couleursTypes[10][0],
-  23, couleursTypes[23][0], 29, couleursTypes[29][0], 3, couleursTypes[3][0],
-  28, couleursTypes[28][0], '#555555'
-];
+const EST_CLUSTER = ['==', ['get', 'cluster'], true];
+const EST_POINT = ['!=', ['get', 'cluster'], true];
 
 document.getElementById('coords').innerHTML =
-  'Équivalent XYZ : <code>10/525/' + (2 ** TUILE.z - 1 - TUILE.y) + '</code><br>' +
+  'Équivalent XYZ : <code>' + TUILE.z + '/' + TUILE.x + '/' + (2 ** TUILE.z - 1 - TUILE.y) + '</code><br>' +
   'Emprise : ' + emprise[0].map(v => v.toFixed(3)).join(', ') + ' → ' + emprise[1].map(v => v.toFixed(3)).join(', ');
 
-document.getElementById('legende').innerHTML = Object.entries(couleursTypes)
-  .map(([, [c, nom]]) => '<span class="pastille" style="background:' + c + '"></span><span>' + nom + '</span>')
-  .join('') + '<span class="pastille" style="background:#ff5722"></span><span>Tuile exacte 5/16/20</span>';
+document.getElementById('legende').innerHTML =
+  '<span class="pastille" style="background:#1e40af;width:16px;height:16px"></span><span>Cluster (nombre de points)</span>' +
+  '<img src="/images/icones/cabane_feu_eau.svg" width="24" height="24" alt=""><span>Icône du point (24 × 24 px)</span>';
 
 if (typeof maplibregl === 'undefined') {
-  document.getElementById('statut').textContent = 'Impossible de charger MapLibre GL JS (CDN).';
+  document.getElementById('compteurs').textContent = 'Impossible de charger MapLibre GL JS (CDN).';
   throw new Error('MapLibre non chargé');
 }
 
@@ -110,7 +90,7 @@ const map = new maplibregl.Map({
         tileSize: 256,
         attribution: '© OpenStreetMap contributors'
       },
-      // Couche vectorielle complète (schéma TMS, voir /api/tiles/tilejson.json)
+      // Couche vectorielle complète (schéma TMS, avec clusterisation côté serveur)
       refuges: {
         type: 'vector',
         tiles: [URL_MODELE],
@@ -118,47 +98,49 @@ const map = new maplibregl.Map({
         minzoom: 0,
         maxzoom: 18,
         attribution: '© Refuges.info (CC BY-SA 2.0)'
-      },
-      // La tuile exacte demandée, chargée directement
-      tuile_demande: {
-        type: 'vector',
-        tiles: [URL_TUILE],
-        scheme: 'tms',
-        minzoom: 10,
-        maxzoom: 10
-      },
-      contour: { type: 'geojson', data: contourTuile }
+      }
     },
     layers: [
       { id: 'osm', type: 'raster', source: 'osm' },
       {
-        id: 'contour-tuile', type: 'line', source: 'contour',
-        paint: { 'line-color': '#ff5722', 'line-width': 3, 'line-dasharray': [2, 1] }
-      },
-      {
-        id: 'points-tuile-exacte', type: 'circle', source: 'tuile_demande', 'source-layer': 'points',
-        paint: { 'circle-radius': 10, 'circle-color': 'rgba(255,87,34,0.25)', 'circle-stroke-color': '#ff5722', 'circle-stroke-width': 2 }
-      },
-      {
-        id: 'points', type: 'circle', source: 'refuges', 'source-layer': 'points',
-        paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 3, 12, 6, 16, 8],
-          'circle-color': couleur,
-          'circle-stroke-color': '#fff',
-          'circle-stroke-width': 1.5
+        id: 'points', type: 'symbol', source: 'refuges', 'source-layer': 'points', filter: EST_POINT,
+        layout: {
+          'icon-image': ['get', 'icone'],
+          'icon-size': 1,
+          'icon-allow-overlap': true
         }
       },
       {
         id: 'points-nom', type: 'symbol', source: 'refuges', 'source-layer': 'points',
-        minzoom: 11,
+        filter: EST_POINT, minzoom: 12,
         layout: {
           'text-field': ['get', 'nom'],
           'text-size': 11,
-          'text-offset': [0, 1],
+          'text-offset': [0, 1.2],
           'text-anchor': 'top',
           'text-allow-overlap': false
         },
         paint: { 'text-color': '#222', 'text-halo-color': '#fff', 'text-halo-width': 1.5 }
+      },
+      {
+        id: 'clusters', type: 'circle', source: 'refuges', 'source-layer': 'points', filter: EST_CLUSTER,
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['get', 'point_count'], 2, 11, 10, 16, 50, 22, 150, 30],
+          'circle-color': '#1e40af',
+          'circle-opacity': 0.9,
+          'circle-stroke-color': '#fff',
+          'circle-stroke-width': 2
+        }
+      },
+      {
+        id: 'clusters-nombre', type: 'symbol', source: 'refuges', 'source-layer': 'points',
+        filter: EST_CLUSTER,
+        layout: {
+          'text-field': ['get', 'point_count'],
+          'text-size': ['interpolate', ['linear'], ['get', 'point_count'], 2, 11, 50, 14],
+          'text-allow-overlap': true
+        },
+        paint: { 'text-color': '#fff' }
       }
     ]
   },
@@ -169,49 +151,93 @@ const map = new maplibregl.Map({
 map.addControl(new maplibregl.NavigationControl());
 map.addControl(new maplibregl.ScaleControl());
 
+// Charge à la demande les SVG /images/icones/<icone>.svg (24 x 24 px) pour la couche symbol
+const iconesEnCours = new Set();
+const iconesChargees = new Set();
+
+// Image générique 24 x 24 affichée le temps que le SVG réel soit chargé
+const iconeAttente = new Image();
+iconeAttente.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">' +
+  '<path d="M2 10 L12 2 L22 10 Z" fill="#a04030"/>' +
+  '<rect x="4" y="9" width="16" height="11" fill="#d8c8a8"/>' +
+  '</svg>'
+);
+
+function chargerIcone(nom) {
+  if (!nom || iconesChargees.has(nom) || iconesEnCours.has(nom)) return;
+  iconesEnCours.add(nom);
+  const img = new Image();
+  img.onload = () => {
+    iconesEnCours.delete(nom);
+    iconesChargees.add(nom);
+    if (map.hasImage(nom)) map.updateImage(nom, img);
+    else map.addImage(nom, img, { pixelRatio: 1 });
+    map.triggerRepaint();
+  };
+  img.onerror = () => { iconesEnCours.delete(nom); };
+  img.src = '/images/icones/' + encodeURIComponent(nom) + '.svg';
+}
+
+function chargerIcones() {
+  const features = map.querySourceFeatures('refuges', { sourceLayer: 'points' });
+  for (const f of features) {
+    if (!f.properties.cluster && f.properties.icone)
+      chargerIcone(String(f.properties.icone));
+  }
+}
+
+map.on('styleimagemissing', (e) => {
+  const nom = e.id;
+  if (!nom || !/^[a-z0-9_]+$/i.test(nom)) return;
+  if (!map.hasImage(nom) && iconeAttente.complete && iconeAttente.naturalWidth)
+    map.addImage(nom, iconeAttente, { pixelRatio: 1 });
+  chargerIcone(nom);
+});
+map.on('sourcedata', (e) => { if (e.sourceId === 'refuges') chargerIcones(); });
+
 const popup = new maplibregl.Popup({ closeButton: true });
-for (const couche of ['points', 'points-tuile-exacte']) {
-  map.on('click', couche, (e) => {
-    const p = e.features[0].properties;
-    popup.setLngLat(e.lngLat).setHTML(
-      '<b>' + (p.nom || '(sans nom)') + '</b><br>' +
-      (p.type || '') + (p.alt !== undefined ? ' · ' + p.alt + ' m' : '') + '<br>' +
-      '<small>id=' + p.id + ' · icône=' + p.icone + '</small>'
-    ).addTo(map);
-  });
+map.on('click', 'clusters', (e) => {
+  const n = e.features[0].properties.point_count;
+  popup.setLngLat(e.lngLat)
+    .setHTML('<b>' + n + ' points regroupés</b><br><small>Clic pour zoomer et les séparer</small>')
+    .addTo(map);
+  map.easeTo({ center: e.lngLat, zoom: map.getZoom() + 2, duration: 700 });
+});
+map.on('click', 'points', (e) => {
+  const p = e.features[0].properties;
+  popup.setLngLat(e.lngLat).setHTML(
+    '<b>' + (p.nom || '(sans nom)') + '</b><br>' +
+    (p.type || '') + (p.alt !== undefined ? ' · ' + p.alt + ' m' : '') + '<br>' +
+    '<small>id=' + p.id + ' · icône=' + p.icone + '</small>'
+  ).addTo(map);
+});
+for (const couche of ['points', 'clusters']) {
   map.on('mouseenter', couche, () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', couche, () => { map.getCanvas().style.cursor = ''; });
 }
 
+let clustersActifs = true;
 function majCompteurs() {
-  const tous = map.querySourceFeatures('refuges', { sourceLayer: 'points' });
-  const exacte = map.querySourceFeatures('tuile_demande', { sourceLayer: 'points' });
+  const fs = map.querySourceFeatures('refuges', { sourceLayer: 'points' });
+  const cl = fs.filter(f => f.properties.cluster);
+  const pts = fs.filter(f => !f.properties.cluster);
   document.getElementById('compteurs').textContent =
-    'Points chargés dans la vue : ' + tous.length + ' · dans la tuile 5/16/20 : ' + exacte.length;
+    'Dans la vue : ' + cl.length + ' cluster(s) (' +
+    cl.reduce((s, f) => s + (f.properties.point_count || 0), 0) + ' points) + ' +
+    pts.length + ' point(s) isolé(s)';
 }
-map.on('idle', majCompteurs);
+map.on('idle', () => { majCompteurs(); chargerIcones(); });
 
 document.getElementById('btn-tuile').onclick = () =>
   map.fitBounds(emprise, { padding: 60, duration: 600 });
 document.getElementById('btn-alpes').onclick = () =>
   map.easeTo({ center: [6.2, 45.5], zoom: 11, duration: 800 });
-document.getElementById('btn-fetch').onclick = async () => {
-  const statut = document.getElementById('statut');
-  statut.textContent = 'Requête de ' + URL_TUILE + '…';
-  try {
-    const r = await fetch(URL_TUILE);
-    const b = await r.arrayBuffer();
-    statut.textContent = 'HTTP ' + r.status + ' · ' + b.byteLength + ' octets · ' +
-      (b.byteLength <= 20 ? 'tuile vide (hors zone de données)' : 'tuile contenant des points');
-  } catch (e) {
-    statut.textContent = 'Erreur fetch : ' + e.message;
-  }
+document.getElementById('btn-cluster').onclick = (e) => {
+  clustersActifs = !clustersActifs;
+  map.getSource('refuges').setTiles([clustersActifs ? URL_MODELE : URL_MODELE + '?cluster_rayon=0']);
+  e.target.textContent = 'Clusters : ' + (clustersActifs ? 'activés' : 'désactivés');
 };
-
-fetch(URL_TUILE).then(r => r.arrayBuffer()).then(b => {
-  document.getElementById('statut').textContent = 'HTTP ' + b.byteLength + ' octets pour cette tuile : ' +
-    (b.byteLength <= 20 ? 'vide (océan Indien, aucun point Refuges.info)' : 'contient des points');
-}).catch(() => {});
 </script>
 </body>
 </html>

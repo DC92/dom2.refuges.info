@@ -408,15 +408,32 @@
                 <tr><td>nom</td><td>Nom du point</td></tr>
                 <tr><td>icone</td><td>Nom de l'icône calculée par <span class="url">choix_icone()</span> (état, équipements, etc.)</td></tr>
                 <tr><td>type</td><td>Nom du type de point</td></tr>
-                <tr><td>type_id</td><td>Identifiant numérique du type de point</td></tr>
+                <tr><td>type_id</td><td>Identifiant numérique du type de point (0 pour un cluster)</td></tr>
                 <tr><td>alt</td><td>Altitude en mètres (absent si inconnue)</td></tr>
+                <tr><td>cluster</td><td>Booléen : vrai lorsque le feature regroupe plusieurs points</td></tr>
+                <tr><td>point_count</td><td>Nombre de points regroupés dans le cluster (absent pour un point isolé)</td></tr>
             </table>
+            <p>
+                <b>Regroupement en clusters.</b> Les points trop serrés dans un même périmètre sont remplacés par un seul
+                feature <span class="url">Point</span> situé au centre du groupe, avec <span class="url">cluster=true</span>,
+                <span class="url">point_count=N</span>, <span class="url">nom="N points"</span>,
+                <span class="url">icone="cluster_nN"</span>, <span class="url">type="cluster"</span> et
+                <span class="url">type_id=0</span>. Le périmètre est un rayon exprimé en unités de la tuile
+                (extent 4096), donc constants en taille d'écran : sa taille en mètres diminue avec le zoom,
+                si bien que les clusters se dissolvent naturellement en zoomant. Deux paramètres optionnels
+                permettent de le régler : <span class="url">cluster_rayon</span> (rayon, défaut 240, maximum 256,
+                0 pour désactiver la clusterisation) et <span class="url">cluster_min</span> (nombre minimal de points
+                dans le périmètre pour former un cluster, défaut 2). Les requêtes sont faites avec une marge égale
+                au rayon afin que les groupes à cheval sur une couture de tuile restent cohérents.
+            </p>
             <p>
                 Les points cachés et aux coordonnées volontairement fausses sont exclus, comme pour les autres exports publics.
                 Le paramètre <span class="url">cache</span> permet de régler la durée du cache HTTP (3600 secondes par défaut).
             </p>
             <p>
-                Exemple : <a class="url" href="../tms/4/8/11.pbf">/api/tms/4/8/11.pbf</a>
+                Exemples : <a class="url" href="../tms/4/8/11.pbf">/api/tms/4/8/11.pbf</a>,
+                <a class="url" href="../tms/10/529/657.pbf">/api/tms/10/529/657.pbf</a>,
+                <a class="url" href="../tms/10/529/657.pbf?cluster_rayon=0">/api/tms/10/529/657.pbf?cluster_rayon=0</a> (sans clusters).
             </p>
         </section>
 
