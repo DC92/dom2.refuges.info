@@ -19,8 +19,8 @@
     #panneau code { background: #f2f2f2; padding: 1px 3px; border-radius: 3px; word-break: break-all; }
     #panneau button { margin: 6px 6px 0 0; padding: 4px 8px; cursor: pointer; }
     #panneau p { margin: 6px 0; }
-    .legende { display: grid; grid-template-columns: 14px 1fr; gap: 3px 6px; align-items: center; margin-top: 8px; }
-    .pastille { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #fff; box-shadow: 0 0 2px #0008; }
+    .legende { display: grid; grid-template-columns: 24px 1fr; gap: 3px 6px; align-items: center; margin-top: 8px; }
+    .pastille { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #fff; box-shadow: 0 0 2px #0008; justify-self: center; }
     .maplibregl-popup-content { font-size: 13px; }
     #panneau{display:none}
   </style>
@@ -29,11 +29,14 @@
 <div id="map"></div>
 
 <div id="panneau">
-  <h1>Test tuiles vectorielles clusterisées Refuges.info</h1>
-  <p>Tuile de départ : <code>5/16/20</code></p>
+  <h1 id="titre">Chargement du descripteur…</h1>
+  <p id="description"></p>
+  <p>Tuile de départ : <code>5/16/20</code> · métadonnées de présentation : <code>/api/tms/tilejson.json</code></p>
+  <p id="meta"></p>
   <p id="coords"></p>
   <p>
     <button type="button" id="btn-tuile">Centrer sur 5/16/20</button>
+    <button type="button" id="btn-centre">Centre du descripteur</button>
     <button type="button" id="btn-alpes">Voir les Alpes</button>
     <button type="button" id="btn-cluster">Clusters : activés</button>
   </p>
@@ -43,7 +46,9 @@
 
 <script>
 const TUILE = { z: 5, x: 16, y: 20 };
-const URL_MODELE = 'https://dom2.refuges.info/api/tms/{z}/{x}/{y}.pbf';
+const URL_TILEJSON = '/api/tms/tilejson.json';
+const SOURCE = 'refuges'; // identifiant du source attendu par style.layers du TileJSON
+let map;
 
 // Limites géographiques d'une tuile TMS
 function limitesTuileTms(z, x, y) {
@@ -63,181 +68,172 @@ const emprise = [
   [anneau[2][0], anneau[2][1]]
 ];
 
-const EST_CLUSTER = ['==', ['get', 'cluster'], true];
-const EST_POINT = ['!=', ['get', 'cluster'], true];
-
 document.getElementById('coords').innerHTML =
   'Équivalent XYZ : <code>' + TUILE.z + '/' + TUILE.x + '/' + (2 ** TUILE.z - 1 - TUILE.y) + '</code><br>' +
   'Emprise : ' + emprise[0].map(v => v.toFixed(3)).join(', ') + ' → ' + emprise[1].map(v => v.toFixed(3)).join(', ');
-
-document.getElementById('legende').innerHTML =
-  '<span class="pastille" style="background:#1e40af;width:16px;height:16px"></span><span>Cluster (nombre de points)</span>' +
-  '<img src="/images/icones/cabane_feu_eau.svg" width="24" height="24" alt=""><span>Icône du point (24 × 24 px)</span>';
 
 if (typeof maplibregl === 'undefined') {
   document.getElementById('compteurs').textContent = 'Impossible de charger MapLibre GL JS (CDN).';
   throw new Error('MapLibre non chargé');
 }
 
-const map = new maplibregl.Map({
-  container: 'map',
-  style: {
-    version: 8,
-    sources: {
-      osm: {
-        type: 'raster',
-        tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-        tileSize: 256,
-        attribution: '© OpenStreetMap contributors'
+async function demarrer() {
+  const tj = await (await fetch(URL_TILEJSON)).json();
+  const styleTms = tj.style;
+  const listeTuiles = tj.tiles || tj.tms;
+  const urlModele = listeTuiles[0];
+  const modeleIcone = styleTms.icones.url;
+  const tailleIcone = styleTms.icones.taille || 24;
+  const coucheClusters = styleTms.layers.find(l => l.id === 'clusters');
+  const couleurCluster = coucheClusters.paint['circle-color'];
+  const bordCluster = coucheClusters.paint['circle-stroke-color'];
+
+  // Métadonnées de présentation du TileJSON (titre, description, version, centre, emprise, attribution)
+  document.title = tj.name;
+  document.getElementById('titre').textContent = tj.name;
+  document.getElementById('description').textContent = tj.description || '';
+  document.getElementById('meta').innerHTML =
+    'TileJSON <code>' + tj.tilejson + '</code> · version <code>' + tj.version + '</code> · zooms ' +
+    tj.minzoom + '–' + tj.maxzoom + '<br>Attribution : ' + tj.attribution;
+  document.getElementById('coords').innerHTML +=
+    '<br>Centre TileJSON : <code>' + tj.center.join(', ') + '</code> · emprise : ' +
+    tj.bounds.map(v => v.toFixed(2)).join(', ');
+
+  document.getElementById('legende').innerHTML =
+    '<span class="pastille" style="background:' + couleurCluster +
+    ';border-color:' + bordCluster + '"></span><span>Cluster (nombre de points)</span>' +
+    '<img src="' + modeleIcone.replace('{icone}', 'cabane_feu_eau') + '" width="' + tailleIcone +
+    '" height="' + tailleIcone + '" alt=""><span>Icône du point (' + tailleIcone + ' × ' + tailleIcone + ' px)</span>';
+
+  map = new maplibregl.Map({
+    container: 'map',
+    style: {
+      version: 8,
+      glyphs: styleTms.glyphs,
+      sources: {
+        osm: {
+          type: 'raster',
+          tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+          tileSize: 256,
+          attribution: '© OpenStreetMap contributors'
+        },
+        // Source et couches (points, icônes, clusters) décrites par /api/tms/tilejson.json
+        [SOURCE]: {
+          type: 'vector',
+          tiles: listeTuiles,
+          scheme: tj.scheme || 'tms',
+          minzoom: tj.minzoom ?? 0,
+          maxzoom: tj.maxzoom ?? 18,
+          attribution: tj.attribution || ''
+        }
       },
-      // Couche vectorielle complète (schéma TMS, avec clusterisation côté serveur)
-      refuges: {
-        type: 'vector',
-        tiles: [URL_MODELE],
-        scheme: 'tms',
-        minzoom: 0,
-        maxzoom: 18,
-        attribution: '© Refuges.info (CC BY-SA 2.0)'
-      }
+      layers: [
+        { id: 'osm', type: 'raster', source: 'osm' },
+        ...styleTms.layers
+      ]
     },
-    layers: [
-      { id: 'osm', type: 'raster', source: 'osm' },
-      {
-        id: 'points', type: 'symbol', source: 'refuges', 'source-layer': 'points', filter: EST_POINT,
-        layout: {
-          'icon-image': ['get', 'icone'],
-          'icon-size': 1,
-          'icon-allow-overlap': true
-        }
-      },
-      {
-        id: 'points-nom', type: 'symbol', source: 'refuges', 'source-layer': 'points',
-        filter: EST_POINT, minzoom: 12,
-        layout: {
-          'text-field': ['get', 'nom'],
-          'text-size': 11,
-          'text-offset': [0, 1.2],
-          'text-anchor': 'top',
-          'text-allow-overlap': false
-        },
-        paint: { 'text-color': '#222', 'text-halo-color': '#fff', 'text-halo-width': 1.5 }
-      },
-      {
-        id: 'clusters', type: 'circle', source: 'refuges', 'source-layer': 'points', filter: EST_CLUSTER,
-        paint: {
-          'circle-radius': ['interpolate', ['linear'], ['get', 'point_count'], 2, 11, 10, 16, 50, 22, 150, 30],
-          'circle-color': '#1e40af',
-          'circle-opacity': 0.9,
-          'circle-stroke-color': '#fff',
-          'circle-stroke-width': 2
-        }
-      },
-      {
-        id: 'clusters-nombre', type: 'symbol', source: 'refuges', 'source-layer': 'points',
-        filter: EST_CLUSTER,
-        layout: {
-          'text-field': ['get', 'point_count'],
-          'text-size': ['interpolate', ['linear'], ['get', 'point_count'], 2, 11, 50, 14],
-          'text-allow-overlap': true
-        },
-        paint: { 'text-color': '#fff' }
-      }
-    ]
-  },
-  center: [(emprise[0][0] + emprise[1][0]) / 2, (emprise[0][1] + emprise[1][1]) / 2],
-  zoom: 5
-});
+    center: [(emprise[0][0] + emprise[1][0]) / 2, (emprise[0][1] + emprise[1][1]) / 2],
+    zoom: 5
+  });
 
-map.addControl(new maplibregl.NavigationControl());
-map.addControl(new maplibregl.ScaleControl());
+  map.addControl(new maplibregl.NavigationControl());
+  map.addControl(new maplibregl.ScaleControl());
 
-// Charge à la demande les SVG /images/icones/<icone>.svg (24 x 24 px) pour la couche symbol
-const iconesEnCours = new Set();
-const iconesChargees = new Set();
+  // Charge à la demande les SVG décrits dans tilejson.json pour la couche symbol
+  const iconesEnCours = new Set();
+  const iconesChargees = new Set();
 
-// Image générique 24 x 24 affichée le temps que le SVG réel soit chargé
-const iconeAttente = new Image();
-iconeAttente.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">' +
-  '<path d="M2 10 L12 2 L22 10 Z" fill="#a04030"/>' +
-  '<rect x="4" y="9" width="16" height="11" fill="#d8c8a8"/>' +
-  '</svg>'
-);
+  // Image générique affichée le temps que le SVG réel soit chargé
+  const iconeAttente = new Image();
+  iconeAttente.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="' + tailleIcone + '" height="' + tailleIcone +
+    '" viewBox="0 0 24 24">' +
+    '<path d="M2 10 L12 2 L22 10 Z" fill="#a04030"/>' +
+    '<rect x="4" y="9" width="16" height="11" fill="#d8c8a8"/>' +
+    '</svg>'
+  );
 
-function chargerIcone(nom) {
-  if (!nom || iconesChargees.has(nom) || iconesEnCours.has(nom)) return;
-  iconesEnCours.add(nom);
-  const img = new Image();
-  img.onload = () => {
-    iconesEnCours.delete(nom);
-    iconesChargees.add(nom);
-    if (map.hasImage(nom)) map.updateImage(nom, img);
-    else map.addImage(nom, img, { pixelRatio: 1 });
-    map.triggerRepaint();
-  };
-  img.onerror = () => { iconesEnCours.delete(nom); };
-  img.src = '/images/icones/' + encodeURIComponent(nom) + '.svg';
-}
-
-function chargerIcones() {
-  const features = map.querySourceFeatures('refuges', { sourceLayer: 'points' });
-  for (const f of features) {
-    if (!f.properties.cluster && f.properties.icone)
-      chargerIcone(String(f.properties.icone));
+  function chargerIcone(nom) {
+    if (!nom || iconesChargees.has(nom) || iconesEnCours.has(nom)) return;
+    iconesEnCours.add(nom);
+    const img = new Image();
+    img.onload = () => {
+      iconesEnCours.delete(nom);
+      iconesChargees.add(nom);
+      if (map.hasImage(nom)) map.updateImage(nom, img);
+      else map.addImage(nom, img, { pixelRatio: 1 });
+      map.triggerRepaint();
+    };
+    img.onerror = () => { iconesEnCours.delete(nom); };
+    img.src = modeleIcone.replace('{icone}', encodeURIComponent(nom));
   }
+
+  function chargerIcones() {
+    const features = map.querySourceFeatures(SOURCE, { sourceLayer: 'points' });
+    for (const f of features) {
+      if (!f.properties.cluster && f.properties.icone)
+        chargerIcone(String(f.properties.icone));
+    }
+  }
+
+  map.on('styleimagemissing', (e) => {
+    const nom = e.id;
+    if (!nom || !/^[a-z0-9_.]+$/i.test(nom)) return;
+    if (!map.hasImage(nom) && iconeAttente.complete && iconeAttente.naturalWidth)
+      map.addImage(nom, iconeAttente, { pixelRatio: 1 });
+    chargerIcone(nom);
+  });
+  map.on('sourcedata', (e) => { if (e.sourceId === SOURCE) chargerIcones(); });
+
+  const popup = new maplibregl.Popup({ closeButton: true });
+  map.on('click', 'clusters', (e) => {
+    const n = e.features[0].properties.point_count;
+    popup.setLngLat(e.lngLat)
+      .setHTML('<b>' + n + ' points regroupés</b><br><small>Clic pour zoomer et les séparer</small>')
+      .addTo(map);
+    map.easeTo({ center: e.lngLat, zoom: map.getZoom() + 2, duration: 700 });
+  });
+  map.on('click', 'points', (e) => {
+    const p = e.features[0].properties;
+    popup.setLngLat(e.lngLat).setHTML(
+      '<b>' + (p.nom || '(sans nom)') + '</b><br>' +
+      (p.type || '') + (p.alt !== undefined ? ' · ' + p.alt + ' m' : '') + '<br>' +
+      '<small>id=' + p.id + ' · icône=' + p.icone + '</small>'
+    ).addTo(map);
+  });
+  for (const couche of ['points', 'clusters']) {
+    map.on('mouseenter', couche, () => { map.getCanvas().style.cursor = 'pointer'; });
+    map.on('mouseleave', couche, () => { map.getCanvas().style.cursor = ''; });
+  }
+
+  function majCompteurs() {
+    const fs = map.querySourceFeatures(SOURCE, { sourceLayer: 'points' });
+    const cl = fs.filter(f => f.properties.cluster);
+    const pts = fs.filter(f => !f.properties.cluster);
+    document.getElementById('compteurs').textContent =
+      'Dans la vue : ' + cl.length + ' cluster(s) (' +
+      cl.reduce((s, f) => s + (f.properties.point_count || 0), 0) + ' points) + ' +
+      pts.length + ' point(s) isolé(s)';
+  }
+  map.on('idle', () => { majCompteurs(); chargerIcones(); });
+
+  document.getElementById('btn-tuile').onclick = () =>
+    map.fitBounds(emprise, { padding: 60, duration: 600 });
+  document.getElementById('btn-centre').onclick = () =>
+    map.easeTo({ center: [tj.center[0], tj.center[1]], zoom: tj.center[2], duration: 800 });
+  document.getElementById('btn-alpes').onclick = () =>
+    map.easeTo({ center: [6.2, 45.5], zoom: 11, duration: 800 });
+  let clustersActifs = true;
+  document.getElementById('btn-cluster').onclick = (e) => {
+    clustersActifs = !clustersActifs;
+    map.getSource(SOURCE).setTiles([clustersActifs ? urlModele : urlModele + '?cluster_rayon=0']);
+    e.target.textContent = 'Clusters : ' + (clustersActifs ? 'activés' : 'désactivés');
+  };
 }
 
-map.on('styleimagemissing', (e) => {
-  const nom = e.id;
-  if (!nom || !/^[a-z0-9_]+$/i.test(nom)) return;
-  if (!map.hasImage(nom) && iconeAttente.complete && iconeAttente.naturalWidth)
-    map.addImage(nom, iconeAttente, { pixelRatio: 1 });
-  chargerIcone(nom);
+demarrer().catch(err => {
+  document.getElementById('compteurs').textContent = 'Erreur de chargement du TileJSON : ' + err.message;
 });
-map.on('sourcedata', (e) => { if (e.sourceId === 'refuges') chargerIcones(); });
-
-const popup = new maplibregl.Popup({ closeButton: true });
-map.on('click', 'clusters', (e) => {
-  const n = e.features[0].properties.point_count;
-  popup.setLngLat(e.lngLat)
-    .setHTML('<b>' + n + ' points regroupés</b><br><small>Clic pour zoomer et les séparer</small>')
-    .addTo(map);
-  map.easeTo({ center: e.lngLat, zoom: map.getZoom() + 2, duration: 700 });
-});
-map.on('click', 'points', (e) => {
-  const p = e.features[0].properties;
-  popup.setLngLat(e.lngLat).setHTML(
-    '<b>' + (p.nom || '(sans nom)') + '</b><br>' +
-    (p.type || '') + (p.alt !== undefined ? ' · ' + p.alt + ' m' : '') + '<br>' +
-    '<small>id=' + p.id + ' · icône=' + p.icone + '</small>'
-  ).addTo(map);
-});
-for (const couche of ['points', 'clusters']) {
-  map.on('mouseenter', couche, () => { map.getCanvas().style.cursor = 'pointer'; });
-  map.on('mouseleave', couche, () => { map.getCanvas().style.cursor = ''; });
-}
-
-let clustersActifs = true;
-function majCompteurs() {
-  const fs = map.querySourceFeatures('refuges', { sourceLayer: 'points' });
-  const cl = fs.filter(f => f.properties.cluster);
-  const pts = fs.filter(f => !f.properties.cluster);
-  document.getElementById('compteurs').textContent =
-    'Dans la vue : ' + cl.length + ' cluster(s) (' +
-    cl.reduce((s, f) => s + (f.properties.point_count || 0), 0) + ' points) + ' +
-    pts.length + ' point(s) isolé(s)';
-}
-map.on('idle', () => { majCompteurs(); chargerIcones(); });
-
-document.getElementById('btn-tuile').onclick = () =>
-  map.fitBounds(emprise, { padding: 60, duration: 600 });
-document.getElementById('btn-alpes').onclick = () =>
-  map.easeTo({ center: [6.2, 45.5], zoom: 11, duration: 800 });
-document.getElementById('btn-cluster').onclick = (e) => {
-  clustersActifs = !clustersActifs;
-  map.getSource('refuges').setTiles([clustersActifs ? URL_MODELE : URL_MODELE + '?cluster_rayon=0']);
-  e.target.textContent = 'Clusters : ' + (clustersActifs ? 'activés' : 'désactivés');
-};
 </script>
 </body>
 </html>
