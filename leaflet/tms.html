@@ -78,7 +78,7 @@ if (typeof maplibregl === 'undefined') {
 }
 
 async function demarrer() {
-  const tj = await (await fetch(URL_TILEJSON)).json();
+  const tj = await (await fetch(URL_TILEJSON, { cache: 'no-store' })).json();
   const styleTms = tj.style;
   const listeTuiles = tj.tiles || tj.tms;
   const urlModele = listeTuiles[0];
@@ -87,6 +87,9 @@ async function demarrer() {
   const coucheClusters = styleTms.layers.find(l => l.id === 'clusters');
   const couleurCluster = coucheClusters.paint['circle-color'];
   const bordCluster = coucheClusters.paint['circle-stroke-color'];
+  const fondLegende = Array.isArray(couleurCluster)
+    ? 'linear-gradient(90deg,#60a5fa,#38bdf8,#2dd4bf,#34d399,#4ade80)'
+    : couleurCluster;
 
   // Métadonnées de présentation du TileJSON (titre, description, version, centre, emprise, attribution)
   document.title = tj.name;
@@ -100,8 +103,9 @@ async function demarrer() {
     tj.bounds.map(v => v.toFixed(2)).join(', ');
 
   document.getElementById('legende').innerHTML =
-    '<span class="pastille" style="background:' + couleurCluster +
-    ';border-color:' + bordCluster + '"></span><span>Cluster (nombre de points)</span>' +
+    '<span class="pastille" style="background:' + fondLegende +
+    ';border-color:' + (Array.isArray(bordCluster) ? '#7c8db5' : bordCluster) +
+    '"></span><span>Cluster (couleur selon le nombre de points)</span>' +
     '<img src="' + modeleIcone.replace('{icone}', 'cabane_feu_eau') + '" width="' + tailleIcone +
     '" height="' + tailleIcone + '" alt=""><span>Icône du point (' + tailleIcone + ' × ' + tailleIcone + ' px)</span>';
 
