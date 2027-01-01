@@ -10,39 +10,11 @@
   <style>
     html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
     #map { position: absolute; inset: 0; }
-    #panneau {
-      position: absolute; top: 10px; left: 10px; z-index: 10; width: 340px; max-width: calc(100vw - 20px);
-      background: #fff; border: 1px solid #888; border-radius: 8px; padding: 12px;
-      box-shadow: 0 2px 8px #0003; font-size: 13px; line-height: 1.4;
-    }
-    #panneau h1 { margin: 0 0 8px; font-size: 15px; }
-    #panneau code { background: #f2f2f2; padding: 1px 3px; border-radius: 3px; word-break: break-all; }
-    #panneau button { margin: 6px 6px 0 0; padding: 4px 8px; cursor: pointer; }
-    #panneau p { margin: 6px 0; }
-    .legende { display: grid; grid-template-columns: 24px 1fr; gap: 3px 6px; align-items: center; margin-top: 8px; }
-    .pastille { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #fff; box-shadow: 0 0 2px #0008; justify-self: center; }
     .maplibregl-popup-content { font-size: 13px; }
-    #panneau{display:none}
   </style>
 </head>
 <body>
 <div id="map"></div>
-
-<div id="panneau">
-  <h1 id="titre">Chargement du descripteur…</h1>
-  <p id="description"></p>
-  <p>Tuile de départ : <code>5/16/20</code> · métadonnées de présentation : <code>/api/tms/tilejson.json</code></p>
-  <p id="meta"></p>
-  <p id="coords"></p>
-  <p>
-    <button type="button" id="btn-tuile">Centrer sur 5/16/20</button>
-    <button type="button" id="btn-centre">Centre du descripteur</button>
-    <button type="button" id="btn-alpes">Voir les Alpes</button>
-    <button type="button" id="btn-cluster">Clusters : activés</button>
-  </p>
-  <p id="compteurs"></p>
-  <div class="legende" id="legende"></div>
-</div>
 
 <script>
 const TUILE = { z: 5, x: 16, y: 20 };
@@ -68,47 +40,21 @@ const emprise = [
   [anneau[2][0], anneau[2][1]]
 ];
 
-document.getElementById('coords').innerHTML =
-  'Équivalent XYZ : <code>' + TUILE.z + '/' + TUILE.x + '/' + (2 ** TUILE.z - 1 - TUILE.y) + '</code><br>' +
-  'Emprise : ' + emprise[0].map(v => v.toFixed(3)).join(', ') + ' → ' + emprise[1].map(v => v.toFixed(3)).join(', ');
 
 if (typeof maplibregl === 'undefined') {
-  document.getElementById('compteurs').textContent = 'Impossible de charger MapLibre GL JS (CDN).';
   throw new Error('MapLibre non chargé');
 }
 
 async function demarrer() {
+  // Lecture des métadonées
   const tj = await (await fetch(URL_TILEJSON, { cache: 'no-store' })).json();
   const styleTms = tj.style;
   const listeTuiles = tj.tiles || tj.tms;
   const urlModele = listeTuiles[0];
   const modeleIcone = styleTms.icones.url;
   const tailleIcone = styleTms.icones.taille || 24;
-  const coucheClusters = styleTms.layers.find(l => l.id === 'clusters');
-  const couleurCluster = coucheClusters.paint['circle-color'];
-  const bordCluster = coucheClusters.paint['circle-stroke-color'];
-  const fondLegende = Array.isArray(couleurCluster)
-    ? 'linear-gradient(90deg,#60a5fa,#38bdf8,#2dd4bf,#34d399,#4ade80)'
-    : couleurCluster;
 
-  // Métadonnées de présentation du TileJSON (titre, description, version, centre, emprise, attribution)
   document.title = tj.name;
-  document.getElementById('titre').textContent = tj.name;
-  document.getElementById('description').textContent = tj.description || '';
-  document.getElementById('meta').innerHTML =
-    'TileJSON <code>' + tj.tilejson + '</code> · version <code>' + tj.version + '</code> · zooms ' +
-    tj.minzoom + '–' + tj.maxzoom + ' · dalle <code>' + (tj.tileSize || 512) + ' px</code>' +
-    '<br>Attribution : ' + tj.attribution;
-  document.getElementById('coords').innerHTML +=
-    '<br>Centre TileJSON : <code>' + tj.center.join(', ') + '</code> · emprise : ' +
-    tj.bounds.map(v => v.toFixed(2)).join(', ');
-
-  document.getElementById('legende').innerHTML =
-    '<span class="pastille" style="background:' + fondLegende +
-    ';border-color:' + (Array.isArray(bordCluster) ? '#7c8db5' : bordCluster) +
-    '"></span><span>Cluster (couleur selon le nombre de points)</span>' +
-    '<img src="' + modeleIcone.replace('{icone}', 'cabane_feu_eau') + '" width="' + tailleIcone +
-    '" height="' + tailleIcone + '" alt=""><span>Icône du point (' + tailleIcone + ' × ' + tailleIcone + ' px)</span>';
 
   map = new maplibregl.Map({
     container: 'map',
@@ -211,33 +157,11 @@ async function demarrer() {
     map.on('mouseleave', couche, () => { map.getCanvas().style.cursor = ''; });
   }
 
-  function majCompteurs() {
-    const fs = map.querySourceFeatures(SOURCE, { sourceLayer: 'points' });
-    const cl = fs.filter(f => f.properties.cluster);
-    const pts = fs.filter(f => !f.properties.cluster);
-    document.getElementById('compteurs').textContent =
-      'Dans la vue : ' + cl.length + ' cluster(s) (' +
-      cl.reduce((s, f) => s + (f.properties.point_count || 0), 0) + ' points) + ' +
-      pts.length + ' point(s) isolé(s)';
-  }
-  map.on('idle', () => { majCompteurs(); chargerIcones(); });
-
-  document.getElementById('btn-tuile').onclick = () =>
-    map.fitBounds(emprise, { padding: 60, duration: 600 });
-  document.getElementById('btn-centre').onclick = () =>
-    map.easeTo({ center: [tj.center[0], tj.center[1]], zoom: tj.center[2], duration: 800 });
-  document.getElementById('btn-alpes').onclick = () =>
-    map.easeTo({ center: [6.2, 45.5], zoom: 11, duration: 800 });
-  let clustersActifs = true;
-  document.getElementById('btn-cluster').onclick = (e) => {
-    clustersActifs = !clustersActifs;
-    map.getSource(SOURCE).setTiles([clustersActifs ? urlModele : urlModele + '?cluster_rayon=0']);
-    e.target.textContent = 'Clusters : ' + (clustersActifs ? 'activés' : 'désactivés');
-  };
+  map.on('idle', () => { chargerIcones(); });
 }
 
 demarrer().catch(err => {
-  document.getElementById('compteurs').textContent = 'Erreur de chargement du TileJSON : ' + err.message;
+  console.error('Erreur de chargement du TileJSON :', err);
 });
 </script>
 </body>
