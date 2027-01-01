@@ -50,9 +50,9 @@ async function demarrer() {
   // Lecture des métadonées
   const tj = await (await fetch(URL_TILEJSON)).json();
   const styleTms = tj.style;
-  // Ajoute le paramètre « cache » de l'API aux URL de tuiles du TileJSON
+  // Ajoute le paramètre « cache » de l'API aux URL de tuiles du TileJSON (si absent)
   const listeTuiles = (tj.tiles || tj.tms).map(u =>
-    u + (u.includes('?') ? '&' : '?') + 'cache=' + CACHE_API);
+    /[?&]cache=/.test(u) ? u : u + (u.includes('?') ? '&' : '?') + 'cache=' + CACHE_API);
   const modeleIcone = styleTms.icones.url;
   const tailleIcone = styleTms.icones.taille || 24;
 

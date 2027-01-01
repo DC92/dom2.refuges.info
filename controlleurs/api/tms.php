@@ -35,6 +35,36 @@ const TUILLES_CLUSTER_RAYON = 240;
 const TUILLES_CLUSTER_MIN = 2;
 const TUILLES_CLUSTER_RAYON_MAX = 256;
 const TUILLES_CACHE = 3600; // durée du cache HTTP par défaut (paramètre cache)
+const TUILLES_TYPES_POINTS = ['cabane', 'refuge', 'gite', 'abri_naturel', 'grotte', 'pt_eau', 'pt_passage', 'batiment_a_explorer'];
+const TUILLES_TYPES_POINTS_ID = [7, 10, 9, 29, 29, 23, 3, 28];
+
+/** Filtre type_points : ids ou noms séparés par des virgules, comme /api/bbox */
+function tuiles_type_points($brut)
+{
+  if ($brut === '' || $brut === 'all')
+    return '';
+  $valides = [];
+  foreach (explode(',', (string)$brut) as $t)
+  {
+    $t = trim($t);
+    if (in_array($t, TUILLES_TYPES_POINTS) || in_array($t, TUILLES_TYPES_POINTS_ID))
+      $valides[] = $t;
+  }
+  return str_replace(TUILLES_TYPES_POINTS, TUILLES_TYPES_POINTS_ID, implode(',', $valides));
+}
+
+/** Filtre massif : ids numériques de polygones séparés par des virgules, comme /api/bbox */
+function tuiles_massif($brut)
+{
+  $ids = [];
+  foreach (explode(',', (string)$brut) as $id)
+  {
+    $id = trim($id);
+    if (ctype_digit($id))
+      $ids[] = $id;
+  }
+  return implode(',', $ids);
+}
 
 function tuiles_erreur($code, $message)
 {
@@ -179,6 +209,10 @@ $cache = isset($_GET['cache']) && is_numeric($_GET['cache'])
   ? max(0, (int)$_GET['cache'])
   : TUILLES_CACHE;
 
+// Filtres hérités de /api/bbox (types de points, massifs)
+$ids_types_point = tuiles_type_points($_GET['type_points'] ?? '');
+$ids_polygones = tuiles_massif($_GET['massif'] ?? '');
+
 /****************************** DESCRIPTEUR TILEJSON ******************************/
 
 if (($segments[2] ?? '') === 'tilejson.json' && ($segments[3] ?? '') === '')
@@ -192,14 +226,25 @@ if (($segments[2] ?? '') === 'tilejson.json' && ($segments[3] ?? '') === '')
   $source = TUILLES_SOURCE;
   $couche = TUILLES_COUCHE;
 
+  // Propager dans l'URL des tuiles les paramètres qui filtrent leur contenu
+  $query_tuiles = str_replace('%2C', ',', http_build_query(array_filter([
+    'type_points' => $ids_types_point,
+    'massif' => $ids_polygones,
+    'cluster_rayon' => $_GET['cluster_rayon'] ?? null,
+    'cluster_min' => $_GET['cluster_min'] ?? null,
+    'cache' => $cache !== TUILLES_CACHE ? $cache : null,
+  ], fn($v) => $v !== null && $v !== '')));
+  $url_tuile = $schema.'://'.$config_wri['nom_hote'].'/api/tms/{z}/{x}/{y}.pbf'
+    .($query_tuiles !== '' ? '?'.$query_tuiles : '');
+
   echo json_encode([
     'tilejson' => '2.2.0',
     'name' => 'Refuges.info — points',
     'description' => 'Refuges, cabanes, abris et points d\'eau de Refuges.info sous forme de tuiles vectorielles, avec regroupement en clusters aux faibles zooms.',
     'version' => '1.2.0',
     'scheme' => 'tms',
-    'tiles' => [$schema.'://'.$config_wri['nom_hote'].'/api/tms/{z}/{x}/{y}.pbf'],
-    'tms' => [$schema.'://'.$config_wri['nom_hote'].'/api/tms/{z}/{x}/{y}.pbf'],
+    'tiles' => [$url_tuile],
+    'tms' => [$url_tuile],
     'tileSize' => TUILLES_TAILLE,
     'minzoom' => 0,
     'maxzoom' => TUILLES_ZOOM_MAX,
@@ -333,6 +378,10 @@ $params->geometrie = sprintf('ST_MakeEnvelope(%s, %s, %s, %s, 4326)',
   $ouest - $marge_x, $sud - $marge_y, $est + $marge_x, $nord + $marge_y);
 $params->pas_les_points_caches = 1;
 $params->ordre = 'points.id_point';
+if ($ids_types_point !== '')
+  $params->ids_types_point = $ids_types_point;
+if ($ids_polygones !== '')
+  $params->ids_polygones = $ids_polygones;
 
 $points = infos_points($params);
 if (!empty($points->erreur))
