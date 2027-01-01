@@ -34,6 +34,7 @@ const TUILLES_LAT_MAX = 85.0511287798066;
 const TUILLES_CLUSTER_RAYON = 240;
 const TUILLES_CLUSTER_MIN = 2;
 const TUILLES_CLUSTER_RAYON_MAX = 256;
+const TUILLES_CACHE = 3600; // durée du cache HTTP par défaut (paramètre cache)
 
 function tuiles_erreur($code, $message)
 {
@@ -173,6 +174,11 @@ function tuiles_clusteriser($coords, $rayon, $min)
 
 $segments = $controlleur->url_decoupee;
 
+// Durée du cache HTTP : paramètre « cache » en secondes, 3600 par défaut
+$cache = isset($_GET['cache']) && is_numeric($_GET['cache'])
+  ? max(0, (int)$_GET['cache'])
+  : TUILLES_CACHE;
+
 /****************************** DESCRIPTEUR TILEJSON ******************************/
 
 if (($segments[2] ?? '') === 'tilejson.json' && ($segments[3] ?? '') === '')
@@ -180,7 +186,7 @@ if (($segments[2] ?? '') === 'tilejson.json' && ($segments[3] ?? '') === '')
   $schema = isset($_SERVER['HTTPS']) ? 'https' : 'http';
   header('Content-Type: application/json; charset=UTF-8');
   headers_cors_par_default();
-  headers_cache_api(3600);
+  headers_cache_api($cache);
   $est_cluster = ['==', ['get', 'cluster'], true];
   $est_point = ['!=', ['get', 'cluster'], true];
   $source = TUILLES_SOURCE;
@@ -459,7 +465,7 @@ $layer = tuiles_champ_varint(15, 2)          // version = 2
 $tuile = tuiles_champ_octets(3, $layer);
 
 headers_cors_par_default();
-headers_cache_api(3600);
+headers_cache_api($cache);
 header('Content-Type: application/vnd.mapbox-vector-tile');
 header('Content-Length: '.strlen($tuile));
 echo $tuile;

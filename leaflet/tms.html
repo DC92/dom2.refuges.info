@@ -18,7 +18,8 @@
 
 <script>
 const TUILE = { z: 5, x: 16, y: 20 };
-const URL_TILEJSON = '/api/tms/tilejson.json';
+const CACHE_API = 10; // durée du cache HTTP demandée à /api/tms (secondes)
+const URL_TILEJSON = '/api/tms/tilejson.json?cache=' + CACHE_API;
 const SOURCE = 'refuges'; // identifiant du source attendu par style.layers du TileJSON
 let map;
 
@@ -47,10 +48,11 @@ if (typeof maplibregl === 'undefined') {
 
 async function demarrer() {
   // Lecture des métadonées
-  const tj = await (await fetch(URL_TILEJSON, { cache: 'no-store' })).json();
+  const tj = await (await fetch(URL_TILEJSON)).json();
   const styleTms = tj.style;
-  const listeTuiles = tj.tiles || tj.tms;
-  const urlModele = listeTuiles[0];
+  // Ajoute le paramètre « cache » de l'API aux URL de tuiles du TileJSON
+  const listeTuiles = (tj.tiles || tj.tms).map(u =>
+    u + (u.includes('?') ? '&' : '?') + 'cache=' + CACHE_API);
   const modeleIcone = styleTms.icones.url;
   const tailleIcone = styleTms.icones.taille || 24;
 
