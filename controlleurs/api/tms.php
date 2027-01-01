@@ -24,12 +24,12 @@ include_once("point.php");
 include_once("entetes_http.php");
 
 const TUILLES_EXTENT = 4096;
-const TUILLES_ZOOM_MAX = 11;
+const TUILLES_ZOOM_MAX = 14;
 const TUILLES_TAILLE = 2048;
 const TUILLES_COUCHE = 'points';
 const TUILLES_SOURCE = 'refuges';
 const TUILLES_ICONE_TAILLE = 24;
-const TUILLES_DECOLLAGE_RAYON = 1; // rayon du cercle de séparation des points colocalisés (unités MVT)
+const TUILLES_DECOLLAGE_RAYON = 16; // rayon du cercle de séparation des points colocalisés (unités MVT)
 const TUILLES_LAT_MAX = 85.0511287798066;
 const TUILLES_CLUSTER_RAYON = 240;
 const TUILLES_CLUSTER_MIN = 2;
@@ -180,7 +180,7 @@ if (($segments[2] ?? '') === 'tilejson.json' && ($segments[3] ?? '') === '')
   $schema = isset($_SERVER['HTTPS']) ? 'https' : 'http';
   header('Content-Type: application/json; charset=UTF-8');
   headers_cors_par_default();
-  headers_cache_api(3600);
+  headers_cache_api(10);
   $est_cluster = ['==', ['get', 'cluster'], true];
   $est_point = ['!=', ['get', 'cluster'], true];
   $source = TUILLES_SOURCE;
