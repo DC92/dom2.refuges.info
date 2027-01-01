@@ -352,6 +352,8 @@ $lang = array_merge($lang, array(
 	'NOTIFICATION_TYPE_TOPIC'				   			=> 'Alguien creó un nuevo tema en un foro al que estás suscrito',
 	'NOTIFICATION_TYPE_ADMIN_ACTIVATE_USER'				=> 'Nuevo usuario registrado requiere activación',
 	'NOTIFICATION_TYPE_UPDATE_MAINTENANCE'				=> 'Notificaciones de actualización de phpBB',
+	'NOTIFICATION_TYPE_REFUGESINFO.NOTIFICATION.TYPE.NOUVEAU_POINT' => 'Se ha creado un nuevo punto.',
+	'NOTIFICATION_TYPE_REFUGESINFO.NOTIFICATION.TYPE.NOUVEAU_COMMENTAIRE' => 'Se ha creado un nuevo comentario.',
 
 	'NOTIFY_METHOD'					=> 'Método de notificación',
 	'NOTIFY_METHOD_BOTH'			=> 'Ambos',

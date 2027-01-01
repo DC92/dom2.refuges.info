@@ -353,6 +353,8 @@ $lang = array_merge($lang, array(
 	'NOTIFICATION_TYPE_TOPIC'							=> 'Someone creates a topic in a forum to which you are subscribed',
 	'NOTIFICATION_TYPE_ADMIN_ACTIVATE_USER'				=> 'User requiring activation',
 	'NOTIFICATION_TYPE_UPDATE_MAINTENANCE'				=> 'phpBB update notifications',
+	'NOTIFICATION_TYPE_REFUGESINFO.NOTIFICATION.TYPE.NOUVEAU_POINT' => 'A new point has been created.',
+	'NOTIFICATION_TYPE_REFUGESINFO.NOTIFICATION.TYPE.NOUVEAU_COMMENTAIRE' => 'A new comment has been created.',
 
 	'NOTIFY_METHOD'					=> 'Notification method',
 	'NOTIFY_METHOD_BOTH'			=> 'Both',

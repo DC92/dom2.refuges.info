@@ -37,17 +37,6 @@ class nouveau_point extends base
         return self::TYPE_SERVICE;
     }
 
-    /**
-     * Masque ce type de la page UCP "Préférences de notification" (même convention
-     * que phpbb\notification\type\group_request_approved du cœur phpBB).
-     * is_available() d'un TYPE n'est appelé que par manager::get_subscription_types() :
-     * ni l'envoi Web Push ni le contrôleur WPN de récupération du push ne l'utilisent.
-     */
-    public function is_available()
-    {
-        return false;
-    }
-
     static public function get_item_id($type_data)
     {
         return (int) ($type_data['id_point'] ?? 0);

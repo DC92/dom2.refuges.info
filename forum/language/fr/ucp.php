@@ -353,6 +353,8 @@ $lang = array_merge($lang, [
 	'NOTIFICATION_TYPE_TOPIC'               => 'Quelqu’un a créé un sujet dans l’un des forums de vos abonnements',
 	'NOTIFICATION_TYPE_ADMIN_ACTIVATE_USER' => 'Un utilisateur est en attente d’activation',
 	'NOTIFICATION_TYPE_UPDATE_MAINTENANCE'  => 'Une mise à jour de phpBB est disponible',
+	'NOTIFICATION_TYPE_REFUGESINFO.NOTIFICATION.TYPE.NOUVEAU_POINT' => 'Un nouveau point a été créé.',
+	'NOTIFICATION_TYPE_REFUGESINFO.NOTIFICATION.TYPE.NOUVEAU_COMMENTAIRE' => 'Un nouveau commentaire a été créé.',
 
 	'NOTIFY_METHOD'               => 'Méthode de notification',
 	'NOTIFY_METHOD_BOTH'          => 'Tous les deux',
