@@ -24,7 +24,7 @@ include_once("point.php");
 include_once("entetes_http.php");
 
 const TUILLES_EXTENT = 4096;
-const TUILLES_ZOOM_MAX = 18;
+const TUILLES_ZOOM_MAX = 11;
 const TUILLES_TAILLE = 2048;
 const TUILLES_COUCHE = 'points';
 const TUILLES_SOURCE = 'refuges';
@@ -343,6 +343,10 @@ foreach ($points as $p)
     $p,
   ];
 }
+
+// Pas de cluster au zoom le plus fin : on affiche tous les points individuellement
+if ($z >= TUILLES_ZOOM_MAX)
+  $rayon = 0;
 
 $groupes = $rayon > 0 ? tuiles_clusteriser($coords, $rayon, $min_cluster) : [[], array_keys($coords)];
 [$clusters, $isoles] = $groupes;
