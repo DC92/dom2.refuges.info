@@ -403,7 +403,7 @@
                 <tr><th>Paramètre</th><th>Description</th><th>Valeur par défaut</th><th>Exemples</th></tr>
                 <tr>
                     <td>z</td>
-                    <td><span class="req">Requis</span> Niveau de zoom, de <span class="url">0</span> à <span class="url">14</span> (dans le chemin de la tuile).</td>
+                    <td><span class="req">Requis</span> Niveau de zoom, de <span class="url">0</span> à <span class="url">14</span></td>
                     <td>Aucune</td>
                     <td><span class="url">5</span>, <span class="url">10</span></td>
                 </tr>
@@ -415,7 +415,11 @@
                 </tr>
                 <tr>
                     <td>y</td>
-                    <td><span class="req">Requis</span> Ligne de la tuile (depuis le sud), de <span class="url">0</span> à <span class="url">2^z - 1</span>.</td>
+                    <td>
+                      <span class="req">Requis</span>
+                      Ligne de la tuile, de <span class="url">0</span>
+                      à <span class="url">2^z - 1</span> (depuis le sud).
+                    </td>
                     <td>Aucune</td>
                     <td><span class="url">657</span></td>
                 </tr>
@@ -471,7 +475,7 @@
                 <tr><th>Propriété</th><th>Description</th></tr>
                 <tr><td>id</td><td>Identifiant du point (également l'identifiant de l'entité MVT)</td></tr>
                 <tr><td>nom</td><td>Nom du point</td></tr>
-                <tr><td>icone</td><td>Nom de l'icône calculée par <span class="url">choix_icone()</span> (état, équipements, etc.)</td></tr>
+                <tr><td>icone</td><td>Nom de l'icône détaillée (état, équipements, etc.)</td></tr>
                 <tr><td>type</td><td>Nom du type de point</td></tr>
                 <tr><td>type_id</td><td>Identifiant numérique du type de point (0 pour un cluster)</td></tr>
                 <tr><td>alt</td><td>Altitude en mètres (absent si inconnue)</td></tr>
@@ -499,6 +503,10 @@
                 <a class="url" href="../tms/10/529/657.pbf">/api/tms/10/529/657.pbf</a>,
                 <a class="url" href="../tms/10/529/657.pbf?cluster_rayon=0">/api/tms/10/529/657.pbf?cluster_rayon=0</a> (sans clusters),
                 <a class="url" href="../tms/10/529/657.pbf?cluster_rayon=96&amp;cluster_min=3">/api/tms/10/529/657.pbf?cluster_rayon=96&amp;cluster_min=3</a>.
+            </p>
+            <p>
+                <a class="url" href="/vues/api/doc/tms.html">Demo</a>
+                sous MapLibre-GL.
             </p>
         </section>
 
