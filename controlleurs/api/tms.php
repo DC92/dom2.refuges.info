@@ -180,7 +180,7 @@ if (($segments[2] ?? '') === 'tilejson.json' && ($segments[3] ?? '') === '')
   $schema = isset($_SERVER['HTTPS']) ? 'https' : 'http';
   header('Content-Type: application/json; charset=UTF-8');
   headers_cors_par_default();
-  headers_cache_api(10);
+  headers_cache_api(3600);
   $est_cluster = ['==', ['get', 'cluster'], true];
   $est_point = ['!=', ['get', 'cluster'], true];
   $source = TUILLES_SOURCE;

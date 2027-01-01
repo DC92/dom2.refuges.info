@@ -390,8 +390,10 @@
                 <span class="url">/api/tms/{z}/{x}/{y}.pbf</span></a>
                 retourne les points de la base sous forme de <b>tuiles vectorielles</b> (Mapbox Vector Tile, extension <span class="url">.pbf</span>),
                 directement exploitables par MapLibre GL JS ou Leaflet (avec le plugin Leaflet.VectorGrid).
+            </p>
+            <p>
                 Le schéma est <b>TMS</b> : <span class="url">y</span> est compté depuis le sud, de <span class="url">0</span> à <span class="url">2^z - 1</span>.
-                Les niveaux de zoom vont de <span class="url">0</span> à <span class="url">11</span>, l'emprise est la planète entière en Web Mercator,
+                Les niveaux de zoom vont de <span class="url">0</span> à <span class="url">14</span>, l'emprise est la planète entière en Web Mercator,
                 l'extent des géométries est de <span class="url">4096</span> et la taille de tuile annoncée est de <span class="url">2048 px</span>.
             </p>
             <p>
@@ -401,25 +403,29 @@
                 <tr><th>Paramètre</th><th>Description</th><th>Valeur par défaut</th><th>Exemples</th></tr>
                 <tr>
                     <td>z</td>
-                    <td><span class="req">Requis</span> Niveau de zoom, de <span class="url">0</span> à <span class="url">11</span> (dans le chemin de la tuile).</td>
+                    <td><span class="req">Requis</span> Niveau de zoom, de <span class="url">0</span> à <span class="url">14</span> (dans le chemin de la tuile).</td>
                     <td>Aucune</td>
                     <td><span class="url">5</span>, <span class="url">10</span></td>
                 </tr>
                 <tr>
                     <td>x</td>
-                    <td><span class="req">Requis</span> Colonne de la tuile, de <span class="url">0</span> à <span class="url">2^z - 1</span> (dans le chemin).</td>
+                    <td><span class="req">Requis</span> Colonne de la tuile, de <span class="url">0</span> à <span class="url">2^z - 1</span>.</td>
                     <td>Aucune</td>
                     <td><span class="url">529</span></td>
                 </tr>
                 <tr>
                     <td>y</td>
-                    <td><span class="req">Requis</span> Ligne de la tuile en schéma <b>TMS</b> (depuis le sud), de <span class="url">0</span> à <span class="url">2^z - 1</span>, suivie de l'extension <span class="url">.pbf</span> (dans le chemin).</td>
+                    <td><span class="req">Requis</span> Ligne de la tuile (depuis le sud), de <span class="url">0</span> à <span class="url">2^z - 1</span>.</td>
                     <td>Aucune</td>
-                    <td><span class="url">657.pbf</span></td>
+                    <td><span class="url">657</span></td>
                 </tr>
                 <tr>
                     <td>cluster_rayon</td>
-                    <td><span class="opt">Optionnel</span> Rayon de regroupement en clusters, en unités de la tuile (extent <span class="url">4096</span>), de <span class="url">0</span> à <span class="url">256</span> ; <span class="url">0</span> désactive la clusterisation. Taille constante à l'écran, distance terrain réduite en zoomant.</td>
+                    <td>
+                      <span class="opt">Optionnel</span> Rayon de regroupement en clusters, en unités de la tuile (extent 4096), de <span class="url">0</span> à <span class="url">256</span>;
+                      <span class="url">0</span> désactive la clusterisation. Taille constante à l'écran, distance terrain réduite en zoomant.
+                      Le niveau de zoom le plus élevé n'est jamais clustérisé.
+                    </td>
                     <td><span class="url">240</span></td>
                     <td><span class="url">0</span>, <span class="url">48</span>, <span class="url">96</span></td>
                 </tr>
@@ -472,6 +478,9 @@
             </p>
             <p>
                 Les points cachés et aux coordonnées volontairement fausses sont exclus, comme pour les autres exports publics.
+            </p>
+            <p>
+                Les points colocalisés sont décallés de quelques mètres pour pouvoir être visualisés en zoomant.
             </p>
             <p>
                 Exemples : <a class="url" href="../tms/4/8/11.pbf">/api/tms/4/8/11.pbf</a>,
