@@ -97,7 +97,8 @@ async function demarrer() {
   document.getElementById('description').textContent = tj.description || '';
   document.getElementById('meta').innerHTML =
     'TileJSON <code>' + tj.tilejson + '</code> · version <code>' + tj.version + '</code> · zooms ' +
-    tj.minzoom + '–' + tj.maxzoom + '<br>Attribution : ' + tj.attribution;
+    tj.minzoom + '–' + tj.maxzoom + ' · dalle <code>' + (tj.tileSize || 512) + ' px</code>' +
+    '<br>Attribution : ' + tj.attribution;
   document.getElementById('coords').innerHTML +=
     '<br>Centre TileJSON : <code>' + tj.center.join(', ') + '</code> · emprise : ' +
     tj.bounds.map(v => v.toFixed(2)).join(', ');

@@ -25,6 +25,7 @@ include_once("entetes_http.php");
 
 const TUILLES_EXTENT = 4096;
 const TUILLES_ZOOM_MAX = 18;
+const TUILLES_TAILLE = 2048;
 const TUILLES_COUCHE = 'points';
 const TUILLES_SOURCE = 'refuges';
 const TUILLES_ICONE_TAILLE = 24;
@@ -192,6 +193,7 @@ if (($segments[2] ?? '') === 'tilejson.json' && ($segments[3] ?? '') === '')
     'scheme' => 'tms',
     'tiles' => [$schema.'://'.$config_wri['nom_hote'].'/api/tms/{z}/{x}/{y}.pbf'],
     'tms' => [$schema.'://'.$config_wri['nom_hote'].'/api/tms/{z}/{x}/{y}.pbf'],
+    'tileSize' => TUILLES_TAILLE,
     'minzoom' => 0,
     'maxzoom' => TUILLES_ZOOM_MAX,
     'bounds' => [-180, -TUILLES_LAT_MAX, 180, TUILLES_LAT_MAX],
