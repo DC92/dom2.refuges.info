@@ -29,6 +29,7 @@ const TUILLES_TAILLE = 2048;
 const TUILLES_COUCHE = 'points';
 const TUILLES_SOURCE = 'refuges';
 const TUILLES_ICONE_TAILLE = 24;
+const TUILLES_DECOLLAGE_RAYON = 1; // rayon du cercle de séparation des points colocalisés (unités MVT)
 const TUILLES_LAT_MAX = 85.0511287798066;
 const TUILLES_CLUSTER_RAYON = 240;
 const TUILLES_CLUSTER_MIN = 2;
@@ -350,6 +351,32 @@ if ($z >= TUILLES_ZOOM_MAX)
 
 $groupes = $rayon > 0 ? tuiles_clusteriser($coords, $rayon, $min_cluster) : [[], array_keys($coords)];
 [$clusters, $isoles] = $groupes;
+
+// Quand la clusterisation est inactive, écarter les points strictement colocalisés
+// (même position entière dans la tuile) en cercle autour de la position réelle.
+if ($rayon == 0 && !empty($isoles))
+{
+  $par_position = [];
+  foreach ($isoles as $j)
+  {
+    $cle = (int)round($coords[$j][0]).':'.(int)round($coords[$j][1]);
+    $par_position[$cle][] = $j;
+  }
+  foreach ($par_position as $groupe)
+  {
+    $n = count($groupe);
+    if ($n < 2)
+      continue;
+    $cx = $coords[$groupe[0]][0];
+    $cy = $coords[$groupe[0]][1];
+    foreach ($groupe as $k => $j)
+    {
+      $angle = 2 * M_PI * $k / $n;
+      $coords[$j][0] = $cx + TUILLES_DECOLLAGE_RAYON * cos($angle);
+      $coords[$j][1] = $cy + TUILLES_DECOLLAGE_RAYON * sin($angle);
+    }
+  }
+}
 
 $cles = [];
 $valeurs = [];
