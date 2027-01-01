@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test couche MVT clusterisée — Refuges.info</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="data:,">
+  <link href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" rel="stylesheet">
+  <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+    #map { position: absolute; inset: 0; }
+    .maplibregl-popup-content { font-size: 13px; }
+  </style>
+</head>
+<body>
+<div id="map"></div>
+
+<script>
+const TUILE = { z: 5, x: 16, y: 20 };
+const CACHE_API = 10; // durée du cache HTTP demandée à /api/tms (secondes)
+const URL_TILEJSON = '/api/tms/tilejson.json?cache=' + CACHE_API;
+const SOURCE = 'refuges'; // identifiant du source attendu par style.layers du TileJSON
+let map;
+
+// Limites géographiques d'une tuile TMS
+function limitesTuileTms(z, x, y) {
+  const n = 2 ** z;
+  const yXyz = n - 1 - y; // conversion TMS -> XYZ
+  const lat = (ty) => Math.atan(Math.sinh(Math.PI * (1 - 2 * ty / n))) * 180 / Math.PI;
+  return [
+    [x / n * 360 - 180, lat(yXyz + 1)],       // sud-ouest
+    [(x + 1) / n * 360 - 180, lat(yXyz + 1)], // sud-est
+    [(x + 1) / n * 360 - 180, lat(yXyz)],     // nord-est
+    [x / n * 360 - 180, lat(yXyz)]            // nord-ouest
+  ];
+}
+const anneau = limitesTuileTms(TUILE.z, TUILE.x, TUILE.y);
+const emprise = [
+  [anneau[0][0], anneau[0][1]],
+  [anneau[2][0], anneau[2][1]]
+];
+
+
+if (typeof maplibregl === 'undefined') {
+  throw new Error('MapLibre non chargé');
+}
+
+async function demarrer() {
+  // Lecture des métadonées
+  const tj = await (await fetch(URL_TILEJSON)).json();
+  const styleTms = tj.style;
+  // Ajoute le paramètre « cache » de l'API aux URL de tuiles du TileJSON (si absent)
+  const listeTuiles = (tj.tiles || tj.tms).map(u =>
+    /[?&]cache=/.test(u) ? u : u + (u.includes('?') ? '&' : '?') + 'cache=' + CACHE_API);
+  const modeleIcone = styleTms.icones.url;
+  const tailleIcone = styleTms.icones.taille || 24;
+
+  document.title = tj.name;
+
+  map = new maplibregl.Map({
+    container: 'map',
+    style: {
+      version: 8,
+      glyphs: styleTms.glyphs,
+      sources: {
+        osm: {
+          type: 'raster',
+          tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+          tileSize: 256,
+          attribution: '© OpenStreetMap contributors'
+        },
+        // Source et couches (points, icônes, clusters) décrites par /api/tms/tilejson.json
+        [SOURCE]: {
+          type: 'vector',
+          tiles: listeTuiles,
+          scheme: tj.scheme || 'tms',
+          minzoom: tj.minzoom ?? 0,
+          maxzoom: tj.maxzoom ?? 18,
+          attribution: tj.attribution || ''
+        }
+      },
+      layers: [
+        { id: 'osm', type: 'raster', source: 'osm' },
+        ...styleTms.layers
+      ]
+    },
+    center: [(emprise[0][0] + emprise[1][0]) / 2, (emprise[0][1] + emprise[1][1]) / 2],
+    zoom: 5
+  });
+
+  map.addControl(new maplibregl.NavigationControl());
+  map.addControl(new maplibregl.ScaleControl());
+
+  // Charge à la demande les SVG décrits dans tilejson.json pour la couche symbol
+  const iconesEnCours = new Set();
+  const iconesChargees = new Set();
+
+  // Image générique affichée le temps que le SVG réel soit chargé
+  const iconeAttente = new Image();
+  iconeAttente.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="' + tailleIcone + '" height="' + tailleIcone +
+    '" viewBox="0 0 24 24">' +
+    '<path d="M2 10 L12 2 L22 10 Z" fill="#a04030"/>' +
+    '<rect x="4" y="9" width="16" height="11" fill="#d8c8a8"/>' +
+    '</svg>'
+  );
+
+  function chargerIcone(nom) {
+    if (!nom || iconesChargees.has(nom) || iconesEnCours.has(nom)) return;
+    iconesEnCours.add(nom);
+    const img = new Image();
+    img.onload = () => {
+      iconesEnCours.delete(nom);
+      iconesChargees.add(nom);
+      if (map.hasImage(nom)) map.updateImage(nom, img);
+      else map.addImage(nom, img, { pixelRatio: 1 });
+      map.triggerRepaint();
+    };
+    img.onerror = () => { iconesEnCours.delete(nom); };
+    img.src = modeleIcone.replace('{icone}', encodeURIComponent(nom));
+  }
+
+  function chargerIcones() {
+    const features = map.querySourceFeatures(SOURCE, { sourceLayer: 'points' });
+    for (const f of features) {
+      if (!f.properties.cluster && f.properties.icone)
+        chargerIcone(String(f.properties.icone));
+    }
+  }
+
+  map.on('styleimagemissing', (e) => {
+    const nom = e.id;
+    if (!nom || !/^[a-z0-9_.]+$/i.test(nom)) return;
+    if (!map.hasImage(nom) && iconeAttente.complete && iconeAttente.naturalWidth)
+      map.addImage(nom, iconeAttente, { pixelRatio: 1 });
+    chargerIcone(nom);
+  });
+  map.on('sourcedata', (e) => { if (e.sourceId === SOURCE) chargerIcones(); });
+
+  const popup = new maplibregl.Popup({ closeButton: true });
+  map.on('click', 'clusters', (e) => {
+    const n = e.features[0].properties.point_count;
+    popup.setLngLat(e.lngLat)
+      .setHTML('<b>' + n + ' points regroupés</b><br><small>Clic pour zoomer et les séparer</small>')
+      .addTo(map);
+    map.easeTo({ center: e.lngLat, zoom: map.getZoom() + 2, duration: 700 });
+  });
+  map.on('click', 'points', (e) => {
+    const p = e.features[0].properties;
+    popup.setLngLat(e.lngLat).setHTML(
+      '<b>' + (p.nom || '(sans nom)') + '</b><br>' +
+      (p.type || '') + (p.alt !== undefined ? ' · ' + p.alt + ' m' : '') + '<br>' +
+      '<small>id=' + p.id + ' · icône=' + p.icone + '</small>'
+    ).addTo(map);
+  });
+  for (const couche of ['points', 'clusters']) {
+    map.on('mouseenter', couche, () => { map.getCanvas().style.cursor = 'pointer'; });
+    map.on('mouseleave', couche, () => { map.getCanvas().style.cursor = ''; });
+  }
+
+  map.on('idle', () => { chargerIcones(); });
+}
+
+demarrer().catch(err => {
+  console.error('Erreur de chargement du TileJSON :', err);
+});
+
+// Permet de charger la carte hors ligne
+window.addEventListener('load', () => {
+  navigator.serviceWorker.register('/service-worker.js');
+});
+</script>
+</body>
+</html>
