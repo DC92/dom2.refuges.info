@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Test couche MVT clusterisée — Refuges.info</title>
+  <link rel="manifest" href="/manifest.json">
   <link rel="icon" href="data:,">
   <link href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" rel="stylesheet">
   <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
@@ -164,6 +165,11 @@ async function demarrer() {
 
 demarrer().catch(err => {
   console.error('Erreur de chargement du TileJSON :', err);
+});
+
+// Permet de charger la carte hors ligne
+window.addEventListener('load', () => {
+  navigator.serviceWorker.register('/service-worker.js');
 });
 </script>
 </body>
