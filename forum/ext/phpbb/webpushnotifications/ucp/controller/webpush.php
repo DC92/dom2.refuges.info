@@ -559,6 +559,7 @@ class webpush
 
 		$path = !empty($matches[1]) ? end($matches[1]) : $avatar;
 
+		// MODIFIED BY OPENCODE IA
 		// Pas de photo d'avatar : icône par défaut
 		if (empty($path))
 		{

@@ -34,5 +34,5 @@
 ## 1.0.9 - 2026-09-26
 - Update phpBB 3.3.19
 
-## 1.0.10 - 2026-12-23
+## 1.0.10 - 2026-12-23 - MODIFIED BY OPENCODE IA
 - Update phpBB 3.3.20

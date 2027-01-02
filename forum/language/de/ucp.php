@@ -394,6 +394,8 @@ $lang = array_merge($lang, array(
 	'NOTIFICATION_TYPE_TOPIC'							=> 'Jemand erstellt einen Beitrag in einem Forum, das du abonniert hast',
 	'NOTIFICATION_TYPE_ADMIN_ACTIVATE_USER'				=> 'Ein Benutzer muss aktiviert werden',
 	'NOTIFICATION_TYPE_UPDATE_MAINTENANCE'				=> 'Benachrichtigungen zu phpBB-Updates',
+
+  // MODIFIED BY OPENCODE IA
 	'NOTIFICATION_TYPE_REFUGESINFO.NOTIFICATION.TYPE.NOUVEAU_POINT' => 'Ein neuer Punkt wurde erstellt.',
 	'NOTIFICATION_TYPE_REFUGESINFO.NOTIFICATION.TYPE.NOUVEAU_COMMENTAIRE' => 'Ein neuer Kommentar wurde erstellt.',
 
